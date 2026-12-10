@@ -1,0 +1,200 @@
+{
+  "updatedAt": "2026-12-10T23:54:04.360Z",
+  "shows": [
+    {
+      "id": "asot",
+      "name": "A State of Trance",
+      "host": "Armin van Buuren",
+      "cadence": "Weekly",
+      "nextEpisode": {
+        "number": 1307,
+        "title": "A State of Trance 1307",
+        "date": "2026-12-17"
+      },
+      "latestEpisode": {
+        "number": 1306,
+        "title": "A State of Trance 1306",
+        "date": "2026-12-10",
+        "tracklist": [
+          {
+            "artist": "Beatsole",
+            "title": "Signals (Taken from Signals)",
+            "label": "nomads"
+          },
+          {
+            "artist": "Warrior",
+            "title": "Warrior (Ruben de Ronde & P.O.U Remix)",
+            "label": "Armada Captivating"
+          },
+          {
+            "artist": "ReOrder pres. Crowd+Ctrl",
+            "title": "Party Hard",
+            "label": "Armind"
+          },
+          {
+            "artist": "Innēr Sense",
+            "title": "Last Forever",
+            "label": "Inner Circle"
+          },
+          {
+            "artist": "Monzilla",
+            "title": "Solitude",
+            "label": "Easteria"
+          },
+          {
+            "artist": "Young Parisians feat. Ben Lost",
+            "title": "Jump The Next Train (Omar Sherif Remix)",
+            "label": "Armada Captivating"
+          },
+          {
+            "artist": "dj try x Chicane feat. Bryan Adams",
+            "title": "Don’t Give Up",
+            "label": "Armada Music"
+          },
+          {
+            "artist": "Chris Metcalfe & Sue McLaren",
+            "title": "Universal Healing",
+            "label": "Future Sound of Egypt"
+          },
+          {
+            "artist": "Armin van Buuren x SACHA",
+            "title": "Everlasting (W&W Trance Remix)",
+            "label": "Armada Music"
+          },
+          {
+            "artist": "RSCL & S3PPA",
+            "title": "The Pressure",
+            "label": "NOUW Records"
+          },
+          {
+            "artist": "Ben Gold",
+            "title": "Alright, Here We Go!",
+            "label": "Armada Music"
+          },
+          {
+            "artist": "Armin van Buuren",
+            "title": "The Prophet",
+            "label": "Armada Music"
+          },
+          {
+            "artist": "Karla Blum",
+            "title": "La Vida Loca",
+            "label": "Armada Music"
+          },
+          {
+            "artist": "Mekka",
+            "title": "Diamondback (Paul Denton Remix)",
+            "label": ""
+          },
+          {
+            "artist": "LEFRIX",
+            "title": "Tonight",
+            "label": "Enhanced Progressive"
+          },
+          {
+            "artist": "StanV x Krevix",
+            "title": "Azure",
+            "label": "A State of Trance"
+          },
+          {
+            "artist": "Sneijder x Billy Gillies",
+            "title": "Rhino (Renegade System Remix)",
+            "label": "Afterdark"
+          },
+          {
+            "artist": "Pulser",
+            "title": "Cloudwalking (Corti Organ Remix)",
+            "label": ""
+          },
+          {
+            "artist": "Skyvol & Edu Bravo",
+            "title": "Ocean Sun",
+            "label": "Easteria"
+          },
+          {
+            "artist": "Helsløwed",
+            "title": "Let It All Blur",
+            "label": "A State of Trance"
+          },
+          {
+            "artist": "Ferry Corsten & Chris Howard & UUFO",
+            "title": "Total Eclipse (UUFO’s Progressive Mix)",
+            "label": "Flashover"
+          },
+          {
+            "artist": "Ruben de Ronde x ARISEY x TALY SHUM",
+            "title": "Time Traveller",
+            "label": "Statement!"
+          },
+          {
+            "artist": "Rodrigo Deem & Kanan",
+            "title": "Obsidian",
+            "label": "Space 4"
+          },
+          {
+            "artist": "Genix",
+            "title": "Sky Bird",
+            "label": "Anjunabeats"
+          },
+          {
+            "artist": "Káma",
+            "title": "Knew You Better",
+            "label": "ClubHaus"
+          },
+          {
+            "artist": "Vincent de Moor",
+            "title": "Green Heaven (Hodel Rework)",
+            "label": "A State of Trance"
+          },
+          {
+            "artist": "Plastic Boy",
+            "title": "Silver Bath (Fish56Octagon Remix)",
+            "label": "Black Hole Recordings"
+          },
+          {
+            "artist": "Key4050",
+            "title": "Plasmadrone",
+            "label": "Black Hole Recordings"
+          },
+          {
+            "artist": "SUPERSTRINGS",
+            "title": "ALL THE THINGS",
+            "label": "Armada Music"
+          },
+          {
+            "artist": "CIElll",
+            "title": "Thoughts Of You",
+            "label": "Enhanced Progressive"
+          },
+          {
+            "artist": "The Quest",
+            "title": "Afterlife",
+            "label": "In Trance We Trust"
+          },
+          {
+            "artist": "RIVER & DEVERAUX",
+            "title": "Empathy",
+            "label": "A State of Trance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "abgt",
+      "name": "Group Therapy",
+      "host": "Above & Beyond",
+      "cadence": "Weekly",
+      "nextEpisode": {
+        "number": 570,
+        "title": "Group Therapy 570",
+        "date": "2026-12-11"
+      },
+      "latestEpisode": {
+        "number": 569,
+        "title": "Group Therapy 569",
+        "date": "2026-12-04",
+        "tracklist": []
+      }
+    }
+  ]
+}

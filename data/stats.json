@@ -1,0 +1,336 @@
+{
+  "updatedAt": "2026-12-10T23:54:04.360Z",
+  "years": {
+    "2026": {
+      "totalEpisodes": 1,
+      "totalTrackplays": 32,
+      "tracks": [
+        {
+          "artist": "The Quest",
+          "title": "Afterlife",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "SUPERSTRINGS",
+          "title": "ALL THE THINGS",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Ben Gold",
+          "title": "Alright, Here We Go!",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "StanV x Krevix",
+          "title": "Azure",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Pulser",
+          "title": "Cloudwalking (Corti Organ Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Mekka",
+          "title": "Diamondback (Paul Denton Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "dj try x Chicane feat. Bryan Adams",
+          "title": "Don’t Give Up",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "RIVER & DEVERAUX",
+          "title": "Empathy",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Armin van Buuren x SACHA",
+          "title": "Everlasting (W&W Trance Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Vincent de Moor",
+          "title": "Green Heaven (Hodel Rework)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Young Parisians feat. Ben Lost",
+          "title": "Jump The Next Train (Omar Sherif Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Káma",
+          "title": "Knew You Better",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Karla Blum",
+          "title": "La Vida Loca",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Innēr Sense",
+          "title": "Last Forever",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Helsløwed",
+          "title": "Let It All Blur",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Rodrigo Deem & Kanan",
+          "title": "Obsidian",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Skyvol & Edu Bravo",
+          "title": "Ocean Sun",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "ReOrder pres. Crowd+Ctrl",
+          "title": "Party Hard",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Key4050",
+          "title": "Plasmadrone",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Sneijder x Billy Gillies",
+          "title": "Rhino (Renegade System Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Beatsole",
+          "title": "Signals (Taken from Signals)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Plastic Boy",
+          "title": "Silver Bath (Fish56Octagon Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Genix",
+          "title": "Sky Bird",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Monzilla",
+          "title": "Solitude",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "RSCL & S3PPA",
+          "title": "The Pressure",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "The Prophet",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "CIElll",
+          "title": "Thoughts Of You",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Ruben de Ronde x ARISEY x TALY SHUM",
+          "title": "Time Traveller",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "LEFRIX",
+          "title": "Tonight",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Ferry Corsten & Chris Howard & UUFO",
+          "title": "Total Eclipse (UUFO’s Progressive Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Chris Metcalfe & Sue McLaren",
+          "title": "Universal Healing",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        },
+        {
+          "artist": "Warrior",
+          "title": "Warrior (Ruben de Ronde & P.O.U Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "beatportRank": null,
+          "spotifyPopularity": null
+        }
+      ]
+    },
+    "2027": {
+      "totalEpisodes": 0,
+      "totalTrackplays": 0,
+      "tracks": []
+    }
+  }
+}
