@@ -232,7 +232,7 @@ function renderStats(stats) {
           <td>
             ${
               state.spotifyLinks && track.spotifyUrl
-                ? `<a class="spotify-link" href="${escapeHtml(TranceStats.spotifyLinkHref(track.spotifyUrl))}">${escapeHtml(track.title)}</a>`
+                ? `<a class="table-track spotify-link" href="${escapeHtml(TranceStats.spotifyLinkHref(track.spotifyUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(track.title)}</a>`
                 : `<span class="table-track">${escapeHtml(track.title)}</span>`
             }
             <span class="table-artist">${escapeHtml(track.artist)}</span>
@@ -242,7 +242,7 @@ function renderStats(stats) {
                     .map(
                       (variant) =>
                         state.spotifyLinks && variant.spotifyUrl
-                          ? `<span><a class="spotify-link" href="${escapeHtml(TranceStats.spotifyLinkHref(variant.spotifyUrl))}">${escapeHtml(variant.title)}</a> <b>${variant.plays}</b></span>`
+                          ? `<span><a class="spotify-link" href="${escapeHtml(TranceStats.spotifyLinkHref(variant.spotifyUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(variant.title)}</a> <b>${variant.plays}</b></span>`
                           : `<span>${escapeHtml(variant.title)} <b>${variant.plays}</b></span>`,
                     )
                     .join("")}</span>`

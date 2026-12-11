@@ -606,7 +606,10 @@ td:nth-child(2) {
 }
 
 .spotify-link {
-  color: var(--ink);
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
   text-decoration: underline;
   text-decoration-color: rgba(99, 217, 255, 0.45);
   text-decoration-thickness: 1px;
@@ -614,7 +617,7 @@ td:nth-child(2) {
 }
 
 .spotify-link:hover {
-  color: var(--accent);
+  color: inherit;
 }
 
 .table-artist {
