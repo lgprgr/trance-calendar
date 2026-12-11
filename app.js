@@ -213,7 +213,7 @@ function renderStats(stats) {
   if (!tracks.length) {
     $("#stats-body").innerHTML = `
       <tr class="empty-row">
-        <td colspan="4">
+        <td colspan="3">
           ${state.year === "2027"
             ? "2027 starts with the first stored episode."
             : "No tracks match the current filters."}
@@ -252,7 +252,6 @@ function renderStats(stats) {
                 : ""
             }
           </td>
-          <td>${track.shows.map((show) => show === "asot" ? "ASOT" : "ABGT").join(", ")}</td>
         </tr>
       `,
     )

@@ -430,7 +430,7 @@ h2 {
 .stats-toolbar {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: flex-end;
   gap: 16px;
   margin: 18px 0 12px;
 }
@@ -462,11 +462,46 @@ h2 {
   border-color: var(--accent);
 }
 
-.stats-switches {
+.stats-control-groups {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.stats-control-group {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.show-switches {
+  background:
+    linear-gradient(135deg, rgba(99, 217, 255, 0.08), transparent 75%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.filter-switches {
+  background:
+    linear-gradient(135deg, rgba(142, 114, 255, 0.08), transparent 75%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.control-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.switches-row {
   display: flex;
   gap: 18px;
   align-items: center;
-  min-height: 44px;
+  min-height: 28px;
 }
 
 .switch-control {
@@ -574,14 +609,16 @@ td:nth-child(2) {
 }
 
 .table-plays {
-  display: block;
+  display: inline;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .play-breakdown {
-  display: block;
-  margin-top: 4px;
+  display: inline;
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
   color: var(--muted);
   font-size: 10px;
   white-space: nowrap;
@@ -679,8 +716,11 @@ footer p {
     display: grid;
   }
 
-  .stats-switches {
-    justify-content: flex-start;
+  .stats-control-groups {
+    display: grid;
+  }
+
+  .switches-row {
     flex-wrap: wrap;
   }
 

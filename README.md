@@ -30,7 +30,7 @@ npm test
 npm run update-data
 ```
 
-The scheduled GitHub Action runs every Friday at 21:30 UTC. It:
+The scheduled GitHub Action runs every Saturday at 21:30 UTC. It:
 
 1. Loads the latest ASOT episode and tracklist.
 2. Loads the next ABGT episode when its YouTube description contains a
