@@ -1,7 +1,21 @@
 const state = {
-  year: "2027",
+  year: "2026",
   show: "all",
   query: "",
+};
+
+const SHOWS = {
+  asot: {
+    name: "A State of Trance",
+    host: "Armin van Buuren",
+    logo:
+      "https://www.astateoftrance.com/wp-content/themes/asot/media/images/ASOT23_RADIO.png",
+  },
+  abgt: {
+    name: "Group Therapy",
+    host: "Above & Beyond",
+    logo: "https://www.biggerthanallofus.com/abgt700/ABGT700-logo-only.svg",
+  },
 };
 
 function $(selector) {
@@ -27,6 +41,22 @@ function formatDate(value) {
   }).format(new Date(`${value}T12:00:00Z`));
 }
 
+function dateParts(value) {
+  const date = new Date(`${value}T12:00:00Z`);
+  return {
+    month: new Intl.DateTimeFormat("en", {
+      month: "short",
+      timeZone: "UTC",
+    })
+      .format(date)
+      .toUpperCase(),
+    day: new Intl.DateTimeFormat("en", {
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(date),
+  };
+}
+
 function relativeDate(value) {
   const target = new Date(`${value}T12:00:00Z`);
   const diff = Math.ceil((target - new Date()) / 86400000);
@@ -37,24 +67,46 @@ function relativeDate(value) {
 }
 
 function renderShows(shows) {
-  $("#show-grid").innerHTML = shows.shows
-    .map((show) => {
-      const next = show.nextEpisode;
-      return `
-        <article class="show-card ${show.id}">
-          <h3>${escapeHtml(show.name)}</h3>
-          <p class="host">with ${escapeHtml(show.host)}</p>
-          <span class="next-label">Next episode · ${relativeDate(next.date)}</span>
-          <p class="next-title">${escapeHtml(next.title)}</p>
-          <div class="episode-data">
-            <span>${escapeHtml(formatDate(next.date))}</span>
-            <span>Episode ${next.number} · ${escapeHtml(show.cadence)}</span>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
+  const upcoming = shows.shows
+    .map((show) => ({
+      ...show,
+      nextEpisode:
+        show.nextEpisode?.date.slice(0, 4) === state.year
+          ? show.nextEpisode
+          : null,
+    }))
+    .filter((show) => show.nextEpisode);
 
+  if (!upcoming.length) {
+    $("#show-grid").innerHTML =
+      '<div class="empty-calendar">No upcoming shows for this year.</div>';
+  } else {
+    $("#show-grid").innerHTML = upcoming
+      .map((show) => {
+        const next = show.nextEpisode;
+        const parts = dateParts(next.date);
+        return `
+          <article class="calendar-event ${show.id}">
+            <div class="calendar-event-top">
+              <img class="show-logo" src="${SHOWS[show.id].logo}" alt="${escapeHtml(SHOWS[show.id].name)}" />
+              <div class="calendar-event-date">
+                <strong>${parts.day}</strong>
+                <span>${parts.month}</span>
+              </div>
+            </div>
+            <h3>${escapeHtml(next.title)}</h3>
+            <p>${escapeHtml(SHOWS[show.id].host)} · ${relativeDate(next.date)}</p>
+            <div class="calendar-event-footer">
+              <span>Episode ${next.number}</span>
+              <span>${escapeHtml(formatDate(next.date))}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  $("#calendar-heading").textContent = `${state.year} calendar`;
   $("#data-status").textContent =
     `Data refreshed ${formatDate(shows.updatedAt.slice(0, 10))}`;
 }
@@ -77,36 +129,47 @@ function renderTracklist(episode) {
 }
 
 function renderTracklists(episodes) {
-  const showDefinitions = [
-    { id: "asot", name: "A State of Trance" },
-    { id: "abgt", name: "Group Therapy" },
-  ];
+  const yearEpisodes = episodes.filter(
+    (episode) => episode.date.slice(0, 4) === state.year,
+  );
 
-  $("#tracklist-content").innerHTML = showDefinitions
-    .map((show) => {
-      const showEpisodes = episodes
-        .filter((episode) => episode.show === show.id)
+  $("#tracklist-heading").textContent = `${state.year} tracklists`;
+  $("#tracklist-content").innerHTML = ["asot", "abgt"]
+    .map((showId) => {
+      const showEpisodes = yearEpisodes
+        .filter((episode) => episode.show === showId)
         .sort((a, b) => b.date.localeCompare(a.date));
+      const show = SHOWS[showId];
 
       return `
-        <section class="show-tracklists">
-          <h3>${escapeHtml(show.name)}</h3>
-          ${showEpisodes
-            .map(
-              (episode, index) => `
-                <details class="episode-details" ${index === 0 ? "open" : ""}>
-                  <summary>
-                    <span class="episode-summary-number">Episode ${episode.number}</span>
-                    <span>${escapeHtml(formatDate(episode.date))}</span>
-                    <span>${episode.tracklist.length} tracks</span>
-                  </summary>
-                  <div class="episode-tracklist">
-                    ${renderTracklist(episode)}
-                  </div>
-                </details>
-              `,
-            )
-            .join("")}
+        <section class="show-column ${showId}-column">
+          <div class="show-column-heading">
+            <div class="show-heading">
+              <img src="${show.logo}" alt="${escapeHtml(show.name)}" />
+              <h3>${escapeHtml(show.name)}</h3>
+            </div>
+            <span class="show-count">${showEpisodes.length} episodes</span>
+          </div>
+          ${
+            showEpisodes.length
+              ? `<div class="episode-list">${showEpisodes
+                  .map(
+                    (episode) => `
+                      <details class="episode-details">
+                        <summary>
+                          <span class="episode-summary-number">Episode ${episode.number}</span>
+                          <span>${escapeHtml(formatDate(episode.date))}</span>
+                          <span>${episode.tracklist.length} tracks</span>
+                        </summary>
+                        <div class="episode-tracklist">
+                          ${renderTracklist(episode)}
+                        </div>
+                      </details>
+                    `,
+                  )
+                  .join("")}</div>`
+              : '<p class="empty-show">No stored episodes for this year.</p>'
+          }
         </section>
       `;
     })
@@ -127,6 +190,9 @@ function renderStats(stats) {
       `${track.artist} ${track.title}`.toLowerCase().includes(query),
     );
   }
+
+  $("#statistics-heading").textContent =
+    `${state.year} most-played tracks`;
 
   if (!tracks.length) {
     $("#stats-body").innerHTML = `
@@ -158,6 +224,15 @@ function renderStats(stats) {
     .join("");
 }
 
+function renderYear(shows, episodes, stats) {
+  renderShows(shows);
+  renderTracklists(episodes);
+  renderStats(stats);
+  document.querySelectorAll("[data-year]").forEach((button) =>
+    button.classList.toggle("active", button.dataset.year === state.year),
+  );
+}
+
 async function boot() {
   try {
     const [showsResponse, episodesResponse, statsResponse] = await Promise.all([
@@ -176,17 +251,12 @@ async function boot() {
       statsResponse.json(),
     ]);
 
-    renderShows(shows);
-    renderTracklists(episodes);
-    renderStats(stats);
+    renderYear(shows, episodes, stats);
 
     document.querySelectorAll("[data-year]").forEach((button) => {
       button.addEventListener("click", () => {
         state.year = button.dataset.year;
-        document.querySelectorAll("[data-year]").forEach((item) =>
-          item.classList.toggle("active", item === button),
-        );
-        renderStats(stats);
+        renderYear(shows, episodes, stats);
       });
     });
 
@@ -201,7 +271,7 @@ async function boot() {
     });
   } catch (error) {
     document.querySelector("main").innerHTML =
-      `<section class="section"><h1>Calendar unavailable</h1><p>${escapeHtml(error.message)}</p></section>`;
+      `<section class="calendar-panel"><h1>Calendar unavailable</h1><p>${escapeHtml(error.message)}</p></section>`;
   }
 }
 

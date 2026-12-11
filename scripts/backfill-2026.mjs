@@ -1,12 +1,58 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import {
   aggregateStats,
   fetchABGTEpisode,
   fetchASOTEpisode,
 } from "./update-data.mjs";
 
-const ASOT_EPISODES = Array.from({ length: 10 }, (_, index) => 1297 + index);
-const ABGT_EPISODES = [697, 698, 699, 700, 701, 702, 703, 704, 705, 706];
+const execFileAsync = promisify(execFile);
+
+const ASOT_EPISODES = Array.from(
+  { length: 49 },
+  (_, index) => 1258 + index,
+).filter((number) => number !== 1271);
+const ABGT_EPISODES = Array.from(
+  { length: 48 },
+  (_, index) => 659 + index,
+);
+
+async function curlFetch(url) {
+  const { stdout } = await execFileAsync(
+    "curl",
+    ["-sSL", "-A", "Mozilla/5.0", "-w", "\n%{http_code}", url],
+    { maxBuffer: 20 * 1024 * 1024, timeout: 30000 },
+  );
+  const statusMatch = stdout.match(/\n(\d{3})$/);
+  const status = statusMatch ? Number(statusMatch[1]) : 200;
+  const body = statusMatch
+    ? stdout.slice(0, -statusMatch[0].length)
+    : stdout;
+
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    text: async () => body,
+  };
+}
+
+async function mapWithConcurrency(items, concurrency, mapper) {
+  const results = [];
+  let index = 0;
+
+  async function worker() {
+    while (index < items.length) {
+      const item = items[index++];
+      results.push(await mapper(item));
+    }
+  }
+
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, items.length) }, worker),
+  );
+  return results;
+}
 
 const [shows, existingEpisodes] = await Promise.all([
   readFile("./data/shows.json", "utf8").then(JSON.parse),
@@ -14,8 +60,12 @@ const [shows, existingEpisodes] = await Promise.all([
 ]);
 
 const [asotEpisodes, abgtEpisodes] = await Promise.all([
-  Promise.all(ASOT_EPISODES.map((number) => fetchASOTEpisode(number))),
-  Promise.all(ABGT_EPISODES.map((number) => fetchABGTEpisode(number))),
+  mapWithConcurrency(ASOT_EPISODES, 4, (number) =>
+    fetchASOTEpisode(number, curlFetch),
+  ),
+  mapWithConcurrency(ABGT_EPISODES, 4, (number) =>
+    fetchABGTEpisode(number, curlFetch),
+  ),
 ]);
 
 const allEpisodes = [...asotEpisodes, ...abgtEpisodes];

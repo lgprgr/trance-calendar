@@ -35,15 +35,19 @@ new episode in `data/episodes.json` and rebuilds `data/stats.json`.
 
 ## 2026 test data
 
-The repository includes ten 2026 ASOT episodes and ten 2026 Group Therapy
-episodes as a test of the 2027 storage and processing flow.
+The repository includes every available 2026 ASOT and Group Therapy episode:
+
+- 48 ASOT episodes
+- 48 Group Therapy episodes
+
+This is a test of the 2027 storage and processing flow.
 
 ```sh
 npm run backfill-2026
 ```
 
 The 2027 statistics view is intentionally active and empty until the first
-2027 episode is stored.
+2027 episode is stored. The 2026 view is the default.
 
 ## GitHub Pages
 

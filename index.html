@@ -5,89 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Upcoming A State of Trance and Group Therapy episodes, latest tracklists and annual play statistics."
+      content="Upcoming episodes, tracklists and annual statistics for A State of Trance and Group Therapy."
     />
     <title>Trance Calendar</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top">Trance Calendar</a>
-      <nav aria-label="Primary navigation">
-        <a href="#shows">Upcoming</a>
-        <a href="#tracklist">Tracklists</a>
-        <a href="#statistics">Statistics</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="section" id="shows">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Upcoming episodes</p>
-            <h1>Next on the calendar</h1>
-          </div>
-          <p id="data-status" class="data-status">Loading…</p>
-        </div>
-        <div class="show-grid" id="show-grid"></div>
-      </section>
-
-      <section class="section section-tracklist" id="tracklist">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Tracklists</p>
-            <h2>Past episodes</h2>
-          </div>
-        </div>
-        <div id="tracklist-content"></div>
-      </section>
-
-      <section class="section" id="statistics">
-        <div class="section-heading statistics-heading">
-          <div>
-            <p class="eyebrow">Annual statistics</p>
-            <h2>Most-played tracks</h2>
-          </div>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Trance Calendar home">
+          <span class="brand-mark">TC</span>
+          <strong>Trance Calendar</strong>
+        </a>
+        <div class="header-actions">
+          <span class="year-label">Year</span>
           <div class="year-switch" aria-label="Select year">
-            <button type="button" data-year="2027" class="active">2027</button>
-            <button type="button" data-year="2026">2026</button>
+            <button type="button" data-year="2026" class="active">2026</button>
+            <button type="button" data-year="2027">2027</button>
           </div>
         </div>
+      </header>
 
-        <div class="stats-toolbar">
-          <label>
-            <span>Show</span>
-            <select id="show-filter">
-              <option value="all">All shows</option>
-              <option value="asot">A State of Trance</option>
-              <option value="abgt">Group Therapy</option>
-            </select>
-          </label>
-          <label>
-            <span>Search</span>
-            <input id="track-search" type="search" placeholder="Artist or title" />
-          </label>
-        </div>
+      <main id="top">
+        <section class="calendar-panel" id="shows" aria-label="Upcoming episodes">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Upcoming episodes</p>
+              <h1 id="calendar-heading">2026 calendar</h1>
+            </div>
+            <p id="data-status" class="data-status">Loading…</p>
+          </div>
+          <div class="calendar-list" id="show-grid"></div>
+        </section>
 
-        <div class="stats-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Track</th>
-                <th>Plays</th>
-                <th>Shows</th>
-              </tr>
-            </thead>
-            <tbody id="stats-body"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
+        <section class="tracklists-panel" id="tracklist" aria-label="Episode tracklists">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Episode tracklists</p>
+              <h2 id="tracklist-heading">2026 tracklists</h2>
+            </div>
+            <p class="panel-note">Open an episode to see its tracks.</p>
+          </div>
+          <div class="show-grid tracklists-grid" id="tracklist-content"></div>
+        </section>
 
-    <footer>
-      <p>Independent project. Episode data belongs to its respective show and publisher.</p>
-    </footer>
+        <section class="statistics-panel" id="statistics" aria-label="Annual statistics">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Annual statistics</p>
+              <h2 id="statistics-heading">2026 most-played tracks</h2>
+            </div>
+          </div>
+
+          <div class="stats-toolbar">
+            <label>
+              <span>Show</span>
+              <select id="show-filter">
+                <option value="all">All shows</option>
+                <option value="asot">A State of Trance</option>
+                <option value="abgt">Group Therapy</option>
+              </select>
+            </label>
+            <label>
+              <span>Search</span>
+              <input id="track-search" type="search" placeholder="Artist or title" />
+            </label>
+          </div>
+
+          <div class="stats-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Track</th>
+                  <th>Plays</th>
+                  <th>Shows</th>
+                </tr>
+              </thead>
+              <tbody id="stats-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Independent project. Episode data belongs to its respective show and publisher.</p>
+      </footer>
+    </div>
 
     <script defer src="./app.js"></script>
   </body>
