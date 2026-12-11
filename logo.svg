@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Trance Calendar</title>
+  <defs>
+    <linearGradient id="tc-accent" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63d9ff"/>
+      <stop offset="1" stop-color="#8e72ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="54" height="54" rx="16" fill="#151515"/>
+  <rect x="5.75" y="5.75" width="52.5" height="52.5" rx="15.25" fill="none" stroke="url(#tc-accent)" stroke-width="1.5"/>
+  <path d="M14 33h7l4-12 7 25 7-20 6 14 4-7h2" fill="none" stroke="url(#tc-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="47" cy="17" r="3" fill="#63d9ff"/>
+  <path d="M17 13h30" stroke="#f5f4ef" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>

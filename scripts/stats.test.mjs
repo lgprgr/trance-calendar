@@ -1,0 +1,67 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const source = await readFile(new URL("../stats.js", import.meta.url), "utf8");
+const context = {};
+vm.createContext(context);
+vm.runInContext(source, context);
+const stats = context.TranceStats;
+
+test("isIdTrack hides full and partial IDs", () => {
+  assert.equal(stats.isIdTrack({ artist: "Above & Beyond", title: "ID" }), true);
+  assert.equal(
+    stats.isIdTrack({ artist: "Artist", title: "Track ID #2" }),
+    true,
+  );
+  assert.equal(stats.isIdTrack({ artist: "IDM Artist", title: "Track" }), false);
+});
+
+test("mergeRemixes combines matching artist and base title", () => {
+  const tracks = [
+    {
+      artist: "Artist",
+      title: "Track (DJ Remix)",
+      plays: 2,
+      shows: ["asot"],
+    },
+    {
+      artist: "Artist",
+      title: "Track (Other Mix)",
+      plays: 3,
+      shows: ["abgt"],
+    },
+    {
+      artist: "Artist",
+      title: "Track",
+      plays: 1,
+      shows: ["asot"],
+    },
+  ];
+
+  const filtered = JSON.parse(
+    JSON.stringify(stats.applyFilters(tracks, { mergeRemixes: true })),
+  );
+
+  assert.deepEqual(filtered, [
+    {
+      artist: "Artist",
+      title: "Track",
+      plays: 6,
+      shows: ["asot", "abgt"],
+    },
+  ]);
+});
+
+test("applyFilters keeps exact entries unless remix merging is enabled", () => {
+  const tracks = [
+    { artist: "Artist", title: "Track (DJ Remix)", plays: 2, shows: ["asot"] },
+    { artist: "Artist", title: "Track", plays: 1, shows: ["asot"] },
+  ];
+
+  assert.equal(
+    stats.applyFilters(tracks, { mergeRemixes: false }).length,
+    2,
+  );
+});

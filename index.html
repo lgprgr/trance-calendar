@@ -8,13 +8,14 @@
       content="Upcoming episodes, tracklists and annual statistics for A State of Trance and Group Therapy."
     />
     <title>Trance Calendar</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="Trance Calendar home">
-          <span class="brand-mark">TC</span>
+          <img class="brand-logo" src="./logo.svg" alt="" />
           <strong>Trance Calendar</strong>
         </a>
         <div class="header-actions">
@@ -31,7 +32,7 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Upcoming episodes</p>
-              <h1 id="calendar-heading">2026 calendar</h1>
+              <h1>Upcoming episodes</h1>
             </div>
             <p id="data-status" class="data-status">Loading…</p>
           </div>
@@ -70,6 +71,18 @@
               <span>Search</span>
               <input id="track-search" type="search" placeholder="Artist or title" />
             </label>
+            <div class="stats-switches">
+              <label class="switch-control">
+                <input id="hide-ids" type="checkbox" />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Hide IDs</span>
+              </label>
+              <label class="switch-control">
+                <input id="merge-remixes" type="checkbox" />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Merge remixes</span>
+              </label>
+            </div>
           </div>
 
           <div class="stats-table-wrap">
@@ -93,6 +106,7 @@
       </footer>
     </div>
 
+    <script defer src="./stats.js"></script>
     <script defer src="./app.js"></script>
   </body>
 </html>

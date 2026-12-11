@@ -49,6 +49,12 @@ npm run backfill-2026
 The 2027 statistics view is intentionally active and empty until the first
 2027 episode is stored. The 2026 view is the default.
 
+The statistics page has two optional switches:
+
+- **Hide IDs** removes tracks that contain a standalone `ID` marker.
+- **Merge remixes** combines tracks with the same artist and base title,
+  ignoring remix/rework/mix suffixes.
+
 ## GitHub Pages
 
 The repository includes `.github/workflows/pages.yml`. After pushing to

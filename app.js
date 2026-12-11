@@ -2,6 +2,8 @@ const state = {
   year: "2026",
   show: "all",
   query: "",
+  hideIds: false,
+  mergeRemixes: false,
 };
 
 const SHOWS = {
@@ -9,12 +11,12 @@ const SHOWS = {
     name: "A State of Trance",
     host: "Armin van Buuren",
     logo:
-      "https://www.astateoftrance.com/wp-content/themes/asot/media/images/ASOT23_RADIO.png",
+      "https://www.astateoftrance.com/wp-content/themes/asot/media/images/logo-word.svg",
   },
   abgt: {
     name: "Group Therapy",
     host: "Above & Beyond",
-    logo: "https://www.biggerthanallofus.com/abgt700/ABGT700-logo-only.svg",
+    logo: "https://www.biggerthanallofus.com/logo.svg",
   },
 };
 
@@ -106,7 +108,6 @@ function renderShows(shows) {
       .join("");
   }
 
-  $("#calendar-heading").textContent = `${state.year} calendar`;
   $("#data-status").textContent =
     `Data refreshed ${formatDate(shows.updatedAt.slice(0, 10))}`;
 }
@@ -178,7 +179,10 @@ function renderTracklists(episodes) {
 
 function renderStats(stats) {
   const yearData = stats.years[state.year];
-  let tracks = yearData.tracks;
+  let tracks = TranceStats.applyFilters(yearData.tracks, {
+    hideIds: state.hideIds,
+    mergeRemixes: state.mergeRemixes,
+  });
 
   if (state.show !== "all") {
     tracks = tracks.filter((track) => track.shows.includes(state.show));
@@ -267,6 +271,16 @@ async function boot() {
 
     $("#track-search").addEventListener("input", (event) => {
       state.query = event.target.value;
+      renderStats(stats);
+    });
+
+    $("#hide-ids").addEventListener("change", (event) => {
+      state.hideIds = event.target.checked;
+      renderStats(stats);
+    });
+
+    $("#merge-remixes").addEventListener("change", (event) => {
+      state.mergeRemixes = event.target.checked;
       renderStats(stats);
     });
   } catch (error) {
