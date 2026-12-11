@@ -39,8 +39,13 @@ The repository includes `.github/workflows/pages.yml`. After pushing to
 `main`, enable GitHub Pages in repository Settings → Pages and select
 **GitHub Actions** as the source.
 
-## External popularity fields
+## Beatport data
 
-`beatportRank` and `spotifyPopularity` are intentionally nullable. The site
-shows them as pending until a source is added. This avoids presenting
-guessed or stale metrics as facts.
+Beatport does not currently offer a public, documented API for this use case.
+The site therefore does not scrape Beatport or pretend that a rank is known.
+The statistics are based on episode track appearances, and each row links to
+Beatport's search page for manual discovery.
+
+For direct Beatport data in the future, the reliable approach is to request
+official API or data-feed access from Beatport. Browser scraping is fragile,
+Cloudflare-protected, and should not be the foundation of an automated site.

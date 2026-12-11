@@ -34,25 +34,10 @@ function relativeDate(value) {
   return "Date passed";
 }
 
-function renderHero(shows) {
-  const latest = shows.shows
-    .filter((show) => show.latestEpisode)
-    .sort((a, b) => b.latestEpisode.date.localeCompare(a.latestEpisode.date))[0];
-  const episode = latest.latestEpisode;
-
-  $("#hero-episode").innerHTML = `
-    <span>${escapeHtml(latest.name)} · Episode ${episode.number}</span>
-    <strong>${escapeHtml(episode.title)}</strong>
-  `;
-  $("#hero-date").textContent = formatDate(episode.date);
-  $("#hero-count").textContent = `${episode.tracklist.length} tracks`;
-}
-
 function renderShows(shows) {
   $("#show-grid").innerHTML = shows.shows
     .map((show) => {
       const next = show.nextEpisode;
-      const latest = show.latestEpisode;
       return `
         <article class="show-card ${show.id}">
           <h3>${escapeHtml(show.name)}</h3>
@@ -62,10 +47,6 @@ function renderShows(shows) {
           <div class="episode-data">
             <span>${escapeHtml(formatDate(next.date))}</span>
             <span>Episode ${next.number} · ${escapeHtml(show.cadence)}</span>
-          </div>
-          <div class="episode-data">
-            <span>Latest: ${escapeHtml(latest.title)}</span>
-            <span>${latest.tracklist.length} tracks</span>
           </div>
         </article>
       `;
@@ -115,25 +96,10 @@ function renderStats(stats) {
     );
   }
 
-  $("#stats-summary").innerHTML = `
-    <div class="summary-card">
-      <span>Episodes indexed</span>
-      <strong>${yearData.totalEpisodes}</strong>
-    </div>
-    <div class="summary-card">
-      <span>Track appearances</span>
-      <strong>${yearData.totalTrackplays}</strong>
-    </div>
-    <div class="summary-card">
-      <span>Unique tracks</span>
-      <strong>${yearData.tracks.length}</strong>
-    </div>
-  `;
-
   if (!tracks.length) {
     $("#stats-body").innerHTML = `
       <tr class="empty-row">
-        <td colspan="6">
+        <td colspan="5">
           ${state.year === "2027"
             ? "2027 collection begins with the first indexed episode."
             : "No tracks match the current filters."}
@@ -154,11 +120,8 @@ function renderStats(stats) {
           </td>
           <td>${track.plays}</td>
           <td>${track.shows.map((show) => show === "asot" ? "ASOT" : "ABGT").join(", ")}</td>
-          <td class="${track.beatportRank === null ? "metric-pending" : ""}">
-            ${track.beatportRank ?? "Pending"}
-          </td>
-          <td class="${track.spotifyPopularity === null ? "metric-pending" : ""}">
-            ${track.spotifyPopularity ?? "Pending"}
+          <td>
+            <a class="beatport-link" href="https://www.beatport.com/search?q=${encodeURIComponent(`${track.artist} ${track.title}`)}" target="_blank" rel="noreferrer">Search</a>
           </td>
         </tr>
       `,
@@ -182,7 +145,6 @@ async function boot() {
       statsResponse.json(),
     ]);
 
-    renderHero(shows);
     renderShows(shows);
     renderTracklist(shows);
     renderStats(stats);

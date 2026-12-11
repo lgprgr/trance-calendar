@@ -5,69 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Episode calendars, tracklists and annual trance statistics for A State of Trance and Group Therapy."
+      content="Upcoming A State of Trance and Group Therapy episodes, latest tracklists and annual play statistics."
     />
-    <title>Trance Calendar — ASOT & ABGT</title>
+    <title>Trance Calendar</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Trance Calendar home">
-        <span class="brand-mark">TC</span>
-        <span>Trance Calendar</span>
-      </a>
+      <a class="brand" href="#top">Trance Calendar</a>
       <nav aria-label="Primary navigation">
-        <a href="#shows">Shows</a>
-        <a href="#tracklist">Tracklist</a>
+        <a href="#shows">Upcoming</a>
+        <a href="#tracklist">Latest tracklist</a>
         <a href="#statistics">Statistics</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">The weekly trance signal</p>
-          <h1>Never miss the tracks shaping trance.</h1>
-          <p class="hero-lede">
-            Episode calendars, latest tracklists and a year-by-year discovery
-            index for A State of Trance and Group Therapy.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#shows">View next episodes</a>
-            <a class="button button-secondary" href="#statistics">Explore 2027</a>
-          </div>
-        </div>
-        <div class="signal-card" aria-label="Latest signal">
-          <div class="signal-topline">
-            <span class="status-dot"></span>
-            <span>Latest signal</span>
-          </div>
-          <div id="hero-episode">Loading episode…</div>
-          <div class="signal-footer">
-            <span id="hero-date"></span>
-            <span id="hero-count"></span>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="shows">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Weekly schedule</p>
-            <h2>Two shows. One calendar.</h2>
+            <p class="eyebrow">Upcoming episodes</p>
+            <h1>Next on the calendar</h1>
           </div>
-          <p id="data-status" class="data-status">Loading show data…</p>
+          <p id="data-status" class="data-status">Loading…</p>
         </div>
         <div class="show-grid" id="show-grid"></div>
       </section>
 
-      <section class="section section-dark" id="tracklist">
+      <section class="section section-tracklist" id="tracklist">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Latest tracklist</p>
-            <h2 id="tracklist-title">Loading latest episode…</h2>
+            <h2 id="tracklist-title">Loading…</h2>
           </div>
-          <div class="tracklist-meta" id="tracklist-meta"></div>
+          <p class="tracklist-meta" id="tracklist-meta"></p>
         </div>
         <div class="tracklist" id="tracklist-content"></div>
       </section>
@@ -75,19 +46,15 @@
       <section class="section" id="statistics">
         <div class="section-heading statistics-heading">
           <div>
-            <p class="eyebrow">Discovery index</p>
+            <p class="eyebrow">Annual statistics</p>
             <h2>Most-played tracks</h2>
-            <p class="section-lede">
-              A clean view of repeated plays across both shows. External
-              popularity fields are shown only when they have been enriched.
-            </p>
           </div>
           <div class="year-switch" aria-label="Select year">
             <button type="button" data-year="2027" class="active">2027</button>
             <button type="button" data-year="2026">2026</button>
           </div>
         </div>
-        <div class="stats-summary" id="stats-summary"></div>
+
         <div class="stats-toolbar">
           <label>
             <span>Show</span>
@@ -97,11 +64,12 @@
               <option value="abgt">Group Therapy</option>
             </select>
           </label>
-          <label class="search-field">
-            <span>Search tracks</span>
+          <label>
+            <span>Search</span>
             <input id="track-search" type="search" placeholder="Artist or title" />
           </label>
         </div>
+
         <div class="stats-table-wrap">
           <table>
             <thead>
@@ -111,52 +79,16 @@
                 <th>Plays</th>
                 <th>Shows</th>
                 <th>Beatport</th>
-                <th>Popularity</th>
               </tr>
             </thead>
             <tbody id="stats-body"></tbody>
           </table>
         </div>
       </section>
-
-      <section class="section method">
-        <div>
-          <p class="eyebrow">How the index works</p>
-          <h2>Built for discovery, not hype.</h2>
-        </div>
-        <div class="method-grid">
-          <article>
-            <span>01</span>
-            <h3>Episode tracks</h3>
-            <p>
-              Official ASOT episode pages are refreshed by GitHub Actions.
-              Group Therapy tracklists remain manual until a stable public source
-              is connected.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Repeated plays</h3>
-            <p>
-              Artist and title pairs are normalized and counted across episode
-              tracklists. Repeated appearances rise in the annual ranking.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>External signals</h3>
-            <p>
-              Beatport rank and Spotify popularity are optional enrichment fields.
-              Missing values are shown as pending rather than guessed.
-            </p>
-          </article>
-        </div>
-      </section>
     </main>
 
     <footer>
-      <p>Trance Calendar is an independent discovery project.</p>
-      <p>Episode data belongs to its respective show and publisher.</p>
+      <p>Independent project. Episode data belongs to its respective show and publisher.</p>
     </footer>
 
     <script type="module" src="./app.js"></script>
