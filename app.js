@@ -1,7 +1,10 @@
 const state = {
   year: "2026",
-  show: "all",
   query: "",
+  shows: {
+    asot: true,
+    abgt: true,
+  },
   hideIds: false,
   mergeRemixes: false,
   hideSingles: false,
@@ -147,7 +150,10 @@ function renderTracklists(episodes) {
     .map((showId) => {
       const showEpisodes = yearEpisodes
         .filter((episode) => episode.show === showId)
-        .sort((a, b) => b.date.localeCompare(a.date));
+        .sort(
+          (a, b) =>
+            b.number - a.number || b.date.localeCompare(a.date),
+        );
       const show = SHOWS[showId];
 
       return `
@@ -188,14 +194,11 @@ function renderTracklists(episodes) {
 function renderStats(stats) {
   const yearData = stats.years[state.year];
   let tracks = TranceStats.applyFilters(yearData.tracks, {
+    selectedShows: state.shows,
     hideIds: state.hideIds,
     mergeRemixes: state.mergeRemixes,
     hideSingles: state.hideSingles,
   });
-
-  if (state.show !== "all") {
-    tracks = tracks.filter((track) => track.shows.includes(state.show));
-  }
 
   const query = state.query.trim().toLowerCase();
   if (query) {
@@ -239,7 +242,16 @@ function renderStats(stats) {
                 : ""
             }
           </td>
-          <td>${track.plays}</td>
+          <td>
+            <span class="table-plays">${track.plays}</span>
+            ${
+              state.shows.asot &&
+              state.shows.abgt &&
+              track.perShow
+                ? `<span class="play-breakdown">ASOT ${track.perShow.asot ?? 0} · ABGT ${track.perShow.abgt ?? 0}</span>`
+                : ""
+            }
+          </td>
           <td>${track.shows.map((show) => show === "asot" ? "ASOT" : "ABGT").join(", ")}</td>
         </tr>
       `,
@@ -273,8 +285,13 @@ async function boot() {
       });
     });
 
-    $("#show-filter").addEventListener("change", (event) => {
-      state.show = event.target.value;
+    $("#show-asot").addEventListener("change", (event) => {
+      state.shows.asot = event.target.checked;
+      renderStats(stats);
+    });
+
+    $("#show-abgt").addEventListener("change", (event) => {
+      state.shows.abgt = event.target.checked;
       renderStats(stats);
     });
 

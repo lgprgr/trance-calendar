@@ -573,6 +573,20 @@ td:nth-child(2) {
   font-size: 11px;
 }
 
+.table-plays {
+  display: block;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-breakdown {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
 .merged-remixes {
   display: flex;
   flex-wrap: wrap;

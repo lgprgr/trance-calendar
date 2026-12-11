@@ -108,4 +108,8 @@ test("aggregateStats normalizes and counts repeated tracks", () => {
   assert.equal(stats.years["2027"].totalEpisodes, 2);
   assert.equal(stats.years["2027"].tracks[0].plays, 2);
   assert.deepEqual(stats.years["2027"].tracks[0].shows, ["asot", "abgt"]);
+  assert.deepEqual(stats.years["2027"].tracks[0].perShow, {
+    asot: 1,
+    abgt: 1,
+  });
 });

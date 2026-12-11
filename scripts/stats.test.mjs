@@ -50,6 +50,7 @@ test("mergeRemixes combines matching artist and base title", () => {
       title: "Track",
       plays: 6,
       shows: ["asot", "abgt"],
+      perShow: { asot: 3, abgt: 3 },
       variants: [
         { title: "Track (DJ Remix)", plays: 2 },
         { title: "Track (Other Mix)", plays: 3 },
@@ -69,6 +70,38 @@ test("applyFilters hides tracks with one total play", () => {
     stats.applyFilters(tracks, { hideSingles: true }).map((track) => track.title),
     ["Two"],
   );
+});
+
+test("show selection is projected before remix merging", () => {
+  const tracks = [
+    {
+      artist: "Artist",
+      title: "Track (DJ Remix)",
+      plays: 3,
+      shows: ["asot", "abgt"],
+      perShow: { asot: 2, abgt: 1 },
+    },
+    {
+      artist: "Artist",
+      title: "Track (Other Mix)",
+      plays: 2,
+      shows: ["asot", "abgt"],
+      perShow: { asot: 1, abgt: 1 },
+    },
+  ];
+
+  const filtered = JSON.parse(
+    JSON.stringify(
+      stats.applyFilters(tracks, {
+        selectedShows: { asot: true, abgt: false },
+        mergeRemixes: true,
+      }),
+    ),
+  );
+
+  assert.equal(filtered[0].plays, 3);
+  assert.deepEqual(filtered[0].perShow, { asot: 3 });
+  assert.deepEqual(filtered[0].shows, ["asot"]);
 });
 
 test("applyFilters keeps exact entries unless remix merging is enabled", () => {

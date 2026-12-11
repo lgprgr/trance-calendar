@@ -44,6 +44,7 @@
           title,
           plays: 0,
           shows: [],
+          perShow: {},
           variants: [],
         };
         byKey.set(key, entry);
@@ -51,6 +52,10 @@
       }
 
       entry.plays += track.plays;
+      const trackPerShow = track.perShow ?? {};
+      Object.entries(trackPerShow).forEach(([show, plays]) => {
+        entry.perShow[show] = (entry.perShow[show] ?? 0) + plays;
+      });
       entry.variants.push({ title: track.title, plays: track.plays });
       track.shows.forEach((show) => {
         if (!entry.shows.includes(show)) entry.shows.push(show);
@@ -62,8 +67,48 @@
     );
   }
 
+  function projectShows(tracks, selectedShows) {
+    const enabledShows = Object.entries(selectedShows ?? {})
+      .filter(([, enabled]) => enabled)
+      .map(([show]) => show);
+
+    if (!enabledShows.length) return [];
+
+    return tracks.flatMap((track) => {
+      const sourcePerShow = track.perShow ?? {};
+      if (
+        !track.perShow &&
+        track.shows?.length === 1
+      ) {
+        sourcePerShow[track.shows[0]] = track.plays;
+      }
+      const projectedPerShow = {};
+      let plays = 0;
+
+      enabledShows.forEach((show) => {
+        const count = sourcePerShow[show] ?? 0;
+        if (count > 0) {
+          projectedPerShow[show] = count;
+          plays += count;
+        }
+      });
+
+      if (!plays) return [];
+
+      return [{
+        ...track,
+        plays,
+        shows: enabledShows.filter((show) => projectedPerShow[show]),
+        perShow: projectedPerShow,
+      }];
+    });
+  }
+
   function applyFilters(tracks, options) {
-    let filtered = tracks.slice();
+    let filtered = projectShows(
+      tracks,
+      options.selectedShows ?? { asot: true, abgt: true },
+    );
 
     if (options.hideIds) {
       filtered = filtered.filter((track) => !isIdTrack(track));
@@ -85,5 +130,6 @@
     baseTitle,
     isIdTrack,
     mergeRemixes,
+    projectShows,
   };
 })(globalThis);

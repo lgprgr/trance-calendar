@@ -56,18 +56,20 @@
 
           <div class="stats-toolbar">
             <label>
-              <span>Show</span>
-              <select id="show-filter">
-                <option value="all">All shows</option>
-                <option value="asot">A State of Trance</option>
-                <option value="abgt">Group Therapy</option>
-              </select>
-            </label>
-            <label>
               <span>Search</span>
               <input id="track-search" type="search" placeholder="Artist or title" />
             </label>
             <div class="stats-switches">
+              <label class="switch-control">
+                <input id="show-asot" type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>A State of Trance</span>
+              </label>
+              <label class="switch-control">
+                <input id="show-abgt" type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Group Therapy</span>
+              </label>
               <label class="switch-control">
                 <input id="hide-ids" type="checkbox" />
                 <span class="switch-track" aria-hidden="true"></span>

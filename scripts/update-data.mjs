@@ -154,11 +154,13 @@ export function aggregateStats(episodes, updatedAt) {
           title: track.title,
           plays: 0,
           shows: [],
+          perShow: {},
         };
         yearData.tracks.push(entry);
       }
       entry.plays += 1;
       if (!entry.shows.includes(episode.show)) entry.shows.push(episode.show);
+      entry.perShow[episode.show] = (entry.perShow[episode.show] ?? 0) + 1;
     }
   }
 
