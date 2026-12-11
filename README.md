@@ -40,11 +40,14 @@ The scheduled GitHub Action runs every Saturday at 21:30 UTC. It:
 5. Updates the latest/next episode dates in `data/shows.json`.
 6. Commits and pushes the changed data files.
 
-The optional Spotify link switch makes track names clickable. ASOT tracks use
-exact Spotify URLs from the official Spotify embed. Group Therapy tracks use
-an exact Spotify API match when `SPOTIFY_CLIENT_ID` and
-`SPOTIFY_CLIENT_SECRET` are configured; otherwise they use a Spotify search
-URL.
+The optional Spotify link switch makes track names clickable. Exact ASOT
+Spotify URLs are reused for identical tracks in Group Therapy. Group Therapy
+tracks without an ASOT match use an exact Spotify API match when
+`SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` are configured; otherwise
+they use a Spotify search URL.
+
+Exact links use the `spotify:track:` URI so Safari can open the Spotify app
+when it is installed. Search fallback links remain regular Spotify web URLs.
 
 The Pages workflow deploys the static site after that push. A browser reload
 is required to load the newly deployed JSON files. The header's "Data

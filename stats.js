@@ -12,6 +12,13 @@
     return /\bid\b/i.test(`${track.artist ?? ""} ${track.title ?? ""}`);
   }
 
+  function spotifyLinkHref(url) {
+    const match = String(url ?? "").match(
+      /open\.spotify\.com\/track\/([A-Za-z0-9]+)/,
+    );
+    return match ? `spotify:track:${match[1]}` : String(url ?? "");
+  }
+
   function baseTitle(title) {
     let result = String(title).trim();
     let previous;
@@ -144,5 +151,6 @@
     isIdTrack,
     mergeRemixes,
     projectShows,
+    spotifyLinkHref,
   };
 })(globalThis);

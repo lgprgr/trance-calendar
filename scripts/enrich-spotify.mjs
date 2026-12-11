@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import {
   aggregateStats,
+  attachSpotifyUrls,
   fetchASOTEpisode,
   fetchSpotifyTrackUrl,
   getSpotifySearchUrl,
@@ -69,6 +70,7 @@ const enrichedASOT = await mapWithConcurrency(
 const asotByNumber = new Map(
   enrichedASOT.map((episode) => [episode.number, episode]),
 );
+const asotTracklist = enrichedASOT.flatMap((episode) => episode.tracklist);
 
 for (const episode of episodes) {
   if (episode.show === "asot") {
@@ -83,6 +85,7 @@ for (const episode of episodes) {
           getSpotifySearchUrl(track),
       })),
     );
+    episode.tracklist = attachSpotifyUrls(episode.tracklist, asotTracklist);
   }
 }
 

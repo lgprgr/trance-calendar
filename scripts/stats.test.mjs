@@ -18,6 +18,17 @@ test("isIdTrack hides full and partial IDs", () => {
   assert.equal(stats.isIdTrack({ artist: "IDM Artist", title: "Track" }), false);
 });
 
+test("spotifyLinkHref opens exact tracks with the Spotify app URI", () => {
+  assert.equal(
+    stats.spotifyLinkHref("https://open.spotify.com/track/abc123"),
+    "spotify:track:abc123",
+  );
+  assert.equal(
+    stats.spotifyLinkHref("https://open.spotify.com/search/Artist%20Track"),
+    "https://open.spotify.com/search/Artist%20Track",
+  );
+});
+
 test("mergeRemixes combines matching artist and base title", () => {
   const tracks = [
     {

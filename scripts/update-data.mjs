@@ -484,6 +484,13 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
     }
   }
 
+  if (abgtEpisode) {
+    abgtEpisode.tracklist = attachSpotifyUrls(
+      abgtEpisode.tracklist,
+      asotEpisode.tracklist,
+    );
+  }
+
   const upsertEpisode = (episode) => {
     const existingIndex = episodes.findIndex(
       (item) => item.show === episode.show && item.number === episode.number,
