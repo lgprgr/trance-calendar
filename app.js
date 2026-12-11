@@ -4,6 +4,7 @@ const state = {
   query: "",
   hideIds: false,
   mergeRemixes: false,
+  hideSingles: false,
 };
 
 const SHOWS = {
@@ -66,6 +67,14 @@ function relativeDate(value) {
   if (diff === 1) return "Tomorrow";
   if (diff > 1) return `In ${diff} days`;
   return "Date passed";
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Data request failed (${response.status})`);
+  }
+  return response.json();
 }
 
 function renderShows(shows) {
@@ -134,7 +143,6 @@ function renderTracklists(episodes) {
     (episode) => episode.date.slice(0, 4) === state.year,
   );
 
-  $("#tracklist-heading").textContent = `${state.year} tracklists`;
   $("#tracklist-content").innerHTML = ["asot", "abgt"]
     .map((showId) => {
       const showEpisodes = yearEpisodes
@@ -182,6 +190,7 @@ function renderStats(stats) {
   let tracks = TranceStats.applyFilters(yearData.tracks, {
     hideIds: state.hideIds,
     mergeRemixes: state.mergeRemixes,
+    hideSingles: state.hideSingles,
   });
 
   if (state.show !== "all") {
@@ -190,13 +199,13 @@ function renderStats(stats) {
 
   const query = state.query.trim().toLowerCase();
   if (query) {
-    tracks = tracks.filter((track) =>
-      `${track.artist} ${track.title}`.toLowerCase().includes(query),
-    );
+    tracks = tracks.filter((track) => {
+      const variantTitles = track.variants?.map((variant) => variant.title) ?? [];
+      return `${track.artist} ${track.title} ${variantTitles.join(" ")}`
+        .toLowerCase()
+        .includes(query);
+    });
   }
-
-  $("#statistics-heading").textContent =
-    `${state.year} most-played tracks`;
 
   if (!tracks.length) {
     $("#stats-body").innerHTML = `
@@ -219,6 +228,16 @@ function renderStats(stats) {
           <td>
             <span class="table-track">${escapeHtml(track.title)}</span>
             <span class="table-artist">${escapeHtml(track.artist)}</span>
+            ${
+              state.mergeRemixes && track.variants?.length > 1
+                ? `<span class="merged-remixes">${track.variants
+                    .map(
+                      (variant) =>
+                        `<span>${escapeHtml(variant.title)} <b>${variant.plays}</b></span>`,
+                    )
+                    .join("")}</span>`
+                : ""
+            }
           </td>
           <td>${track.plays}</td>
           <td>${track.shows.map((show) => show === "asot" ? "ASOT" : "ABGT").join(", ")}</td>
@@ -239,20 +258,10 @@ function renderYear(shows, episodes, stats) {
 
 async function boot() {
   try {
-    const [showsResponse, episodesResponse, statsResponse] = await Promise.all([
-      fetch("./data/shows.json"),
-      fetch("./data/episodes.json"),
-      fetch("./data/stats.json"),
-    ]);
-
-    if (!showsResponse.ok || !episodesResponse.ok || !statsResponse.ok) {
-      throw new Error("Unable to load calendar data.");
-    }
-
     const [shows, episodes, stats] = await Promise.all([
-      showsResponse.json(),
-      episodesResponse.json(),
-      statsResponse.json(),
+      fetchJson("./data/shows.json"),
+      fetchJson("./data/episodes.json"),
+      fetchJson("./data/stats.json"),
     ]);
 
     renderYear(shows, episodes, stats);
@@ -281,6 +290,11 @@ async function boot() {
 
     $("#merge-remixes").addEventListener("change", (event) => {
       state.mergeRemixes = event.target.checked;
+      renderStats(stats);
+    });
+
+    $("#hide-singles").addEventListener("change", (event) => {
+      state.hideSingles = event.target.checked;
       renderStats(stats);
     });
   } catch (error) {

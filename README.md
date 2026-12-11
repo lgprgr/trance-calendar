@@ -30,8 +30,20 @@ npm test
 npm run update-data
 ```
 
-The scheduled GitHub Action runs the updater every Friday. It stores each
-new episode in `data/episodes.json` and rebuilds `data/stats.json`.
+The scheduled GitHub Action runs every Friday at 21:30 UTC. It:
+
+1. Loads the latest ASOT episode and tracklist.
+2. Loads the next ABGT episode when its YouTube description contains a
+   tracklist.
+3. Upserts each episode into `data/episodes.json`.
+4. Rebuilds `data/stats.json` from every stored episode.
+5. Updates the latest/next episode dates in `data/shows.json`.
+6. Commits and pushes the changed data files.
+
+The Pages workflow deploys the static site after that push. A browser reload
+is required to load the newly deployed JSON files. The header's "Data
+refreshed" status applies to the full page because all three areas use the
+same refreshed data files.
 
 ## 2026 test data
 
@@ -49,11 +61,15 @@ npm run backfill-2026
 The 2027 statistics view is intentionally active and empty until the first
 2027 episode is stored. The 2026 view is the default.
 
-The statistics page has two optional switches:
+The statistics page has three optional switches:
 
 - **Hide IDs** removes tracks that contain a standalone `ID` marker.
 - **Merge remixes** combines tracks with the same artist and base title,
   ignoring remix/rework/mix suffixes.
+- **Hide one-play tracks** removes tracks with only one appearance.
+
+When remix merging is active, the table shows each merged title and the
+number of appearances contributing to the combined total.
 
 ## GitHub Pages
 

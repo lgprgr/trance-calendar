@@ -20,7 +20,7 @@
       previous = result;
       result = result
         .replace(
-          /\s*\([^)]*(?:remix|rework|edit|mix|vip|bootleg|dub)[^)]*\)\s*$/i,
+          /\s*(?:\([^)]*(?:remix|rework|edit|mix|vip|bootleg|dub)[^)]*\)|\[[^\]]*(?:remix|rework|edit|mix|vip|bootleg|dub)[^\]]*\])\s*$/i,
           "",
         )
         .trim();
@@ -44,12 +44,14 @@
           title,
           plays: 0,
           shows: [],
+          variants: [],
         };
         byKey.set(key, entry);
         merged.push(entry);
       }
 
       entry.plays += track.plays;
+      entry.variants.push({ title: track.title, plays: track.plays });
       track.shows.forEach((show) => {
         if (!entry.shows.includes(show)) entry.shows.push(show);
       });
@@ -69,6 +71,10 @@
 
     if (options.mergeRemixes) {
       filtered = mergeRemixes(filtered);
+    }
+
+    if (options.hideSingles) {
+      filtered = filtered.filter((track) => track.plays > 1);
     }
 
     return filtered;

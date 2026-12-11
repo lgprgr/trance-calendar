@@ -19,6 +19,7 @@
           <strong>Trance Calendar</strong>
         </a>
         <div class="header-actions">
+          <p id="data-status" class="data-status">Loading…</p>
           <span class="year-label">Year</span>
           <div class="year-switch" aria-label="Select year">
             <button type="button" data-year="2026" class="active">2026</button>
@@ -32,9 +33,7 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Upcoming episodes</p>
-              <h1>Upcoming episodes</h1>
             </div>
-            <p id="data-status" class="data-status">Loading…</p>
           </div>
           <div class="calendar-list" id="show-grid"></div>
         </section>
@@ -43,9 +42,7 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Episode tracklists</p>
-              <h2 id="tracklist-heading">2026 tracklists</h2>
             </div>
-            <p class="panel-note">Open an episode to see its tracks.</p>
           </div>
           <div class="show-grid tracklists-grid" id="tracklist-content"></div>
         </section>
@@ -54,7 +51,6 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Annual statistics</p>
-              <h2 id="statistics-heading">2026 most-played tracks</h2>
             </div>
           </div>
 
@@ -81,6 +77,11 @@
                 <input id="merge-remixes" type="checkbox" />
                 <span class="switch-track" aria-hidden="true"></span>
                 <span>Merge remixes</span>
+              </label>
+              <label class="switch-control">
+                <input id="hide-singles" type="checkbox" />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>Hide one-play tracks</span>
               </label>
             </div>
           </div>

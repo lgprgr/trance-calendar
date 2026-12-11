@@ -50,8 +50,25 @@ test("mergeRemixes combines matching artist and base title", () => {
       title: "Track",
       plays: 6,
       shows: ["asot", "abgt"],
+      variants: [
+        { title: "Track (DJ Remix)", plays: 2 },
+        { title: "Track (Other Mix)", plays: 3 },
+        { title: "Track", plays: 1 },
+      ],
     },
   ]);
+});
+
+test("applyFilters hides tracks with one total play", () => {
+  const tracks = [
+    { artist: "Artist", title: "One", plays: 1, shows: ["asot"] },
+    { artist: "Artist", title: "Two", plays: 2, shows: ["asot"] },
+  ];
+
+  assert.deepEqual(
+    stats.applyFilters(tracks, { hideSingles: true }).map((track) => track.title),
+    ["Two"],
+  );
 });
 
 test("applyFilters keeps exact entries unless remix merging is enabled", () => {
