@@ -8,6 +8,7 @@ const state = {
   hideIds: true,
   mergeRemixes: true,
   hideSingles: true,
+  spotifyLinks: false,
 };
 
 const SHOWS = {
@@ -229,14 +230,20 @@ function renderStats(stats) {
         <tr>
           <td>${String(index + 1).padStart(2, "0")}</td>
           <td>
-            <span class="table-track">${escapeHtml(track.title)}</span>
+            ${
+              state.spotifyLinks && track.spotifyUrl
+                ? `<a class="spotify-link" href="${escapeHtml(track.spotifyUrl)}" target="_blank" rel="noreferrer">${escapeHtml(track.title)}</a>`
+                : `<span class="table-track">${escapeHtml(track.title)}</span>`
+            }
             <span class="table-artist">${escapeHtml(track.artist)}</span>
             ${
               state.mergeRemixes && track.variants?.length > 1
                 ? `<span class="merged-remixes">${track.variants
                     .map(
                       (variant) =>
-                        `<span>${escapeHtml(variant.title)} <b>${variant.plays}</b></span>`,
+                        state.spotifyLinks && variant.spotifyUrl
+                          ? `<span><a class="spotify-link" href="${escapeHtml(variant.spotifyUrl)}" target="_blank" rel="noreferrer">${escapeHtml(variant.title)}</a> <b>${variant.plays}</b></span>`
+                          : `<span>${escapeHtml(variant.title)} <b>${variant.plays}</b></span>`,
                     )
                     .join("")}</span>`
                 : ""
@@ -311,6 +318,11 @@ async function boot() {
 
     $("#hide-singles").addEventListener("change", (event) => {
       state.hideSingles = event.target.checked;
+      renderStats(stats);
+    });
+
+    $("#spotify-links").addEventListener("change", (event) => {
+      state.spotifyLinks = event.target.checked;
       renderStats(stats);
     });
   } catch (error) {

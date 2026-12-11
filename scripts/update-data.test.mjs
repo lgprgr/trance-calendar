@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   aggregateStats,
+  attachSpotifyUrls,
+  getSpotifySearchUrl,
   parseABGTTracklist,
   parseSpotifyTracklist,
   parseTracklist,
@@ -25,14 +27,49 @@ test("parseSpotifyTracklist reads embedded Spotify track data", () => {
   const html = `
     <script id="__NEXT_DATA__">
       {"props":{"pageProps":{"state":{"data":{"entity":{"trackList":[
-        {"title":"Intro","subtitle":"Artist"}
+        {"title":"Intro","subtitle":"Artist","uri":"spotify:track:abc123"}
       ]}}}}}}
     </script>
   `;
 
   assert.deepEqual(parseSpotifyTracklist(html), [
-    { artist: "Artist", title: "Intro", label: "" },
+    {
+      artist: "Artist",
+      title: "Intro",
+      label: "",
+      spotifyUrl: "https://open.spotify.com/track/abc123",
+    },
   ]);
+});
+
+test("attachSpotifyUrls matches ASOT titles and artists", () => {
+  const tracklist = [
+    {
+      artist: "Young Parisians feat. Ben Lost",
+      title: "Jump The Next Train (Omar Sherif Remix)",
+      label: "",
+    },
+  ];
+  const spotifyTracks = [
+    {
+      artist: "Young Parisians, Ben Lost, Omar Sherif",
+      title: "Jump The Next Train (ASOT 1306) - Omar Sherif Remix",
+      label: "",
+      spotifyUrl: "https://open.spotify.com/track/abc123",
+    },
+  ];
+
+  assert.equal(
+    attachSpotifyUrls(tracklist, spotifyTracks)[0].spotifyUrl,
+    "https://open.spotify.com/track/abc123",
+  );
+});
+
+test("getSpotifySearchUrl creates a public fallback", () => {
+  assert.equal(
+    getSpotifySearchUrl({ artist: "Artist", title: "Track Name" }),
+    "https://open.spotify.com/search/Artist%20Track%20Name",
+  );
 });
 
 test("parseABGTTracklist handles timestamps and show markers", () => {
@@ -93,13 +130,27 @@ test("aggregateStats normalizes and counts repeated tracks", () => {
         show: "asot",
         number: 1,
         date: "2027-01-01",
-        tracklist: [{ artist: "Artist", title: "Track", label: "" }],
+        tracklist: [
+          {
+            artist: "Artist",
+            title: "Track",
+            label: "",
+            spotifyUrl: "https://open.spotify.com/track/abc123",
+          },
+        ],
       },
       {
         show: "abgt",
         number: 2,
         date: "2027-01-08",
-        tracklist: [{ artist: "Artist", title: "Track", label: "" }],
+        tracklist: [
+          {
+            artist: "Artist",
+            title: "Track",
+            label: "",
+            spotifyUrl: "https://open.spotify.com/search/Artist%20Track",
+          },
+        ],
       },
     ],
     "2027-01-08T00:00:00Z",
@@ -112,4 +163,8 @@ test("aggregateStats normalizes and counts repeated tracks", () => {
     asot: 1,
     abgt: 1,
   });
+  assert.equal(
+    stats.years["2027"].tracks[0].spotifyUrl,
+    "https://open.spotify.com/track/abc123",
+  );
 });

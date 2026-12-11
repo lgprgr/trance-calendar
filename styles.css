@@ -605,6 +605,18 @@ td:nth-child(2) {
   font-weight: 750;
 }
 
+.spotify-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(99, 217, 255, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.spotify-link:hover {
+  color: var(--accent);
+}
+
 .table-artist {
   display: block;
   margin-top: 2px;

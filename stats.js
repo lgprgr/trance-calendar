@@ -46,17 +46,30 @@
           shows: [],
           perShow: {},
           variants: [],
+          spotifyUrl: null,
         };
         byKey.set(key, entry);
         merged.push(entry);
       }
 
       entry.plays += track.plays;
+      if (
+        track.spotifyUrl &&
+        (!entry.spotifyUrl ||
+          entry.spotifyUrl.includes("/search/") &&
+            track.spotifyUrl.includes("/track/"))
+      ) {
+        entry.spotifyUrl = track.spotifyUrl;
+      }
       const trackPerShow = track.perShow ?? {};
       Object.entries(trackPerShow).forEach(([show, plays]) => {
         entry.perShow[show] = (entry.perShow[show] ?? 0) + plays;
       });
-      entry.variants.push({ title: track.title, plays: track.plays });
+      entry.variants.push({
+        title: track.title,
+        plays: track.plays,
+        spotifyUrl: track.spotifyUrl ?? null,
+      });
       track.shows.forEach((show) => {
         if (!entry.shows.includes(show)) entry.shows.push(show);
       });

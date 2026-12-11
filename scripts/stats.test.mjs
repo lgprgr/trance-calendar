@@ -25,18 +25,21 @@ test("mergeRemixes combines matching artist and base title", () => {
       title: "Track (DJ Remix)",
       plays: 2,
       shows: ["asot"],
+      spotifyUrl: "https://open.spotify.com/track/abc123",
     },
     {
       artist: "Artist",
       title: "Track (Other Mix)",
       plays: 3,
       shows: ["abgt"],
+      spotifyUrl: "https://open.spotify.com/search/Artist%20Track",
     },
     {
       artist: "Artist",
       title: "Track",
       plays: 1,
       shows: ["asot"],
+      spotifyUrl: null,
     },
   ];
 
@@ -51,10 +54,19 @@ test("mergeRemixes combines matching artist and base title", () => {
       plays: 6,
       shows: ["asot", "abgt"],
       perShow: { asot: 3, abgt: 3 },
+      spotifyUrl: "https://open.spotify.com/track/abc123",
       variants: [
-        { title: "Track (DJ Remix)", plays: 2 },
-        { title: "Track (Other Mix)", plays: 3 },
-        { title: "Track", plays: 1 },
+        {
+          title: "Track (DJ Remix)",
+          plays: 2,
+          spotifyUrl: "https://open.spotify.com/track/abc123",
+        },
+        {
+          title: "Track (Other Mix)",
+          plays: 3,
+          spotifyUrl: "https://open.spotify.com/search/Artist%20Track",
+        },
+        { title: "Track", plays: 1, spotifyUrl: null },
       ],
     },
   ]);
