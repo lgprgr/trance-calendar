@@ -15,7 +15,7 @@
       <a class="brand" href="#top">Trance Calendar</a>
       <nav aria-label="Primary navigation">
         <a href="#shows">Upcoming</a>
-        <a href="#tracklist">Latest tracklist</a>
+        <a href="#tracklist">Tracklists</a>
         <a href="#statistics">Statistics</a>
       </nav>
     </header>
@@ -35,12 +35,11 @@
       <section class="section section-tracklist" id="tracklist">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Latest tracklist</p>
-            <h2 id="tracklist-title">Loading…</h2>
+            <p class="eyebrow">Tracklists</p>
+            <h2>Past episodes</h2>
           </div>
-          <p class="tracklist-meta" id="tracklist-meta"></p>
         </div>
-        <div class="tracklist" id="tracklist-content"></div>
+        <div id="tracklist-content"></div>
       </section>
 
       <section class="section" id="statistics">
@@ -78,7 +77,6 @@
                 <th>Track</th>
                 <th>Plays</th>
                 <th>Shows</th>
-                <th>Beatport</th>
               </tr>
             </thead>
             <tbody id="stats-body"></tbody>
@@ -91,6 +89,6 @@
       <p>Independent project. Episode data belongs to its respective show and publisher.</p>
     </footer>
 
-    <script type="module" src="./app.js"></script>
+    <script defer src="./app.js"></script>
   </body>
 </html>

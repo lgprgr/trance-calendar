@@ -106,8 +106,7 @@ h2 {
   font-size: clamp(34px, 5vw, 52px);
 }
 
-.data-status,
-.tracklist-meta {
+.data-status {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
@@ -177,10 +176,65 @@ h2 {
   color: #5a38b5;
 }
 
-.tracklist {
+.show-tracklists {
+  margin-top: 48px;
+}
+
+.show-tracklists:first-child {
+  margin-top: 0;
+}
+
+.show-tracklists h3 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.episode-details {
+  border-top: 1px solid rgba(20, 18, 25, 0.13);
+}
+
+.episode-details:last-child {
+  border-bottom: 1px solid rgba(20, 18, 25, 0.13);
+}
+
+.episode-details summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 66px;
+  padding: 0 8px;
+  cursor: pointer;
+  list-style: none;
+  color: #716d78;
+  font-size: 13px;
+}
+
+.episode-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.episode-details summary::after {
+  content: "+";
+  color: #141219;
+  font-size: 22px;
+}
+
+.episode-details[open] summary::after {
+  content: "−";
+}
+
+.episode-summary-number {
+  color: #141219;
+  font-weight: 750;
+}
+
+.episode-tracklist {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   column-gap: 48px;
+  padding: 10px 0 24px;
 }
 
 .track-row {
@@ -318,12 +372,6 @@ td:nth-child(2) {
   font-size: 12px;
 }
 
-.beatport-link {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .empty-row td {
   height: 120px;
   color: var(--muted);
@@ -357,13 +405,12 @@ footer p {
     display: block;
   }
 
-  .data-status,
-  .tracklist-meta {
+  .data-status {
     margin-top: 16px;
   }
 
   .show-grid,
-  .tracklist {
+  .episode-tracklist {
     grid-template-columns: 1fr;
   }
 
@@ -379,5 +426,13 @@ footer p {
   .stats-toolbar select,
   .stats-toolbar input {
     width: 100%;
+  }
+
+  .episode-details summary {
+    grid-template-columns: 1fr auto;
+  }
+
+  .episode-details summary span:nth-child(2) {
+    display: none;
   }
 }

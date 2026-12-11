@@ -69,6 +69,62 @@ export function parseTracklist(html) {
   });
 }
 
+export function parseABGTTracklist(description) {
+  const tracklistStart = description.indexOf("Tracklist:");
+  const source = tracklistStart === -1
+    ? description
+    : description.slice(tracklistStart + "Tracklist:".length);
+
+  const lines = source
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) =>
+      /^\d{2}:\d{2}:\d{2}\s/.test(line) ||
+      /^\(\d{2}:\d{2}(?::\d{2})?\)\s/.test(line),
+    );
+
+  return lines
+    .map((line) =>
+      line.replace(
+        /^(?:\d{2}:\d{2}:\d{2}|\(\d{2}:\d{2}(?::\d{2})?\))\s*/,
+        "",
+      ),
+    )
+    .filter((line) => !/^Intro(?:\s|$)/i.test(line))
+    .map((line) => {
+      line = line.replace(
+        /^(?:RECORD OF THE WEEK:|PUSH THE BUTTON:|FLASHBACK:|GUEST MIX:[^:]+:)\s*/i,
+        "",
+      );
+
+      const labelMatch = line.match(/\(([^()]*)\)\s*$/);
+      const label = labelMatch?.[1]?.trim() ?? "";
+      line = line.replace(/\s*\([^()]*\)\s*$/, "").trim();
+
+      const separator = line.indexOf(" - ");
+      const artist = (separator === -1 ? line : line.slice(0, separator)).trim();
+      const title = (separator === -1 ? "" : line.slice(separator + 3)).trim();
+
+      return { artist, title: title || artist, label };
+    })
+    .filter((track) => track.artist && track.title);
+}
+
+export function parseSpotifyTracklist(html) {
+  const match = html.match(
+    /<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/,
+  );
+  if (!match) return [];
+
+  const data = JSON.parse(match[1]);
+  const tracks = data?.props?.pageProps?.state?.data?.entity?.trackList ?? [];
+  return tracks.map((track) => ({
+    artist: track.subtitle ?? "",
+    title: track.title ?? "",
+    label: "",
+  }));
+}
+
 function normalizeTrack(track) {
   return `${track.artist} – ${track.title}`
     .toLowerCase()
@@ -98,8 +154,6 @@ export function aggregateStats(episodes, updatedAt) {
           title: track.title,
           plays: 0,
           shows: [],
-          beatportRank: null,
-          spotifyPopularity: null,
         };
         yearData.tracks.push(entry);
       }
@@ -121,10 +175,144 @@ export function aggregateStats(episodes, updatedAt) {
   return { updatedAt, years: byYear };
 }
 
-function nextThursday(date) {
-  const result = new Date(date);
-  result.setUTCDate(result.getUTCDate() + ((4 - result.getUTCDay() + 7) % 7 || 7));
+function previousThursday(date) {
+  const result = new Date(`${date.slice(0, 10)}T12:00:00Z`);
+  result.setUTCDate(result.getUTCDate() - ((result.getUTCDay() + 3) % 7));
   return result.toISOString().slice(0, 10);
+}
+
+function addDays(date, days) {
+  const result = new Date(`${date}T12:00:00Z`);
+  result.setUTCDate(result.getUTCDate() + days);
+  return result.toISOString().slice(0, 10);
+}
+
+function extractYouTubeInitialData(html) {
+  const match = html.match(/(?:var )?ytInitialData\s*=\s*(\{.+?\});<\/script>/);
+  if (!match) throw new Error("YouTube initial data was not found.");
+  return JSON.parse(match[1]);
+}
+
+function findYouTubeVideo(data, episodeNumber) {
+  const target = `Group Therapy ${episodeNumber}`;
+  const stack = [data];
+  let fallback;
+
+  while (stack.length) {
+    const value = stack.pop();
+    if (!value || typeof value !== "object") continue;
+
+    if (typeof value.videoId === "string") {
+      const title = value.title?.runs?.[0]?.text;
+      if (typeof title === "string" && title.includes(target)) {
+        if (
+          title.startsWith(`Group Therapy ${episodeNumber} with Above & Beyond`) ||
+          title.startsWith(
+            `Above & Beyond: Group Therapy ${episodeNumber} live at`,
+          )
+        ) {
+          return value.videoId;
+        }
+        fallback ??= value.videoId;
+      }
+    }
+
+    for (const nested of Object.values(value)) {
+      if (nested && typeof nested === "object") stack.push(nested);
+    }
+  }
+
+  if (fallback) return fallback;
+  throw new Error(`Could not find Group Therapy ${episodeNumber} on YouTube.`);
+}
+
+export async function fetchASOTEpisode(number, fetchImpl = fetch) {
+  const response = await fetchImpl(
+    `https://www.astateoftrance.com/listen-now-asot-${number}/`,
+  );
+  if (!response.ok) throw new Error(`ASOT ${number} returned ${response.status}`);
+
+  const html = await response.text();
+  let tracklist = parseTracklist(html);
+  if (!tracklist.length) {
+    const spotifyMatch = html.match(
+      /open\.spotify\.com\/embed\/album\/([A-Za-z0-9]+)/,
+    );
+    if (!spotifyMatch) {
+      throw new Error(`No tracklist found for ASOT ${number}.`);
+    }
+
+    const spotifyResponse = await fetchImpl(
+      `https://open.spotify.com/embed/album/${spotifyMatch[1]}`,
+    );
+    if (!spotifyResponse.ok) {
+      throw new Error(`Spotify ASOT ${number} returned ${spotifyResponse.status}`);
+    }
+    tracklist = parseSpotifyTracklist(await spotifyResponse.text());
+  }
+  if (!tracklist.length) throw new Error(`No tracklist found for ASOT ${number}.`);
+
+  const publishedMatch = html.match(/"datePublished":"([^"]+)"/);
+  if (!publishedMatch) throw new Error(`No publication date found for ASOT ${number}.`);
+
+  return {
+    show: "asot",
+    number,
+    date: previousThursday(publishedMatch[1]),
+    tracklist,
+  };
+}
+
+export async function fetchABGTEpisode(number, fetchImpl = fetch) {
+  const query = encodeURIComponent(`Above & Beyond Group Therapy ${number}`);
+  const searchResponse = await fetchImpl(
+    `https://www.youtube.com/results?search_query=${query}`,
+    { headers: { "User-Agent": "Mozilla/5.0" } },
+  );
+  if (!searchResponse.ok) {
+    throw new Error(`YouTube search for ABGT ${number} returned ${searchResponse.status}`);
+  }
+
+  const searchHtml = await searchResponse.text();
+  let videoId;
+  try {
+    videoId = findYouTubeVideo(extractYouTubeInitialData(searchHtml), number);
+  } catch (error) {
+    const fallbackMatch = searchHtml.match(/"videoId":"([A-Za-z0-9_-]+)"/);
+    if (
+      !fallbackMatch ||
+      !searchHtml.includes(`Group Therapy ${number} with Above`)
+    ) {
+      throw error;
+    }
+    videoId = fallbackMatch[1];
+  }
+  const watchResponse = await fetchImpl(`https://www.youtube.com/watch?v=${videoId}`, {
+    headers: { "User-Agent": "Mozilla/5.0" },
+  });
+  if (!watchResponse.ok) {
+    throw new Error(`YouTube ABGT ${number} returned ${watchResponse.status}`);
+  }
+
+  const watchHtml = await watchResponse.text();
+  const descriptionMatch = watchHtml.match(
+    /"shortDescription":"((?:[^"\\]|\\.)*)"/,
+  );
+  const dateMatch = watchHtml.match(/"publishDate":"([^"]+)"/);
+  if (!descriptionMatch || !dateMatch) {
+    throw new Error(`YouTube metadata missing for ABGT ${number}.`);
+  }
+
+  const description = JSON.parse(`"${descriptionMatch[1]}"`);
+  const tracklist = parseABGTTracklist(description);
+  if (!tracklist.length) throw new Error(`No tracklist found for ABGT ${number}.`);
+
+  return {
+    show: "abgt",
+    number,
+    date: dateMatch[1].slice(0, 10),
+    tracklist,
+  };
 }
 
 export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
@@ -137,13 +325,6 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
 
   if (!latestMatch) throw new Error("Could not find a current ASOT episode.");
 
-  const episodeUrl = `https://www.astateoftrance.com/listen-now-asot-${latestMatch}/`;
-  const episodeResponse = await fetchImpl(episodeUrl);
-  if (!episodeResponse.ok) throw new Error(`ASOT episode returned ${episodeResponse.status}`);
-  const episodeHtml = await episodeResponse.text();
-  const tracklist = parseTracklist(episodeHtml);
-  if (!tracklist.length) throw new Error(`No tracklist found for ASOT ${latestMatch}.`);
-
   const updatedAt = now.toISOString();
   const [shows, episodes] = await Promise.all([
     readFile("./data/shows.json", "utf8").then(JSON.parse),
@@ -151,31 +332,55 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
   ]);
 
   const asot = shows.shows.find((show) => show.id === "asot");
-  const episodeDate = now.toISOString().slice(0, 10);
-  const episode = {
-    show: "asot",
-    number: latestMatch,
-    date: episodeDate,
-    tracklist,
+  const abgt = shows.shows.find((show) => show.id === "abgt");
+  const asotEpisode = await fetchASOTEpisode(latestMatch, fetchImpl);
+  let abgtEpisode;
+
+  try {
+    abgtEpisode = await fetchABGTEpisode(abgt.latestEpisode.number + 1, fetchImpl);
+  } catch (error) {
+    if (
+      !error.message.includes("Could not find") &&
+      !error.message.includes("No tracklist")
+    ) {
+      throw error;
+    }
+  }
+
+  const upsertEpisode = (episode) => {
+    const existingIndex = episodes.findIndex(
+      (item) => item.show === episode.show && item.number === episode.number,
+    );
+    if (existingIndex === -1) episodes.push(episode);
+    else episodes[existingIndex] = episode;
   };
 
-  const existingIndex = episodes.findIndex(
-    (item) => item.show === "asot" && item.number === latestMatch,
-  );
-  if (existingIndex === -1) episodes.push(episode);
-  else episodes[existingIndex] = episode;
+  upsertEpisode(asotEpisode);
+  if (abgtEpisode) upsertEpisode(abgtEpisode);
 
   asot.latestEpisode = {
-    number: latestMatch,
-    title: `A State of Trance ${latestMatch}`,
-    date: episodeDate,
-    tracklist,
+    number: asotEpisode.number,
+    title: `A State of Trance ${asotEpisode.number}`,
+    date: asotEpisode.date,
   };
   asot.nextEpisode = {
-    number: latestMatch + 1,
-    title: `A State of Trance ${latestMatch + 1}`,
-    date: nextThursday(now),
+    number: asotEpisode.number + 1,
+    title: `A State of Trance ${asotEpisode.number + 1}`,
+    date: addDays(asotEpisode.date, 7),
   };
+
+  if (abgtEpisode) {
+    abgt.latestEpisode = {
+      number: abgtEpisode.number,
+      title: `Group Therapy ${abgtEpisode.number}`,
+      date: abgtEpisode.date,
+    };
+    abgt.nextEpisode = {
+      number: abgtEpisode.number + 1,
+      title: `Group Therapy ${abgtEpisode.number + 1}`,
+      date: addDays(abgtEpisode.date, 7),
+    };
+  }
   shows.updatedAt = updatedAt;
 
   const stats = aggregateStats(episodes, updatedAt);
@@ -185,12 +390,22 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
     writeFile("./data/stats.json", `${JSON.stringify(stats, null, 2)}\n`),
   ]);
 
-  return { number: latestMatch, tracks: tracklist.length };
+  return {
+    asot: { number: asotEpisode.number, tracks: asotEpisode.tracklist.length },
+    abgt: abgtEpisode
+      ? { number: abgtEpisode.number, tracks: abgtEpisode.tracklist.length }
+      : null,
+  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   updateData()
-    .then((result) => console.log(`Updated ASOT ${result.number}: ${result.tracks} tracks.`))
+    .then((result) =>
+      console.log(
+        `Updated ASOT ${result.asot.number}: ${result.asot.tracks} tracks; ` +
+          `ABGT ${result.abgt ? result.abgt.number : "unchanged"}.`,
+      ),
+    )
     .catch((error) => {
       console.error(error);
       process.exitCode = 1;

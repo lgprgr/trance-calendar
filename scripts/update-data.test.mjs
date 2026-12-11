@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { aggregateStats, parseTracklist } from "./update-data.mjs";
+import {
+  aggregateStats,
+  parseABGTTracklist,
+  parseSpotifyTracklist,
+  parseTracklist,
+} from "./update-data.mjs";
 
 test("parseTracklist extracts numbered tracks and labels", () => {
   const html = `
@@ -13,6 +18,59 @@ test("parseTracklist extracts numbered tracks and labels", () => {
   assert.deepEqual(parseTracklist(html), [
     { artist: "Artist", title: "Track Name", label: "Label" },
     { artist: "Other Artist", title: "Other Track", label: "" },
+  ]);
+});
+
+test("parseSpotifyTracklist reads embedded Spotify track data", () => {
+  const html = `
+    <script id="__NEXT_DATA__">
+      {"props":{"pageProps":{"state":{"data":{"entity":{"trackList":[
+        {"title":"Intro","subtitle":"Artist"}
+      ]}}}}}}
+    </script>
+  `;
+
+  assert.deepEqual(parseSpotifyTracklist(html), [
+    { artist: "Artist", title: "Intro", label: "" },
+  ]);
+});
+
+test("parseABGTTracklist handles timestamps and show markers", () => {
+  const description = `
+Tracklist:
+00:00:00 Intro
+00:00:31 Artist - Track (Label)
+00:12:27 RECORD OF THE WEEK: Another Artist - Another Track (Another Label)
+01:29:22 GUEST MIX: JAYTECH: Jaytech - Makes You Wonder (Anjunabeats)
+`;
+
+  assert.deepEqual(parseABGTTracklist(description), [
+    { artist: "Artist", title: "Track", label: "Label" },
+    {
+      artist: "Another Artist",
+      title: "Another Track",
+      label: "Another Label",
+    },
+    {
+      artist: "Jaytech",
+      title: "Makes You Wonder",
+      label: "Anjunabeats",
+    },
+  ]);
+});
+
+test("parseABGTTracklist handles live set timestamps", () => {
+  const description = `
+(00:00) Artist - Track (Label)
+(05:23) Another Artist - Another Track
+(01:03:30) Hour Artist - Hour Track
+Encore
+`;
+
+  assert.deepEqual(parseABGTTracklist(description), [
+    { artist: "Artist", title: "Track", label: "Label" },
+    { artist: "Another Artist", title: "Another Track", label: "" },
+    { artist: "Hour Artist", title: "Hour Track", label: "" },
   ]);
 });
 

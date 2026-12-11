@@ -1,19 +1,1146 @@
 {
-  "updatedAt": "2026-12-10T23:54:04.360Z",
+  "updatedAt": "2026-12-11T00:19:35.511Z",
   "years": {
     "2026": {
-      "totalEpisodes": 1,
-      "totalTrackplays": 32,
+      "totalEpisodes": 20,
+      "totalTrackplays": 649,
       "tracks": [
+        {
+          "artist": "ID",
+          "title": "ID",
+          "plays": 32,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "AVNT",
+          "title": "Do This Right Now",
+          "plays": 5,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "R3HAB x ARTBAT",
+          "title": "Dramma",
+          "plays": 5,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond",
+          "title": "ID",
+          "plays": 5,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond",
+          "title": "Nights Like This",
+          "plays": 5,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "FIRST PLAY: ID",
+          "title": "ID",
+          "plays": 4,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren x Funk Tribu",
+          "title": "Nirvana",
+          "plays": 4,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Grum",
+          "title": "Stay With Me",
+          "plays": 4,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "station2station & Blue Mora",
+          "title": "The Monkey Vibe",
+          "plays": 4,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Mark Sixma x Steve Dekay",
+          "title": "2 The Beat",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren feat Sacha",
+          "title": "Everlasting (W&W Remix)",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Lørean",
+          "title": "ID",
+          "plays": 3,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Simon Gregory",
+          "title": "Luminosity",
+          "plays": 3,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Genix",
+          "title": "Skybird",
+          "plays": 3,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Ruben de Ronde x York x Angel City x NRG2000",
+          "title": "Slip Away",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "John Grand",
+          "title": "The Divide",
+          "plays": 3,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "The Prophet",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Nordfold",
+          "title": "Tidal Shift",
+          "plays": 3,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Matt Fax",
+          "title": "To The Ground (Helsloot Remix)",
+          "plays": 3,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Genix & Dosem",
+          "title": "Transit Point [Dosem Mix]",
+          "plays": 3,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Faouzia",
+          "title": "Unethical (W&W Trance Mix)",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Kyau & Albert x Stoneface & Terminal",
+          "title": "When You Go",
+          "plays": 3,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Binary Finary x DuMonde",
+          "title": "1998",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ben Gold",
+          "title": "Alright, Here We Go!",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Luminary",
+          "title": "Amsterdam [Above & Beyond’s Downtempo Edit]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "OLING",
+          "title": "Ashram",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Bryen",
+          "title": "Aureon",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "SØNIN x Orkidea",
+          "title": "Avril",
+          "plays": 2,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Lørean",
+          "title": "Away",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Kryder & Cammie Robinson",
+          "title": "Blinded By The Lights",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Marten Lou & Ross Quinn",
+          "title": "Chemical",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Pulser",
+          "title": "Cloudwalking (Corti Organ Remix)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Eric Luttrell",
+          "title": "Countdown",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Estiva",
+          "title": "Désir [Estiva Club Mix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ANUQRAM & Julian Nates",
+          "title": "Driftline",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Nicky Elisabeth",
+          "title": "Eclipse",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Johan Vilborg",
+          "title": "Elevate",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Dusky",
+          "title": "Elm [Lost A Shoe in 92 Mix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Emi Galvan",
+          "title": "Empathy",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Darren Tate x Sxcha",
+          "title": "Falling Back",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "onTune presents onTra",
+          "title": "Fathers Love",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "dj try",
+          "title": "Feel The Heat",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Nick Warren & M.O.S.",
+          "title": "Feel Your Soul",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "CRi",
+          "title": "Fight It",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Atlantis",
+          "title": "Fiji [CLOSE PROXIMITY Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "SQU4RE",
+          "title": "Fix This Beat",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Mauro Picotto & Mark Sherry",
+          "title": "Gecko",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Elliot Vast & Warung",
+          "title": "Ghost",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "foglight",
+          "title": "Golden Hour",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Vincent de Moor",
+          "title": "Green Heaven (Hodel Rework)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "AVIRA & ARI.",
+          "title": "Heaven",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Matt Fax & Boxer",
+          "title": "Higher [Dosem Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Le Youth, Lipless, Hana Fatur",
+          "title": "i don’t know what to say [GVN Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "SQU4RE",
+          "title": "ID",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Pole Position feat. Steven Jones",
+          "title": "In Your Mind [Tim Engelhardt Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Kryder",
+          "title": "Interstellar (Cornfield Chase)",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "SIKOTI",
+          "title": "Into The Light",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Dusky & Nadeem Karim & Pritt",
+          "title": "Kadhalan [Loverboy Mix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "John Grand",
+          "title": "KAIO",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Arodes",
+          "title": "Kaleido",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Huminal",
+          "title": "Killing My Fear",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Karla Blum",
+          "title": "La Vida Loca",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Tai Woffinden & SUPERSTRINGS",
+          "title": "Latitude 38.9",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Nitrous Oxide",
+          "title": "Launch Control",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Helsløwed",
+          "title": "Let It All Blur",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Dosem",
+          "title": "Lifegame",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Sebastian Weikum",
+          "title": "Luna",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Dhumen",
+          "title": "Maelstrom [Braxton Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "DIM3NSION x FRANKYEFFE",
+          "title": "Moonfire",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Stoneface & Terminal",
+          "title": "Nira",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Lane 8, Jeremy Olander & OLING",
+          "title": "No Captain [Jeremy Olander & OLING Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "KhoMha",
+          "title": "Oblique vs Rufus Du Sol – Innerbloom (KhoMha Mashup)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Skyvol & Edu Bravo",
+          "title": "Ocean Sun",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Luccio",
+          "title": "Off My Mind",
+          "plays": 2,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Kloset",
+          "title": "Only You",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ReOrder pres. Crowd+Ctrl",
+          "title": "Party Hard",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ferry Corsten",
+          "title": "Persiste",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Innellea",
+          "title": "Reckless 69",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "station2station",
+          "title": "Route1",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Marsh & ALLKNIGHT",
+          "title": "Run Away",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Kryder",
+          "title": "Set Me Free",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "YORK x Glenn Morrison x Skye Silansky",
+          "title": "Silver On My Skin",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Genix",
+          "title": "Sky Bird",
+          "plays": 2,
+          "shows": [
+            "asot",
+            "abgt"
+          ]
+        },
+        {
+          "artist": "M.O.S.",
+          "title": "Somewhere Deep In My Heart",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Eelke Klein & Eleonora",
+          "title": "Space Keeper",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Sultan + Shepard",
+          "title": "Start Again",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ANUQRAM & Sense IS",
+          "title": "Steady Breakin [Ilias Katelanos Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "DALÛ",
+          "title": "Stellar",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Orkidea",
+          "title": "Stop The Rock",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren x Omiki feat. Josh Cumbee",
+          "title": "Sunny Days",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Matt Fax & ORA",
+          "title": "Tell Me",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Will Rees",
+          "title": "The Answer",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Phillip Castle",
+          "title": "The Sky [2026 Mix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Pascal M & Scott Mac",
+          "title": "Till All Are One",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "The Rocketman & Hannah Laing & Felyn",
+          "title": "Under My Skin",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Eric Luttrell",
+          "title": "Urgency",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Activa",
+          "title": "Velorum (Activa pres. Mekk V Remix)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "MYRNE, Julian Gray & Elliot Vast",
+          "title": "Visions",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Huminal",
+          "title": "Waves",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren & Douwe Bob",
+          "title": "What If I Told You (Rising Star Remix)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ginchy",
+          "title": "Who Do You Love Now",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "U:ICHI",
+          "title": "Working Man",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Ryan Davis",
+          "title": "You’re Not Alone",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold x Marie Vaunt x Binary Finary",
+          "title": "1998 (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Trilucid",
+          "title": "2000",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Sebastian Brandt",
+          "title": "450",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Sebastian Brandt",
+          "title": "450 - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Factor B",
+          "title": "A Gift To The Earth (Sneijder Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Sébastien Léger & Dulus",
+          "title": "A Million Cascades",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - ASOT London, Pt. 1",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - ASOT London, Pt. 2",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - ASOT Top 50 Announcement, Pt. 1",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - ASOT Top 50 Announcement, Pt. 2",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Coming Up, Pt. 1",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Intro",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Outro",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 1",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 2",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 3",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 4",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 5",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 6",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 7",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 8",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 9",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Shoutouts",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Track Recap, Pt. 1",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Track Recap, Pt. 2",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Track Recap, Pt. 3",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "A State of Trance (ASOT 1304) - Tune Of The Week",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "ID",
+          "title": "A State of Trance ID #001 (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "KI/KI",
+          "title": "ACID ACID _ 5 HOURS OF ACID",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Bassjackers, Marie Vaunt",
+          "title": "Acid Nation",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Slam",
+          "title": "Activate [Phil Berg Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Jakoby",
+          "title": "Aegean",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
         {
           "artist": "The Quest",
           "title": "Afterlife",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "GAIA",
+          "title": "Aisha (Official Sail 2010 Anthem)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "GAIA",
+          "title": "Aisha (Official Sail 2010 Anthem) - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Quivver",
+          "title": "All I Wanna",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "The Rocketman, SHVDZ",
+          "title": "All Night",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Estiva",
+          "title": "All Night [Trilucid Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "SUPERSTRINGS",
@@ -21,19 +1148,103 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Ben Gold",
-          "title": "Alright, Here We Go!",
+          "artist": "SUPERSTRINGS",
+          "title": "ALL THE THINGS (ASOT 1304)",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "W&W",
+          "title": "Alpha",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "W&W",
+          "title": "Alpha - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren & Richard Durand",
+          "title": "Always You",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren & Richard Durand & Dicosis",
+          "title": "Always You (A State of Trance 2026 ELEVATION Anthem)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Roger Shah, Signum",
+          "title": "Ancient World - Roger Shah Club Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Roger Shah, Signum",
+          "title": "Ancient World - Roger Shah Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "John Grand",
+          "title": "Antithesis",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "John Grand x Sendr",
+          "title": "Ascent",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "LEECHY",
+          "title": "AT NIGHT (Bootleg)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Beatsole",
+          "title": "Awaking",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "LAWTON & Trancemaster Krause",
+          "title": "Ayla",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "StanV x Krevix",
@@ -41,19 +1252,335 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Pulser",
-          "title": "Cloudwalking (Corti Organ Remix)",
+          "artist": "StanV, Krevix",
+          "title": "Azure (ASOT 1304)",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "ALPHA 9",
+          "title": "Before The Dawn [ALPHA 9 & Lørean Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "dj try & sølare",
+          "title": "Believe In More",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "dj try & solare",
+          "title": "Believe In More",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Kems",
+          "title": "Believe It [Hausman Respray]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Olly James, Panteros666 & Evil Twin",
+          "title": "Berlin ‘99",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Steve Brian x talkofthetown x Epilogus",
+          "title": "Beyond The Afterglow",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Justine Suissa",
+          "title": "Bigger Than All Of Us",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Dusky",
+          "title": "Bindweed [Limonata Mix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Cubicore",
+          "title": "Black Light vs. Hans Zimmer – Why So Serious (AVB INTRO)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "D’Angello & Francis",
+          "title": "Blade",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Underworld",
+          "title": "Born Slippy (NUXX) (Portex Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ferry Corsten, Leon Bolier, Mostly Cloudy",
+          "title": "Bring Me Back To Life (AM Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Sébastian Léger & Khen",
+          "title": "Bringer",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "dj try x DJ WIFI",
+          "title": "Bringing It Back",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Planet Perfecto",
+          "title": "Bullet In The Gun",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Super8 & Tab feat. Hero Baldwin",
+          "title": "Burn [Matt Fax Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Quivver",
+          "title": "Burned",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Jamie Hughes",
+          "title": "Call Of The Deep",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "0Gravity x Lucas Deyong",
+          "title": "Can’t U See",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Chris Lake & Emma Hewitt",
+          "title": "Carry Me Away",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Zoë Johnston",
+          "title": "Carry Me Home",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Gareth Emery & Giuseppe Ottaviani feat. Sarah De Warren",
+          "title": "Carry On",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Vall Du Son, Veracocha",
+          "title": "Carte Blanche (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "ALAT",
+          "title": "Catharsis",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Sailor & I and Hannes Bieger",
+          "title": "Chemistry",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "DOT & Evokings feat. Nairo",
+          "title": "Chuva de Verão [Ryan Davis Revision]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "TH;EN",
+          "title": "Ciento",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond pres. OceanLab",
+          "title": "Clear Blue Water [Lørean Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Susana, Omnia, The Blizzard",
+          "title": "Closer",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Susana, The Blizzard, Omnia",
+          "title": "Closer - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "BLR & Amber Revival",
+          "title": "Cold Regrets (Podium Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Coming Home",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Coming Home - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Maceo Plex",
+          "title": "Conjure Dreams [Adam Bayer & Bart Skils Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Marie Vaunt, Olly James, MDDLTN & Nico La Nova",
+          "title": "Cooked",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Marie Vaunt, Olly James, MDDLTN, Nico La Nova",
+          "title": "Cooked (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond feat. Gemma Hayes",
+          "title": "Counting Down The Days [Yotto Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Nitrous Oxide, Adam Sobiech",
+          "title": "Critical Point",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Robert Babicz",
+          "title": "Dark Flower [Joris Voorn Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Mekka x Ciaran McAuley",
+          "title": "Diamondback",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Mekka",
@@ -61,9 +1588,71 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Nitrous Oxide, tjam",
+          "title": "Different Places (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Quivver",
+          "title": "Disconnected",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Ueberrest",
+          "title": "Disturbing Paradise",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Because of Art & Qrion",
+          "title": "Divine",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Markus Schulz",
+          "title": "Do You Dream",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Markus Schulz",
+          "title": "Do You Dream - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ferry Costern",
+          "title": "Don’t Be Afraid vs In My Mind (KhoMha Mashup)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ferry Costern",
+          "title": "Don’t Be Afraid vs. Ivan Gough & Feenixpawl ft. Georgi Kay – In My Mind (KhoMha Mashup)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "dj try x Chicane feat. Bryan Adams",
@@ -71,9 +1660,95 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Hausman feat. Schuyler Ocean",
+          "title": "Don’t Give Up",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Felix",
+          "title": "Don’t You Want Me (Paul Oakenfold Remix) (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Maty Owl & Keilimei",
+          "title": "Dreamer",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "V-NO",
+          "title": "Dreaming Was Easy (Azzurro Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "AVNT",
+          "title": "Echo",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "XiJaro & Pitch with Brittany Egbert",
+          "title": "Echoes",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "EDX feat. Orem",
+          "title": "Echoes [Dub Mix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren & Andrew Rayel",
+          "title": "EIFORYA",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Bart Claessen",
+          "title": "Elf",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Because of Art feat. Fourth Daughter",
+          "title": "Elysian",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Allen Watts",
+          "title": "Emerald",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "RIVER & DEVERAUX",
@@ -81,9 +1756,39 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "RIVER, DEVERAUX",
+          "title": "Empathy (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "CLOSE PROXIMITY",
+          "title": "Endless Spirit",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Dusty Kid and Miidvall",
+          "title": "Escape [Dusty Kid Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren feat Sacha",
+          "title": "Everlasting (ID Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "Armin van Buuren x SACHA",
@@ -91,19 +1796,551 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Vincent de Moor",
-          "title": "Green Heaven (Hodel Rework)",
+          "artist": "CLOSE PROXIMITY",
+          "title": "Every Body",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Max Graham & Second Sine feat. Eve Allie",
+          "title": "Every Moment",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Max Graham and Second Sine feat. Eve Allie",
+          "title": "Every Moment [station2station Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond",
+          "title": "Everywhere I Go",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Belocca",
+          "title": "Excessus Mentis",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "SIKOTI",
+          "title": "Fall Back Into You",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "DOREY & Gusta",
+          "title": "Falling For You",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Davey Asprey",
+          "title": "Fallout (Hit The Bass Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Mark Reeve",
+          "title": "Far Away 2026",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Simon Gregory",
+          "title": "Feedback",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Atlantis",
+          "title": "Fiji (Olly James Rework)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Atlantis",
+          "title": "Fiji [Oliver Smith Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold, Matt Goss",
+          "title": "Firefly",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Mark Sherry & Adara",
+          "title": "Flammable (Will Rees Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Dosem",
+          "title": "Floor Pressure",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "LÜRUM",
+          "title": "Flowstate",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Lange",
+          "title": "Follow Me [Ciaran McAuley Remix)",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "The Space Brothers",
+          "title": "Forgiven (Daniel Skyver Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Tinlicker",
+          "title": "Fractal",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Juan Parra Rios",
+          "title": "Fragmented Noise",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "DJ CØSMIC DREAM, SØNIN",
+          "title": "Free",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Eli Brown & Dimension",
+          "title": "Frequency",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "kiskadee & Jody Wisternoff & James Grant feat. Ren Ocean",
+          "title": "Friendly Fire [Ezequiel Arias Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Full Focus",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Full Focus - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Tim Green",
+          "title": "Furnace Creek",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Mauro Picotto, Mark Sherry",
+          "title": "Gecko (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Hel-sløwed & Nina de Koning",
+          "title": "Give It To Me",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Go All Night",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren, Mary Jensen",
+          "title": "Go All Night",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren feat. Mary Jensen",
+          "title": "Go All Night",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "KI/KI",
+          "title": "GOING EXTISTENTIAL IN THE RAVE",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Dan Sushi",
+          "title": "Gravity",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Three Drives",
+          "title": "Greece 2000 (Talla 2XLC pres. RRAW! Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Kyau & Albert",
+          "title": "Halo",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren, Rock Mafia",
+          "title": "Hands To Heaven (ASOT 1304) [Service For Dreamers]",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Jor",
+          "title": "Have The Power",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "obli",
+          "title": "He Dreams of Friends [Kloyd Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Akille & Bimbug",
+          "title": "Hear Me Now",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Super8 & Tab",
+          "title": "Helsinki Scorchin’",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Super8 & Tab",
+          "title": "Helsinki Scorchin’ [station2station Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond, Oliver Smith and Opposite The Other",
+          "title": "Here Before",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren & Silver Panda",
+          "title": "Here In My Arms (Enjoy The Silence) (ID Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "station2station",
+          "title": "Hi-Tech",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Quivver",
+          "title": "Higher State",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "dj try",
+          "title": "Hold On",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "DEVERAUX",
+          "title": "Hold That Sucker Down",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ryan Davis",
+          "title": "Home",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Lane 8 feat. Solomon Grey",
+          "title": "Hot As You Are",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "CLOSE PROXIMITY",
+          "title": "House of Hades",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold",
+          "title": "Hypnotized (Steve B Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "I Live For That Energy (Dan Harrison Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Hannah Laing, rhys from the sticks",
+          "title": "I Need a Breather (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond feat. Richard Bedford",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Midnite Amity",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Justine Suissa",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ENNEA",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "station2station X SQU4RE",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Because of Art",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren feat. Sharon den Adel",
+          "title": "In & Out Of Love (Ben Hemsley Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren feat. Sharon den Adel",
+          "title": "In And Out Of Love (Ben Hemsley Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Maarten de Jong",
+          "title": "Insanity",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Liam Wilson & MDDLTN",
+          "title": "Inside My Soul",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Asteroid",
+          "title": "Into The Ether (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Into The Known (A State of Trance 2027 Anthem)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Into The Unknown (A State of Trance 2027 Official Anthem)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Into The Unknown (ASOT 2027 Official Anthem)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "DJ Kim",
+          "title": "Jetlag (MDDLTN Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "Young Parisians feat. Ben Lost",
@@ -111,9 +2348,23 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Scorz",
+          "title": "Keep It Close",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "KREAM & BJOERN",
+          "title": "Keep Me Up",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Káma",
@@ -121,19 +2372,39 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Karla Blum",
-          "title": "La Vida Loca",
+          "artist": "Dj Rolando",
+          "title": "Knights of the Jaguar (Talla 2XLC RRAW! rework)",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Paul Ursin",
+          "title": "Know",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Karla Blum",
+          "title": "La Vida Loca (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Dusky",
+          "title": "Lab",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Innēr Sense",
@@ -141,19 +2412,383 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Helsløwed",
-          "title": "Let It All Blur",
+          "artist": "Ron Hagen, Al Exander",
+          "title": "Last Minute",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Ron Hagen, Al Exander",
+          "title": "Last Minute - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Trilucid",
+          "title": "Let Go Of Your Pain",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Fisical Project",
+          "title": "Let The Beat Control",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Orsay",
+          "title": "Let You Go",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Mark Sherry",
+          "title": "Like A Phoenix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "t e s t p r e s s",
+          "title": "Losing Control",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Max Freegrant & Slow Fish",
+          "title": "Lost",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren & Jorn van Deynhoven",
+          "title": "Lost In Space",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Sophie Sugar, Sunlounger, Zara Taylor, Armin van Buuren",
+          "title": "Lost Together - Armin van Buuren Extended Mash Up",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Sophie Sugar, Sunlounger, Zara Taylor, Armin van Buuren",
+          "title": "Lost Together - Armin van Buuren Mash Up",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "ALLFREE",
+          "title": "Lost Vagueness",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Markus Schulz & Ciaran McAuley",
+          "title": "Love In Every Tense",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Love Is The Final Word",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold feat. Jessica Sweetman",
+          "title": "Love Will Find A Way",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Glowal",
+          "title": "Love Will Find The Moment",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Amos & Riot Night x Bryce Keuris x Aylin Aloski",
+          "title": "Loved In Silence",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Alex Ryan",
+          "title": "Lucid Skies",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Maywave",
+          "title": "Mahuru",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond",
+          "title": "Major Drop",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold ft. 2ŁØT",
+          "title": "Masquerade (Full On Fluoro Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ralphie B",
+          "title": "Massive [Ciaran McAuley Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold x Ferry Corsten",
+          "title": "Metaverse (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "ilan Bluestone, Jonny Bluestone, EL Waves & Pieter T",
+          "title": "Mewo Fie [Jerome Isma-Ae Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Idan Raichel",
+          "title": "Mi Ma’amakim (Vini Vici Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "NRG2000 x ATN",
+          "title": "Miss A Day",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Everything But The Girl",
+          "title": "Missing (Will Atkinson Bootleg)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Jason Orfan, Fonsekas",
+          "title": "Must Go On",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Super8 & Tab feat. Julie Thompson",
+          "title": "My Enemy",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Super8 & Tab feat. Julie Thompson",
+          "title": "My Enemy [CVMRN Club Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Super8 & Tab feat. Julie Thompson",
+          "title": "My Enemy [CVMRN Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Nicky Elisabeth",
+          "title": "My Heart",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Andrew Rayel pres. EXTASIA feat. Diandra Faye",
+          "title": "My Ocean (Richard Durand Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Cubicore",
+          "title": "My Way",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Giorgia Angiuli",
+          "title": "Nava shuru",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Mike Saint-Jules",
+          "title": "Neclord",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "LSG",
+          "title": "Netherworld (Paul Oakenfold & LUSU Remix) (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ciaran McAuley & Anja Webber",
+          "title": "Never Alone",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Nikolauss and Conor Holohan",
+          "title": "Never Be The Same",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Apex",
+          "title": "Never Knew",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond",
+          "title": "Nights Like This [Extended Mix] (Anjunabeats)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "JOKESONYOU, Cleopard2000",
+          "title": "NO BEEF (REMIX)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren, Sophie Ellis-Bextor",
+          "title": "Not Giving Up On Love",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren, Sophie Ellis-Bextor",
+          "title": "Not Giving Up On Love - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Hessian & ALLKNIGHT",
+          "title": "Nothing Less",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Quivver feat. Charli Elizabeth",
+          "title": "Nowhere Else To Go",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Ronski Speed",
+          "title": "Nuru Mpya",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Rodrigo Deem & Kanan",
@@ -161,29 +2796,111 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Skyvol & Edu Bravo",
-          "title": "Ocean Sun",
+          "artist": "Kevin de Vries & Juan Elvadin",
+          "title": "Obsidian",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "ReOrder pres. Crowd+Ctrl",
-          "title": "Party Hard",
+          "artist": "DJ Dings & Tim Rausch",
+          "title": "Office Romance",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Ferry Corsten & Eddo Brandwijk",
+          "title": "Oh How I Miss You (Club Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ayda",
+          "title": "Open Space",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Push",
+          "title": "Open The Night",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold x Markus Schulz",
+          "title": "Orange (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Orbion",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Orbion - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Because of Art feat. Ayah Marar",
+          "title": "Our Time",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Markus Schulz, Justine Suissa",
+          "title": "Perception",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Markus Schulz, Justine Suissa",
+          "title": "Perception - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "C-Systems",
+          "title": "Pillars of Light",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Dan Thompson",
+          "title": "Pitch Black",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "Key4050",
@@ -191,9 +2908,127 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "DJ Dings & Tim Rausch",
+          "title": "Play It Loud (Keep It Going)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "ALT1",
+          "title": "Play It Louder",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Shugz",
+          "title": "Pressure Point",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Andain",
+          "title": "Promises [Myon & Shane 54 Summer Of Love Mix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Zoë Johnston",
+          "title": "Quicksand",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond & Zoë Johnston",
+          "title": "Quicksand (Don't Go) [Ciaran McAuley Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold x Daxson x RAM",
+          "title": "RAMsterdam (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Avenue One",
+          "title": "Rebellion",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "J Ribbon",
+          "title": "Redemption",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "DJ's United",
+          "title": "Remember Love",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "DJ's United",
+          "title": "Remember Love - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Estiva",
+          "title": "Repeater [Einmusik Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ARGY x Paul Oakenfold x Planet Perfecto Knights",
+          "title": "ResuRection (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Rank 1",
+          "title": "Reuneyeted",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Pete K",
+          "title": "Reverie",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Sneijder x Billy Gillies",
@@ -201,9 +3036,167 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Yuri Kane",
+          "title": "Right Back",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Yuri Kane",
+          "title": "Right Back - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Somewhen",
+          "title": "Right There",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ferry Corsten, NRG2000, Ruben de Ronde",
+          "title": "Rise Up",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Argy x Omiki x Son Of Son",
+          "title": "RITMO vs TODO",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "GXD & Elle Vee",
+          "title": "Sail (Ginchy Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond pres. OceanLab",
+          "title": "Satellite (Above & Beyond Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Shogun, Emma Lock",
+          "title": "Save Me",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Shogun, Emma Lock",
+          "title": "Save Me - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Somewhen",
+          "title": "Say Nothing",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Simon Patterson",
+          "title": "Scope",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "John Askew",
+          "title": "Send It",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "DJ HEARTSTRING, Spriitzz",
+          "title": "Sentimental Ultra",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Amy Wiles",
+          "title": "Separated (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren feat. SASCHA",
+          "title": "Set Me Free (Rising Star Alternative Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Andy Moor, Carrie Skipper",
+          "title": "She Moves",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Andy Moor, Carrie Skipper",
+          "title": "She Moves - Extended Mix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Tatana & Patrik Humann",
+          "title": "Shelter",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond vs. Armin van Buuren",
+          "title": "Show Me Love",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Rromarin",
+          "title": "Show You",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Beatsole",
@@ -211,9 +3204,7 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
           "artist": "Plastic Boy",
@@ -221,19 +3212,31 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
-          "artist": "Genix",
-          "title": "Sky Bird",
+          "artist": "Ummet Ozcan",
+          "title": "Simulation",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Against All Ødds",
+          "title": "Soit Oubliée",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Julian Del Agranda",
+          "title": "Sol Eterno (Taken from Amor Del Pasado)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "Monzilla",
@@ -241,9 +3244,327 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Ciaran McAuley & Liel Kolet",
+          "title": "Something To Hold",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Sonic Samba vs Armin van Buuren feat. Anne Gudrun – Love Is A Drug (Armin van Buuren Mashup)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold",
+          "title": "Southern Sun (Will Atkinson Remix) (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Steve Lawler",
+          "title": "Spaceships",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Nicky Elisabeth",
+          "title": "Sparklestar",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Elysian",
+          "title": "Sparks In The Night [Ciaran McAuley Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Jean Michel Jarre & Armin van Buuren",
+          "title": "Stardust",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond feat. Richard Bedford",
+          "title": "Start A Fire",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Guy J",
+          "title": "State of Trance",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Scorz",
+          "title": "Stay Close",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Symmetrik & Liam Wilson",
+          "title": "Stay In Love",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Storm x ALT1",
+          "title": "Storm",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "John O'Callaghan, Ummet Ozcan",
+          "title": "Striker - Ummet Ozcan Extended Remix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "John O'Callaghan, Ummet Ozcan",
+          "title": "Striker - Ummet Ozcan Remix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Trilucid & Thysma",
+          "title": "Strings of Light",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Trilucid & Thysma",
+          "title": "Strings of Lights",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Lostly",
+          "title": "Submission",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Paul Oakenfold x Man With No Name",
+          "title": "Sugar Rush (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Because of Art & Dosem",
+          "title": "Summerspark",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond feat. Richard Bedford",
+          "title": "Sun & Moon",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Max Graham, Neev Kennedy, Estiva",
+          "title": "Sun In The Winter - Estiva Extended Remix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Max Graham, Neev Kennedy, Estiva",
+          "title": "Sun In The Winter - Estiva Remix",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Yomanda",
+          "title": "Sunshine (MDDLTN Re-edit)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "DJ IP x JOKESONYOU x Divasi",
+          "title": "Take A Lie vs Delerium – Silence (AVB Mash Up)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Take Me Home (Evoxel Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Take Me Home (ID Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Take Me Home (Rising Star Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Benwal & Freddi",
+          "title": "Take My Hand",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "AFFKT",
+          "title": "Tarabi",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Jer Martin",
+          "title": "Ten Minutes To Midnight",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Perry & Rhodan",
+          "title": "The Beat Just Goes Straight On And On (Hardspace Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ben Gold",
+          "title": "The City Sleeps Tonight",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "CLOSE PROXIMITY",
+          "title": "The Future",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Trilucid & Esque",
+          "title": "The Key",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Sneijder x Saltwater",
+          "title": "The Legacy",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Saltwater",
+          "title": "The Legacy (Sneijder Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "station2station & Blue Mora",
+          "title": "The Monkey Vibe [Anjunabeats] vs Vapourspace – Gravitational Arch of 10 (Armin van Buuren Mashup)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Nu NRG",
+          "title": "The Moon Loves The Sun (Sean Tyas Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "GRIM",
+          "title": "The More You Lie",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Hausman & Kama",
+          "title": "The Path",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "RSCL & S3PPA",
@@ -251,19 +3572,47 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "S3PPA x RSCL",
+          "title": "The Pressure",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Armin van Buuren",
-          "title": "The Prophet",
+          "title": "The Prophet (ASOT 1304) [Tune Of The Week]",
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Tinlicker",
+          "title": "The Walk",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Bandes",
+          "title": "The World Needs It",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ALPHA 9",
+          "title": "This Is Our Time (Dreamstate 2026 Anthem)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "CIElll",
@@ -271,9 +3620,23 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Jor",
+          "title": "Till Sunrise",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Nitromethane",
+          "title": "Time To Die [Cosmicman Mix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Ruben de Ronde x ARISEY x TALY SHUM",
@@ -281,9 +3644,23 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Lørean & DUMMFÖUND",
+          "title": "Together",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Giuseppe Ottaviani & Ilan Bluestone",
+          "title": "Together Again",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "LEFRIX",
@@ -291,9 +3668,7 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
         },
         {
           "artist": "Ferry Corsten & Chris Howard & UUFO",
@@ -301,9 +3676,47 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Because of Art",
+          "title": "Transient [VIP Mix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "ANYZ, Antithesis16",
+          "title": "Truth",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Semblance Smile & North Skies",
+          "title": "Trying (Mostly Cloudy Fastlane Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "camoufly and okgiorgio",
+          "title": "uhm?",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Mondingo & Exit Coda",
+          "title": "Unholy",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
         },
         {
           "artist": "Chris Metcalfe & Sue McLaren",
@@ -311,9 +3724,47 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Push",
+          "title": "Universal Nation (Daxson Bootleg)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Chris Luno",
+          "title": "Venus Dance",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Kuko",
+          "title": "Voicemail (Tiësto Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Funk Tribu",
+          "title": "Voodoo",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Warrior",
+          "title": "Warrior (Paul Oakenfold Remix) (Taken from Mission Underground)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         },
         {
           "artist": "Warrior",
@@ -321,9 +3772,111 @@
           "plays": 1,
           "shows": [
             "asot"
-          ],
-          "beatportRank": null,
-          "spotifyPopularity": null
+          ]
+        },
+        {
+          "artist": "Faithless",
+          "title": "We Come 1 (Adam Beyer Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Darren Tate",
+          "title": "We Were Shadows",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Robby East",
+          "title": "Whales Don’t Sleep",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "KLF",
+          "title": "What Time is Love (Paul Oakenfold x K-MRK Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Quivver feat. Ruth Royall",
+          "title": "When We Look Away",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Victoria Horn",
+          "title": "When You Believe (Above & Beyond Club Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Ginchy",
+          "title": "Who Do You Love",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "LISTORIO",
+          "title": "Who’s Laughing Now",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Above & Beyond and Zoë Johnston",
+          "title": "You Got To Go",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Oliver Smith",
+          "title": "You Needed Me",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ]
+        },
+        {
+          "artist": "Daniel Kandi & M42 feat. Rebecca Louise Burch",
+          "title": "You’re the Reason",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Talla 2XLC & Dark Moon",
+          "title": "Zeitreise",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
+        },
+        {
+          "artist": "Talla 2XLC, Dark Moon",
+          "title": "Zeitreise (ASOT 1304)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ]
         }
       ]
     },

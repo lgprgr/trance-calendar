@@ -4,15 +4,17 @@ const state = {
   query: "",
 };
 
-const $ = (selector) => document.querySelector(selector);
+function $(selector) {
+  return document.querySelector(selector);
+}
 
 function escapeHtml(value) {
   return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 function formatDate(value) {
@@ -57,15 +59,8 @@ function renderShows(shows) {
     `Data refreshed ${formatDate(shows.updatedAt.slice(0, 10))}`;
 }
 
-function renderTracklist(shows) {
-  const asot = shows.shows.find((show) => show.id === "asot");
-  const episode = asot.latestEpisode;
-
-  $("#tracklist-title").textContent = `${episode.title} · ${episode.number}`;
-  $("#tracklist-meta").innerHTML =
-    `${escapeHtml(formatDate(episode.date))}<br>${episode.tracklist.length} tracks`;
-
-  $("#tracklist-content").innerHTML = episode.tracklist
+function renderTracklist(episode) {
+  return episode.tracklist
     .map(
       (track, index) => `
         <article class="track-row">
@@ -78,6 +73,43 @@ function renderTracklist(shows) {
         </article>
       `,
     )
+    .join("");
+}
+
+function renderTracklists(episodes) {
+  const showDefinitions = [
+    { id: "asot", name: "A State of Trance" },
+    { id: "abgt", name: "Group Therapy" },
+  ];
+
+  $("#tracklist-content").innerHTML = showDefinitions
+    .map((show) => {
+      const showEpisodes = episodes
+        .filter((episode) => episode.show === show.id)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      return `
+        <section class="show-tracklists">
+          <h3>${escapeHtml(show.name)}</h3>
+          ${showEpisodes
+            .map(
+              (episode, index) => `
+                <details class="episode-details" ${index === 0 ? "open" : ""}>
+                  <summary>
+                    <span class="episode-summary-number">Episode ${episode.number}</span>
+                    <span>${escapeHtml(formatDate(episode.date))}</span>
+                    <span>${episode.tracklist.length} tracks</span>
+                  </summary>
+                  <div class="episode-tracklist">
+                    ${renderTracklist(episode)}
+                  </div>
+                </details>
+              `,
+            )
+            .join("")}
+        </section>
+      `;
+    })
     .join("");
 }
 
@@ -99,9 +131,9 @@ function renderStats(stats) {
   if (!tracks.length) {
     $("#stats-body").innerHTML = `
       <tr class="empty-row">
-        <td colspan="5">
+        <td colspan="4">
           ${state.year === "2027"
-            ? "2027 collection begins with the first indexed episode."
+            ? "2027 starts with the first stored episode."
             : "No tracks match the current filters."}
         </td>
       </tr>
@@ -120,9 +152,6 @@ function renderStats(stats) {
           </td>
           <td>${track.plays}</td>
           <td>${track.shows.map((show) => show === "asot" ? "ASOT" : "ABGT").join(", ")}</td>
-          <td>
-            <a class="beatport-link" href="https://www.beatport.com/search?q=${encodeURIComponent(`${track.artist} ${track.title}`)}" target="_blank" rel="noreferrer">Search</a>
-          </td>
         </tr>
       `,
     )
@@ -131,22 +160,24 @@ function renderStats(stats) {
 
 async function boot() {
   try {
-    const [showsResponse, statsResponse] = await Promise.all([
+    const [showsResponse, episodesResponse, statsResponse] = await Promise.all([
       fetch("./data/shows.json"),
+      fetch("./data/episodes.json"),
       fetch("./data/stats.json"),
     ]);
 
-    if (!showsResponse.ok || !statsResponse.ok) {
+    if (!showsResponse.ok || !episodesResponse.ok || !statsResponse.ok) {
       throw new Error("Unable to load calendar data.");
     }
 
-    const [shows, stats] = await Promise.all([
+    const [shows, episodes, stats] = await Promise.all([
       showsResponse.json(),
+      episodesResponse.json(),
       statsResponse.json(),
     ]);
 
     renderShows(shows);
-    renderTracklist(shows);
+    renderTracklists(episodes);
     renderStats(stats);
 
     document.querySelectorAll("[data-year]").forEach((button) => {
