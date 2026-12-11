@@ -5,9 +5,9 @@ const state = {
     asot: true,
     abgt: true,
   },
-  hideIds: false,
-  mergeRemixes: false,
-  hideSingles: false,
+  hideIds: true,
+  mergeRemixes: true,
+  hideSingles: true,
 };
 
 const SHOWS = {
@@ -229,18 +229,26 @@ function renderStats(stats) {
         <tr>
           <td>${String(index + 1).padStart(2, "0")}</td>
           <td>
-            <span class="table-track">${escapeHtml(track.title)}</span>
+            <div class="table-track">
+              <span class="track-title-text" title="${escapeHtml(track.title)}">${escapeHtml(track.title)}</span>
+              ${
+                state.mergeRemixes && track.variants?.length > 1
+                  ? `<details class="variant-details">
+                      <summary>${track.variants.length} versions</summary>
+                      <div class="variant-popover">
+                        <strong>${escapeHtml(track.title)} — merged versions</strong>
+                        ${track.variants
+                          .map(
+                            (variant) =>
+                              `<span><b>${escapeHtml(variant.title)}</b><em>${variant.plays} ${variant.plays === 1 ? "play" : "plays"}</em></span>`,
+                          )
+                          .join("")}
+                      </div>
+                    </details>`
+                  : ""
+              }
+            </div>
             <span class="table-artist">${escapeHtml(track.artist)}</span>
-            ${
-              state.mergeRemixes && track.variants?.length > 1
-                ? `<span class="merged-remixes">${track.variants
-                    .map(
-                      (variant) =>
-                        `<span>${escapeHtml(variant.title)} <b>${variant.plays}</b></span>`,
-                    )
-                    .join("")}</span>`
-                : ""
-            }
           </td>
           <td>
             <span class="table-plays">${track.plays}</span>

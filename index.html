@@ -55,9 +55,8 @@
           </div>
 
           <div class="stats-toolbar">
-            <label>
-              <span>Search</span>
-              <input id="track-search" type="search" placeholder="Artist or title" />
+            <label class="search-control" aria-label="Search tracks">
+              <input id="track-search" type="search" placeholder="Search" />
             </label>
             <div class="stats-control-groups">
               <div class="stats-control-group show-switches">
@@ -79,17 +78,17 @@
                 <span class="control-label">Filters</span>
                 <div class="switches-row">
                   <label class="switch-control">
-                    <input id="hide-ids" type="checkbox" />
+                    <input id="hide-ids" type="checkbox" checked />
                     <span class="switch-track" aria-hidden="true"></span>
                     <span>Hide IDs</span>
                   </label>
                   <label class="switch-control">
-                    <input id="merge-remixes" type="checkbox" />
+                    <input id="merge-remixes" type="checkbox" checked />
                     <span class="switch-track" aria-hidden="true"></span>
                     <span>Merge remixes</span>
                   </label>
                   <label class="switch-control">
-                    <input id="hide-singles" type="checkbox" />
+                    <input id="hide-singles" type="checkbox" checked />
                     <span class="switch-track" aria-hidden="true"></span>
                     <span>Hide one-play tracks</span>
                   </label>

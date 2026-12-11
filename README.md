@@ -68,6 +68,9 @@ The statistics page has three optional switches:
   ignoring remix/rework/mix suffixes.
 - **Hide one-play tracks** removes tracks with only one appearance.
 
+All filter switches are on by default. The search field searches track titles,
+artists and merged remix names.
+
 The show switches are independent. Turning on both includes both shows;
 turning off both produces no results. Show selection is applied before remix
 merging, so the combined total and per-show counts reflect only selected
