@@ -253,49 +253,54 @@ h2 {
 
 .calendar-event-date {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: auto auto auto;
   align-items: baseline;
-  gap: 5px;
+  justify-content: end;
+  gap: 4px 7px;
   color: var(--muted);
   font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
 }
 
 .calendar-event-date strong {
   color: var(--ink);
   font-size: 28px;
+  line-height: 1;
   letter-spacing: -0.04em;
 }
 
-.calendar-event-date span {
-  font-size: 10px;
+.broadcast-time {
+  grid-column: 1 / -1;
+  text-align: right;
+  letter-spacing: 0.05em;
+}
+
+.calendar-event-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .calendar-event h3 {
-  margin: 16px 0 8px;
+  margin: 0;
   font-size: 19px;
   line-height: 1.25;
 }
 
-.calendar-event p {
-  margin: 0;
+.announcement {
+  display: inline-block;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.calendar-event-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.announcement:hover,
+footer a:hover {
+  color: var(--accent);
 }
 
 .empty-calendar {
@@ -712,14 +717,30 @@ td:nth-child(2) {
   text-align: center;
 }
 
+footer,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
 footer {
-  padding: 34px 0 0;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 footer p {
   margin: 0;
+}
+
+footer a {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 @media (max-width: 1160px) {

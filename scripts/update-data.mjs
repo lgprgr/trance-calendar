@@ -304,6 +304,96 @@ function extractYouTubeInitialData(html) {
   return JSON.parse(match[1]);
 }
 
+const streamChannels = {
+  asot: ["UCu5jfQcpRLm9xhmlSd5S8xw", "UCalCDSmZAYD73tqVZ4l8yJg"],
+  abgt: [ABGT_CHANNEL],
+};
+
+const showTitles = {
+  asot: /\b(?:A State of Trance (?:Episode|Year ?Mix|UNFILTERED|\d{4})|ASOT\s*#?\d{4})\b/i,
+  abgt: /\b(?:Group Therapy (?:\d+|Best Of|Year ?Mix|Special)|ABGT\s*#?\d{3})\b/i,
+};
+
+async function youtubeHtml(path, fetchImpl) {
+  const response = await fetchImpl("https://www.youtube.com/" + path, {
+    headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en" },
+  });
+  if (!response.ok) throw new Error("YouTube returned " + response.status);
+  return response.text();
+}
+
+async function findAnnouncement(showId, channel, now, fetchImpl) {
+  const html = await youtubeHtml(`channel/${channel}/streams`, fetchImpl);
+  const data = extractYouTubeInitialData(html);
+  if (data.metadata?.channelMetadataRenderer?.externalId !== channel) {
+    throw new Error("Unverified channel listing");
+  }
+  const tabs = data.contents?.twoColumnBrowseResultsRenderer?.tabs ?? [];
+  const tab = tabs.find((item) => item.tabRenderer?.selected)?.tabRenderer;
+  const items = tab?.content?.richGridRenderer?.contents;
+  if (!items) throw new Error("Stream listings unavailable");
+
+  let checkedLatest = false;
+  for (const item of items.slice(0, 8)) {
+    const content = item.richItemRenderer?.content;
+    const card = content?.lockupViewModel;
+    const video = content?.videoRenderer;
+    const videoId = card?.contentId ?? video?.videoId;
+    const title = card?.metadata?.lockupMetadataViewModel?.title?.content ??
+      video?.title?.runs?.[0]?.text;
+    if (!videoId || !showTitles[showId].test(title)) continue;
+    // The newest listing may lack a schedule badge. Verify its actual broadcast time.
+    const scheduled = video?.upcomingEventData ||
+      /UPCOMING|Scheduled for|Premieres|Notify me/i.test(JSON.stringify(content));
+    if (checkedLatest && !scheduled) continue;
+    checkedLatest = true;
+
+    const watch = await youtubeHtml("watch?v=" + videoId, fetchImpl);
+    const match = watch.match(/ytInitialPlayerResponse\s*=\s*(\{.+?\});<\/script>/);
+    if (!match) throw new Error("Scheduled video metadata unavailable");
+    const player = JSON.parse(match[1]);
+    const details = player.videoDetails;
+    if (details?.channelId !== channel || details.videoId !== videoId ||
+        !showTitles[showId].test(details.title)) continue;
+    const live = player.microformat?.playerMicroformatRenderer?.liveBroadcastDetails;
+    const offline = player.playabilityStatus?.liveStreamability?.liveStreamabilityRenderer
+      ?.offlineSlate?.liveStreamOfflineSlateRenderer;
+    const start = live?.startTimestamp
+      ? Date.parse(live.startTimestamp)
+      : Number(offline?.scheduledStartTime ?? video?.upcomingEventData?.startTime) * 1000;
+    if (start > now.getTime() && start < now.getTime() + 8 * 86400000) {
+      return { title: details.title, videoId, startsAt: new Date(start).toISOString() };
+    }
+  }
+  return null;
+}
+
+export async function updateAnnouncements(shows, now, fetchImpl) {
+  let changed = false;
+  for (const show of shows.shows) {
+    const results = await Promise.allSettled(streamChannels[show.id].map(
+      (channel) => findAnnouncement(show.id, channel, now, fetchImpl),
+    ));
+    for (const result of results) {
+      if (result.status === "rejected") {
+        console.warn(`${show.id} schedule unavailable. ${result.reason.message}`);
+      }
+    }
+    const [next] = results.map((result) => result.value).filter(Boolean)
+      .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+    if (next && JSON.stringify(show.announcement) !== JSON.stringify(next)) {
+      show.announcement = next;
+      changed = true;
+    } else if (!next && show.announcement &&
+        (Date.parse(show.announcement.startsAt) <= now.getTime() ||
+         results.every((result) => result.status === "fulfilled"))) {
+      delete show.announcement;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 function findYouTubeVideo(data, episodeNumber) {
   const stack = [data];
 
@@ -566,12 +656,13 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
     readFile("./data/shows.json", "utf8").then(JSON.parse),
     readFile("./data/episodes.json", "utf8").then(JSON.parse),
   ]);
-  const result = await collectEpisodes(
-    shows,
-    episodes,
-    updatedAt.slice(0, 10),
-    (url, options) => fetchImpl(url, { signal: AbortSignal.timeout(20000), ...options }),
-  );
+  const request = (url, options) =>
+    fetchImpl(url, { signal: AbortSignal.timeout(20000), ...options });
+  const result = await collectEpisodes(shows, episodes, updatedAt.slice(0, 10), request);
+  if (await updateAnnouncements(shows, now, request)) {
+    result.changed = true;
+    result.summary.push("Updated upcoming broadcasts.");
+  }
   if (!result.changed) return result;
 
   shows.updatedAt = updatedAt;

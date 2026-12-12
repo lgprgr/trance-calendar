@@ -12,7 +12,42 @@ import {
   parseABGTTracklist,
   parseSpotifyTracklist,
   parseTracklist,
+  updateAnnouncements,
 } from "./update-data.mjs";
+
+test("upcoming titles require an official video and a future broadcast time", async () => {
+  const channel = "UCVE-ybBDg3UHSUylEVdPAsw";
+  const title = "Group Therapy 708 with Above & Beyond and Guest";
+  const card = {
+    contentId: "test-video",
+    metadata: { lockupMetadataViewModel: { title: { content: title } } },
+  };
+  const contents = [{ richItemRenderer: { content: { lockupViewModel: card } } }];
+  const tabRenderer = { selected: true, content: { richGridRenderer: { contents } } };
+  const listing = {
+    metadata: { channelMetadataRenderer: { externalId: channel } },
+    contents: { twoColumnBrowseResultsRenderer: { tabs: [{ tabRenderer }] } },
+  };
+  const videoDetails = { title, videoId: card.contentId, channelId: "other" };
+  const liveBroadcastDetails = { startTimestamp: "2026-12-18T19:00:00Z" };
+  const player = {
+    videoDetails,
+    microformat: { playerMicroformatRenderer: { liveBroadcastDetails } },
+  };
+  const fetchImpl = (url) => new Response(url.endsWith("/streams")
+    ? "var ytInitialData = " + JSON.stringify(listing) + ";</script>"
+    : "var ytInitialPlayerResponse = " + JSON.stringify(player) + ";</script>");
+
+  const shows = { shows: [{ id: "abgt" }] };
+  const now = new Date("2026-12-16T12:00:00Z");
+  assert.equal(await updateAnnouncements(shows, now, fetchImpl), false);
+  videoDetails.channelId = channel;
+  assert.equal(await updateAnnouncements(shows, now, fetchImpl), true);
+  assert.equal(shows.shows[0].announcement.title, title);
+  assert.equal(await updateAnnouncements(shows, now, fetchImpl), false);
+  await updateAnnouncements(shows, new Date("2026-12-19"), fetchImpl);
+  assert.equal(shows.shows[0].announcement, undefined);
+});
 
 function asotSchedule() {
   return {

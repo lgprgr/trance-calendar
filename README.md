@@ -34,6 +34,12 @@ next weekly date separately and labels it as expected. Tracklists align by
 Monday–Sunday week. Pending episodes appear alongside completed ones, and
 only episodes with saved tracklists contribute to annual statistics.
 
+Upcoming cards use the browser's time zone. The regular times are Thursday
+20:00 in Amsterdam and Friday 19:00 in London. The daily check also reads
+scheduled streams on the official Armin van Buuren, ASOT and Above & Beyond
+YouTube channels. A matching broadcast supplies its title, link and start
+time. Otherwise the card shows the regular schedule.
+
 ```sh
 npm test
 npm run update-data

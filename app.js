@@ -15,12 +15,16 @@ const SHOWS = {
   asot: {
     name: "A State of Trance",
     host: "Armin van Buuren",
+    zone: "Europe/Amsterdam",
+    hour: 20,
     logo:
       "https://www.astateoftrance.com/wp-content/uploads/2025/02/NEW-LOGO-AVB-OCT-2015-PNGwhite.png",
   },
   abgt: {
     name: "Group Therapy",
     host: "Above & Beyond",
+    zone: "Europe/London",
+    hour: 19,
     logo: "https://www.biggerthanallofus.com/logo.svg",
   },
 };
@@ -48,44 +52,60 @@ function formatDate(value) {
   }).format(new Date(`${value}T12:00:00Z`));
 }
 
-function dateParts(value) {
-  const date = new Date(`${value}T12:00:00Z`);
-  return {
-    month: new Intl.DateTimeFormat("en", {
-      month: "short",
-      timeZone: "UTC",
-    })
-      .format(date)
-      .toUpperCase(),
-    day: new Intl.DateTimeFormat("en", {
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(date),
-  };
+const visitorZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Detroit";
+
+function broadcastStart(id, date) {
+  // Resolve the local evening hour in the broadcaster's zone on this date.
+  const { zone, hour } = SHOWS[id];
+  const reference = Date.parse(date + "T19:00:00Z");
+  const localHour = new Intl.DateTimeFormat("en-GB", {
+    timeZone: zone, hour: "2-digit", hourCycle: "h23",
+  }).format(reference);
+  return reference + (hour - Number(localHour)) * 3600000;
 }
 
-function localDay() {
-  const now = new Date();
-  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-}
-
-function relativeDate(value) {
-  const diff = (Date.parse(value) - localDay()) / 86400000;
-  if (diff === 1) return "Tomorrow";
-  if (diff > 1) return `In ${diff} days`;
-  return "Today";
-}
-
-function upcomingEpisode(show) {
-  const next = show.nextEpisode;
-  if (!next) return null;
+function upcomingEpisode(show, now = Date.now()) {
+  if (!show.nextEpisode) return null;
   const week = 7 * 86400000;
-  const weeks = Math.ceil((localDay() - Date.parse(next.date)) / week);
-  if (weeks <= 0) return next;
-  return {
-    title: show.name,
-    date: new Date(Date.parse(next.date) + weeks * week).toISOString().slice(0, 10),
-  };
+  const first = Date.parse(show.nextEpisode.date);
+  let day = first + Math.max(0, Math.floor((now - first) / week)) * week;
+  const announced = Date.parse(show.announcement?.startsAt);
+  function slot(date) {
+    const start = broadcastStart(show.id, new Date(date).toISOString().slice(0, 10));
+    return Math.abs(announced - start) < 86400000 ? announced : start;
+  }
+  let start = slot(day);
+  if (start <= now) {
+    day += week;
+    start = slot(day);
+  }
+  const instant = new Date(start);
+  const date = new Intl.DateTimeFormat("sv-SE", { timeZone: visitorZone }).format(instant);
+  return { date, instant, announcement: start === announced ? show.announcement : null };
+}
+
+function renderBroadcastTime(instant) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: visitorZone, weekday: "short", month: "short", day: "numeric",
+  }).formatToParts(instant);
+  const { weekday, month, day } = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone: visitorZone, hour: "numeric", minute: "2-digit", timeZoneName: "short",
+  }).format(instant);
+  return `<time class="calendar-event-date" datetime="${instant.toISOString()}">
+    <span>${weekday}</span><strong>${day}</strong><span>${month}</span>
+    <span class="broadcast-time">${time}</span>
+  </time>`;
+}
+
+function renderAnnouncement(announcement) {
+  if (!announcement) return "";
+  const { title, videoId } = announcement;
+  const subtitle = title.replace(/^(?:A State of Trance|Group Therapy)\s+/i, "")
+    .replace(/^(\d+)\s+with Above & Beyond and /i, "Episode $1 · ")
+    .replace(/^Episode (\d+)\s+-\s+/i, "Episode $1 · ");
+  return `<a class="announcement" href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}"
+    target="_blank" rel="noopener" title="${escapeHtml(title)}">${escapeHtml(subtitle)} ↗</a>`;
 }
 
 async function fetchJson(url) {
@@ -108,21 +128,16 @@ function renderShows(shows) {
     $("#show-grid").innerHTML = upcoming
       .map((show) => {
         const next = show.nextEpisode;
-        const parts = dateParts(next.date);
+        const artist = SHOWS[show.id];
         return `
           <article class="calendar-event ${show.id}">
             <div class="calendar-event-top">
-              <img class="artist-logo" src="${SHOWS[show.id].logo}" alt="" />
-              <div class="calendar-event-date">
-                <strong>${parts.day}</strong>
-                <span>${parts.month}</span>
-              </div>
+              <img class="artist-logo" src="${artist.logo}" alt="${escapeHtml(artist.host)}" />
+              ${renderBroadcastTime(next.instant)}
             </div>
-            <h3>${escapeHtml(next.title)}</h3>
-            <p>${escapeHtml(SHOWS[show.id].host)} · ${relativeDate(next.date)}</p>
             <div class="calendar-event-footer">
-              <span>Expected</span>
-              <span>${escapeHtml(formatDate(next.date))}</span>
+              <h3>${escapeHtml(show.name)}</h3>
+              ${renderAnnouncement(next.announcement)}
             </div>
           </article>
         `;
@@ -158,7 +173,7 @@ function episodeWeeks(shows, episodes) {
   const rows = [...episodes];
   for (const show of shows.shows) {
     const next = show.nextEpisode;
-    if (next && Date.parse(next.date) < localDay() &&
+    if (next && broadcastStart(show.id, next.date) + 2 * 3600000 <= Date.now() &&
         !episodes.some((entry) => entry.show === show.id && entry.number === next.number)) {
       rows.push({ show: show.id, number: next.number, date: next.date, pending: true });
     }
@@ -353,6 +368,7 @@ async function boot() {
       return button;
     }));
     renderYear(shows, episodes, stats);
+    setInterval(() => renderShows(shows), 60000);
 
     document.querySelectorAll("[data-year]").forEach((button) => {
       button.addEventListener("click", () => {
