@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-11T02:59:43.470Z",
+  "updatedAt": "2026-12-12T01:26:37.083Z",
   "years": {
     "2026": {
-      "totalEpisodes": 96,
-      "totalTrackplays": 2985,
+      "totalEpisodes": 97,
+      "totalTrackplays": 3012,
       "tracks": [
         {
           "artist": "ID",
@@ -84,6 +84,20 @@
           "spotifyUrl": "https://open.spotify.com/track/5dYVTbIwyXgMtGq5Eq1KWR"
         },
         {
+          "artist": "AVNT",
+          "title": "Do This Right Now",
+          "plays": 6,
+          "shows": [
+            "asot",
+            "abgt"
+          ],
+          "perShow": {
+            "asot": 1,
+            "abgt": 5
+          },
+          "spotifyUrl": "https://open.spotify.com/track/2kGQyM8CnD5FRuBaEmNig9"
+        },
+        {
           "artist": "Atlantis",
           "title": "Fiji [Oliver Smith Remix]",
           "plays": 6,
@@ -110,20 +124,6 @@
           "spotifyUrl": "https://open.spotify.com/track/1mQ9oUaUSqxcXP89KqfdWx"
         },
         {
-          "artist": "AVNT",
-          "title": "Do This Right Now",
-          "plays": 5,
-          "shows": [
-            "asot",
-            "abgt"
-          ],
-          "perShow": {
-            "asot": 1,
-            "abgt": 4
-          },
-          "spotifyUrl": "https://open.spotify.com/track/2kGQyM8CnD5FRuBaEmNig9"
-        },
-        {
           "artist": "R3HAB x ARTBAT",
           "title": "Dramma",
           "plays": 5,
@@ -134,6 +134,20 @@
             "asot": 5
           },
           "spotifyUrl": null
+        },
+        {
+          "artist": "AVNT",
+          "title": "Echo",
+          "plays": 5,
+          "shows": [
+            "abgt",
+            "asot"
+          ],
+          "perShow": {
+            "abgt": 4,
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/30AtDlT0lyIzId63F2Zifw"
         },
         {
           "artist": "Above & Beyond",
@@ -278,6 +292,18 @@
           "spotifyUrl": "https://open.spotify.com/track/7CXbPhdQOyZtenXMDVcY9t"
         },
         {
+          "artist": "AVNT",
+          "title": "Brazil",
+          "plays": 4,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 4
+          },
+          "spotifyUrl": "https://open.spotify.com/search/AVNT%20Brazil"
+        },
+        {
           "artist": "Super8 & Tab feat. Hero Baldwin",
           "title": "Burn [Matt Fax Remix]",
           "plays": 4,
@@ -302,20 +328,6 @@
             "asot": 4
           },
           "spotifyUrl": "https://open.spotify.com/track/4n9ztFS0hHGmEB5g6yAp4W"
-        },
-        {
-          "artist": "AVNT",
-          "title": "Echo",
-          "plays": 4,
-          "shows": [
-            "abgt",
-            "asot"
-          ],
-          "perShow": {
-            "abgt": 3,
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/30AtDlT0lyIzId63F2Zifw"
         },
         {
           "artist": "EBENEZER",
@@ -540,6 +552,18 @@
             "abgt": 3
           },
           "spotifyUrl": "https://open.spotify.com/track/2Cqh3pAlb243hrXAS5YA6c"
+        },
+        {
+          "artist": "Genix",
+          "title": "Skybird",
+          "plays": 4,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 4
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Genix%20Skybird"
         },
         {
           "artist": "Tim Green & PROFF",
@@ -794,18 +818,6 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/0o4gW3Lms198Eu4Ll0LXg9"
-        },
-        {
-          "artist": "AVNT",
-          "title": "Brazil",
-          "plays": 3,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 3
-          },
-          "spotifyUrl": "https://open.spotify.com/search/AVNT%20Brazil"
         },
         {
           "artist": "Ahmed Helmy & Doppenberg Pres. HEL:BRG",
@@ -1692,18 +1704,6 @@
             "abgt": 3
           },
           "spotifyUrl": "https://open.spotify.com/search/Hjafri%20Sirius"
-        },
-        {
-          "artist": "Genix",
-          "title": "Skybird",
-          "plays": 3,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 3
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Genix%20Skybird"
         },
         {
           "artist": "Ruben de Ronde x York x Angel City x NRG2000",
@@ -2722,6 +2722,18 @@
           "spotifyUrl": "https://open.spotify.com/track/2WzyCzimdAIdHXZkf4Svqu"
         },
         {
+          "artist": "Quivver",
+          "title": "Burned",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Quivver%20Burned"
+        },
+        {
           "artist": "M.O.S.",
           "title": "Changes",
           "plays": 2,
@@ -3542,6 +3554,18 @@
           "spotifyUrl": "https://open.spotify.com/track/0d6XVnZljI1lRhssl4ldRL"
         },
         {
+          "artist": "Juan Parra Rios",
+          "title": "Fragmented Noise",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Juan%20Parra%20Rios%20Fragmented%20Noise"
+        },
+        {
           "artist": "kiskadee & Jody Wisternoff & James Grant & Ren Ocean",
           "title": "Friendly Fire",
           "plays": 2,
@@ -3552,6 +3576,18 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/search/kiskadee%20%26%20Jody%20Wisternoff%20%26%20James%20Grant%20%26%20Ren%20Ocean%20Friendly%20Fire"
+        },
+        {
+          "artist": "kiskadee & Jody Wisternoff & James Grant feat. Ren Ocean",
+          "title": "Friendly Fire [Ezequiel Arias Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/kiskadee%20%26%20Jody%20Wisternoff%20%26%20James%20Grant%20feat.%20Ren%20Ocean%20Friendly%20Fire%20%5BEzequiel%20Arias%20Remix%5D"
         },
         {
           "artist": "Tim Green",
@@ -4222,6 +4258,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Arodes%20Kaleido"
         },
         {
+          "artist": "Scorz",
+          "title": "Keep It Close",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Scorz%20Keep%20It%20Close"
+        },
+        {
           "artist": "Simon Gregory",
           "title": "Keep Moving On",
           "plays": 2,
@@ -4428,6 +4476,18 @@
             "asot": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/1BGTqxTBxNCX9bcJMNcMhS"
+        },
+        {
+          "artist": "Max Freegrant & Slow Fish",
+          "title": "Lost",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Max%20Freegrant%20%26%20Slow%20Fish%20Lost"
         },
         {
           "artist": "Armin van Buuren x Alle Farben feat. ROSY",
@@ -6276,6 +6336,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Gabriel%20%26%20Dresden%20%26%20Blake.08%20Velour"
         },
         {
+          "artist": "Chris Luno",
+          "title": "Venus Dance",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Chris%20Luno%20Venus%20Dance"
+        },
+        {
           "artist": "Boxer",
           "title": "Verde [Jerome Isma-Ae Remix]",
           "plays": 2,
@@ -6346,6 +6418,18 @@
             "asot": 2
           },
           "spotifyUrl": null
+        },
+        {
+          "artist": "Kölsch & CamelPhat",
+          "title": "Waste My Time [Chris Avantgarde Remix]",
+          "plays": 2,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/search/K%C3%B6lsch%20%26%20CamelPhat%20Waste%20My%20Time%20%5BChris%20Avantgarde%20Remix%5D"
         },
         {
           "artist": "CultureKind & Frynn",
@@ -9186,18 +9270,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Joris%20Voorn%20x%20Tom%20Walker%20Burn%20%5BRinzen%20Remix%5D"
         },
         {
-          "artist": "Quivver",
-          "title": "Burned",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Quivver%20Burned"
-        },
-        {
           "artist": "Daniel Wanrooy",
           "title": "Burned",
           "plays": 1,
@@ -10938,6 +11010,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Hausman feat. Schuyler Ocean",
+          "title": "Don’t Give It Up",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Hausman%20feat.%20Schuyler%20Ocean%20Don%E2%80%99t%20Give%20It%20Up"
+        },
+        {
           "artist": "dj try x Chicane feat. Bryan Adams",
           "title": "Don’t Give Up",
           "plays": 1,
@@ -11382,6 +11466,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Kloset",
+          "title": "Eightfold",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Kloset%20Eightfold"
+        },
+        {
           "artist": "Kryder",
           "title": "Eivissa",
           "plays": 1,
@@ -11428,6 +11524,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Bart%20Claessen%20Elf"
+        },
+        {
+          "artist": "Bart Claessen",
+          "title": "Elf [AVNT Remix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Bart%20Claessen%20Elf%20%5BAVNT%20Remix%5D"
         },
         {
           "artist": "Because of Art feat. Fourth Daughter",
@@ -11716,6 +11824,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/2coOQA7ErxVWoASRoqodFz"
+        },
+        {
+          "artist": "Parallel Voices",
+          "title": "Everglow",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Parallel%20Voices%20Everglow"
         },
         {
           "artist": "Primer",
@@ -12786,18 +12906,6 @@
           "spotifyUrl": "https://open.spotify.com/track/01TXs1mgUzesxj9VDe9gPH"
         },
         {
-          "artist": "Juan Parra Rios",
-          "title": "Fragmented Noise",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Juan%20Parra%20Rios%20Fragmented%20Noise"
-        },
-        {
           "artist": "DJ CØSMIC DREAM, SØNIN",
           "title": "Free",
           "plays": 1,
@@ -12892,18 +13000,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/45BDuEyAXu3hgzlMDeljHv"
-        },
-        {
-          "artist": "kiskadee & Jody Wisternoff & James Grant feat. Ren Ocean",
-          "title": "Friendly Fire [Ezequiel Arias Remix]",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/kiskadee%20%26%20Jody%20Wisternoff%20%26%20James%20Grant%20feat.%20Ren%20Ocean%20Friendly%20Fire%20%5BEzequiel%20Arias%20Remix%5D"
         },
         {
           "artist": "Olly James",
@@ -13084,6 +13180,18 @@
             "asot": 1
           },
           "spotifyUrl": null
+        },
+        {
+          "artist": "Sultan + Shepard",
+          "title": "Gladiator",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Sultan%20%2B%20Shepard%20Gladiator"
         },
         {
           "artist": "Ezequiel Arias & HANA",
@@ -13360,6 +13468,18 @@
             "asot": 1
           },
           "spotifyUrl": null
+        },
+        {
+          "artist": "Eli & Fur",
+          "title": "Half Light",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Eli%20%26%20Fur%20Half%20Light"
         },
         {
           "artist": "Bunched & Martin Ballack",
@@ -13708,6 +13828,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/station2station%20Hi-Tech"
+        },
+        {
+          "artist": "L.GU. & JOSEFINA",
+          "title": "Hide",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/L.GU.%20%26%20JOSEFINA%20Hide"
         },
         {
           "artist": "Matt Fax & 88Birds",
@@ -14718,6 +14850,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Yuv%C3%A8e%20%26%20Khen%20ID"
         },
         {
+          "artist": "AVNT",
+          "title": "ID",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/AVNT%20ID"
+        },
+        {
           "artist": "Marcel Vautier",
           "title": "ID [Intro Mix]",
           "plays": 1,
@@ -14800,6 +14944,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Leaving%20Laurel%20ii%20%E2%80%A6into%20the%20night"
+        },
+        {
+          "artist": "Dosem",
+          "title": "Imagination",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Dosem%20Imagination"
         },
         {
           "artist": "Jon Sable",
@@ -15198,6 +15354,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Jaytech",
+          "title": "Intrepid",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Jaytech%20Intrepid"
+        },
+        {
           "artist": "Frankey & Sandrino",
           "title": "Intrinsic",
           "plays": 1,
@@ -15424,18 +15592,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/5CQR5Oh9srcjyQfZmq3VnD"
-        },
-        {
-          "artist": "Scorz",
-          "title": "Keep It Close",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Scorz%20Keep%20It%20Close"
         },
         {
           "artist": "KREAM & BJOERN",
@@ -16206,18 +16362,6 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Max Freegrant & Slow Fish",
-          "title": "Lost",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Max%20Freegrant%20%26%20Slow%20Fish%20Lost"
-        },
-        {
           "artist": "Sunlounger feat. Zara Taylor x Shugz & CIElll",
           "title": "Lost",
           "plays": 1,
@@ -16240,6 +16384,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/641Uz5IwUsNcZGufE3cTBg"
+        },
+        {
+          "artist": "PROFF",
+          "title": "Lost In Shinagawa",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/PROFF%20Lost%20In%20Shinagawa"
         },
         {
           "artist": "Armin van Buuren & Alle Farben feat. ROSY",
@@ -19386,6 +19542,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Kloset",
+          "title": "Real Feel",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Kloset%20Real%20Feel"
+        },
+        {
           "artist": "Rinzen",
           "title": "Reality Beckons",
           "plays": 1,
@@ -21378,6 +21546,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Emi Galvan",
+          "title": "Soul Seek",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Emi%20Galvan%20Soul%20Seek"
+        },
+        {
           "artist": "Nordfold",
           "title": "Soulseek",
           "plays": 1,
@@ -22218,6 +22398,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Kasango%2C%20Kintar%20%26%20Benji%20feat.%20Kyozo%20Surrender"
         },
         {
+          "artist": "Above & Beyond pres. Tranquility Base",
+          "title": "Surrender",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Above%20%26%20Beyond%20pres.%20Tranquility%20Base%20Surrender"
+        },
+        {
           "artist": "Super8 & Tab",
           "title": "Suru",
           "plays": 1,
@@ -22938,6 +23130,18 @@
           "spotifyUrl": "https://open.spotify.com/track/50RhrY2hcsNmDuYSnboDdx"
         },
         {
+          "artist": "station2station",
+          "title": "The Monkey Vibe",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/station2station%20The%20Monkey%20Vibe"
+        },
+        {
           "artist": "station2station & Blue Mora",
           "title": "The Monkey Vibe [Anjunabeats] vs Vapourspace – Gravitational Arch of 10 (Armin van Buuren Mashup)",
           "plays": 1,
@@ -23548,6 +23752,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Vintage%20Culture%20%26%20Eddie%20Thoneick%20feat.%20Kyozo%20Together%20We%20Are%20Free"
+        },
+        {
+          "artist": "Justin Blau & XIRA",
+          "title": "Tokyo [Above & Beyond’s Broken Mix]",
+          "plays": 1,
+          "shows": [
+            "abgt"
+          ],
+          "perShow": {
+            "abgt": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/search/Justin%20Blau%20%26%20XIRA%20Tokyo%20%5BAbove%20%26%20Beyond%E2%80%99s%20Broken%20Mix%5D"
         },
         {
           "artist": "Dumonde",
@@ -24210,18 +24426,6 @@
           "spotifyUrl": "https://open.spotify.com/track/5hmUQ7tc4OWtxCRw4HcxGe"
         },
         {
-          "artist": "Chris Luno",
-          "title": "Venus Dance",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Chris%20Luno%20Venus%20Dance"
-        },
-        {
           "artist": "DJ Tab",
           "title": "Verso",
           "plays": 1,
@@ -24340,18 +24544,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/7CMVwUwv4kVICziWoMRir5"
-        },
-        {
-          "artist": "Kölsch & CamelPhat",
-          "title": "Waste My Time [Chris Avantgarde Remix]",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/K%C3%B6lsch%20%26%20CamelPhat%20Waste%20My%20Time%20%5BChris%20Avantgarde%20Remix%5D"
         },
         {
           "artist": "R3HAB, Orem",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T02:59:43.470Z",
+  "updatedAt": "2026-12-12T01:26:37.083Z",
   "shows": [
     {
       "id": "asot",
@@ -23,14 +23,14 @@
       "host": "Above & Beyond",
       "cadence": "Weekly",
       "nextEpisode": {
+        "number": 708,
+        "title": "Group Therapy 708",
+        "date": "2026-12-18"
+      },
+      "latestEpisode": {
         "number": 707,
         "title": "Group Therapy 707",
         "date": "2026-12-11"
-      },
-      "latestEpisode": {
-        "number": 706,
-        "title": "Group Therapy 706",
-        "date": "2026-12-04"
       }
     }
   ]
