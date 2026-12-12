@@ -397,6 +397,14 @@ h2 {
   font-weight: 800;
 }
 
+.episode-details .panel-note {
+  margin: 0 12px 8px;
+}
+
+.episode-details .panel-note a {
+  color: var(--accent);
+}
+
 .episode-tracklist {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

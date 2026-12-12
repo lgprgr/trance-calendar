@@ -60,7 +60,9 @@ const [episodes, shows] = await Promise.all([
   readFile("./data/shows.json", "utf8").then(JSON.parse),
 ]);
 
-const asotEpisodes = episodes.filter((episode) => episode.show === "asot");
+const asotEpisodes = episodes.filter(
+  (episode) => episode.show === "asot" && !episode.provisional,
+);
 const enrichedASOT = await mapWithConcurrency(
   asotEpisodes,
   4,
@@ -75,7 +77,7 @@ const asotTracklist = enrichedASOT.flatMap((episode) => episode.tracklist);
 for (const episode of episodes) {
   if (episode.show === "asot") {
     const enriched = asotByNumber.get(episode.number);
-    episode.tracklist = enriched.tracklist;
+    if (enriched) episode.tracklist = attachSpotifyUrls(episode.tracklist, enriched.tracklist);
   } else {
     episode.tracklist = await Promise.all(
       episode.tracklist.map(async (track) => ({

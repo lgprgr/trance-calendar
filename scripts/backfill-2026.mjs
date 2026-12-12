@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import {
+  advanceSchedule,
   aggregateStats,
   fetchABGTEpisode,
   fetchASOTEpisode,
@@ -80,28 +81,10 @@ for (const episode of allEpisodes) {
 const updatedAt = new Date().toISOString();
 shows.updatedAt = updatedAt;
 
-const asot = shows.shows.find((show) => show.id === "asot");
-const abgt = shows.shows.find((show) => show.id === "abgt");
-asot.latestEpisode = {
-  number: 1306,
-  title: "A State of Trance 1306",
-  date: "2026-12-03",
-};
-asot.nextEpisode = {
-  number: 1307,
-  title: "A State of Trance 1307",
-  date: "2026-12-10",
-};
-abgt.latestEpisode = {
-  number: 706,
-  title: "Group Therapy 706",
-  date: "2026-12-04",
-};
-abgt.nextEpisode = {
-  number: 707,
-  title: "Group Therapy 707",
-  date: "2026-12-11",
-};
+for (const episode of existingEpisodes) {
+  const show = shows.shows.find((item) => item.id === episode.show);
+  if (show) advanceSchedule(show, episode);
+}
 
 const stats = aggregateStats(existingEpisodes, updatedAt);
 await Promise.all([

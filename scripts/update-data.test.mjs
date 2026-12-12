@@ -1,15 +1,128 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  advanceSchedule,
   aggregateStats,
   attachSpotifyUrls,
+  collectEpisodes,
   fetchNextABGTEpisode,
   getSpotifySearchUrl,
   parseABGTFeed,
+  parseASOTArchive,
   parseABGTTracklist,
   parseSpotifyTracklist,
   parseTracklist,
 } from "./update-data.mjs";
+
+function asotSchedule() {
+  return {
+    id: "asot",
+    name: "A State of Trance",
+    latestEpisode: { number: 1306, date: "2026-12-03" },
+    nextEpisode: { number: 1307, date: "2026-12-10" },
+  };
+}
+
+test("a historical backfill cannot roll back the current schedule", () => {
+  const show = asotSchedule();
+  advanceSchedule(show, { number: 1307, date: "2026-12-10" });
+  advanceSchedule(show, { number: 1306, date: "2026-12-03" });
+  assert.equal(show.latestEpisode.number, 1307);
+  assert.equal(show.nextEpisode.number, 1308);
+});
+
+const archive = `<h1>A State of Trance Episode 1307</h1>
+  <li class="track-1"><span class="tag">Tune of the Week:</span>
+  <strong>Artist &amp; Guest</strong> - Title <span class="label">[Label]</span>
+  <a href="#track-1">Jump</a></li>`;
+
+function mockASOT(url) {
+  if (url.endsWith("/listen-now-asot-1307/")) return new Response("", { status: 404 });
+  if (url.includes("/feeds/")) {
+    return new Response(`<entry><title>A State of Trance Episode 1307 - Guest Mix</title>
+      <published>2026-12-10T21:08:31+00:00</published></entry>`);
+  }
+  if (url.endsWith("/ASOT/1307")) return new Response(archive);
+  throw new Error(`Unexpected URL ${url}`);
+}
+
+test("a delayed ASOT post can be reconciled without counting tracks twice", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const show = asotSchedule();
+  const shows = { shows: [show] };
+  const episodes = [];
+  const first = await collectEpisodes(shows, episodes, "2026-12-11", mockASOT);
+  assert.equal(first.changed, true);
+  assert.equal(show.latestEpisode.number, 1307);
+  assert.equal(show.nextEpisode.date, "2026-12-17");
+  assert.equal(episodes[0].provisional, true);
+  assert.equal(episodes[0].tracklist[0].artist, "Artist & Guest");
+  assert.equal(episodes[0].tracklist[0].title, "Title");
+  assert.equal(episodes[0].tracklist[0].label, "Label");
+
+  const retry = await collectEpisodes(shows, episodes, "2026-12-12", mockASOT);
+  assert.equal(retry.changed, false);
+  assert.equal(episodes.length, 1);
+
+  const official = () => new Response(`<title>Listen Now: ASOT 1307</title>
+    {"datePublished":"2026-12-17T15:00:00Z"}
+    <li>1. Artist – Official title [Label]</li>`);
+  const final = await collectEpisodes(shows, episodes, "2026-12-17", official);
+  assert.equal(final.changed, true);
+  assert.equal(episodes.length, 1);
+  assert.equal(episodes[0].date, "2026-12-10");
+  assert.equal(episodes[0].provisional, undefined);
+  assert.equal(show.latestEpisode.number, 1307);
+  const stats = aggregateStats(episodes, "2026-12-17").years["2026"];
+  assert.equal(stats.totalTrackplays, 1);
+  assert.equal(stats.tracks[0].title, "Official title");
+});
+
+test("rejects placeholders, other episodes and broken archive sequences", () => {
+  assert.deepEqual(parseASOTArchive(archive, 1308), []);
+  assert.deepEqual(parseASOTArchive(archive.split("<li")[0], 1307), []);
+  assert.deepEqual(parseASOTArchive(archive.replace("track-1", "track-3"), 1307), []);
+});
+
+test("a missing ASOT source leaves the schedule intact and allows ABGT to advance", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const asot = asotSchedule();
+  const abgt = {
+    id: "abgt",
+    name: "Group Therapy",
+    latestEpisode: { number: 706, date: "2026-12-04" },
+    nextEpisode: { number: 707, date: "2026-12-11" },
+  };
+  const episodes = [];
+  const result = await collectEpisodes({ shows: [asot, abgt] }, episodes, "2026-12-12", (url) => {
+    if (url.includes("youtube.com/feeds/")) {
+      return new Response(`<entry><title>Group Therapy 707 with Above &amp; Beyond</title>
+        <published>2026-12-11T21:00:00Z</published>
+        <media:description>00:00:05 Artist - Track</media:description></entry>`);
+    }
+    return new Response("", { status: 404 });
+  });
+  assert.deepEqual(asot, asotSchedule());
+  assert.match(result.summary[0], /1307 pending/);
+  assert.equal(abgt.latestEpisode.number, 707);
+  assert.equal(abgt.nextEpisode.date, "2026-12-18");
+  assert.equal(episodes.length, 1);
+});
+
+test("catch-up checks each due episode in order and stops before future episodes", async () => {
+  const show = asotSchedule();
+  const episodes = [];
+  const requests = [];
+  const fetchImpl = (url) => {
+    requests.push(url);
+    const number = url.match(/asot-(\d+)/)[1];
+    return new Response(`<title>ASOT ${number}</title><li>1. A – B</li>`);
+  };
+  await collectEpisodes({ shows: [show] }, episodes, "2026-12-22", fetchImpl);
+  assert.deepEqual(episodes.map((row) => row.number), [1307, 1308]);
+  assert.equal(show.nextEpisode.date, "2026-12-24");
+  assert.equal(requests.length, 2);
+});
 
 test("parseTracklist extracts numbered tracks and labels", () => {
   const html = `

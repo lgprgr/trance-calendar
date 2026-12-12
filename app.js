@@ -65,12 +65,13 @@ function dateParts(value) {
 }
 
 function relativeDate(value) {
-  const target = new Date(`${value}T12:00:00Z`);
-  const diff = Math.ceil((target - new Date()) / 86400000);
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = (Date.parse(value) - today) / 86400000;
   if (diff === 0) return "Today";
   if (diff === 1) return "Tomorrow";
   if (diff > 1) return `In ${diff} days`;
-  return "Date passed";
+  return "Tracklist pending";
 }
 
 async function fetchJson(url) {
@@ -121,8 +122,10 @@ function renderShows(shows) {
       .join("");
   }
 
+  const updated = new Date(shows.updatedAt);
   $("#data-status").textContent =
-    `Data refreshed ${formatDate(shows.updatedAt.slice(0, 10))}`;
+    `Data updated ${updated.toLocaleDateString("en", { dateStyle: "medium" })}`;
+  $("#data-status").title = updated.toLocaleString();
 }
 
 function renderTracklist(episode) {
@@ -173,10 +176,13 @@ function renderTracklists(episodes) {
                     (episode) => `
                       <details class="episode-details">
                         <summary>
-                          <span class="episode-summary-number">Episode ${episode.number}</span>
+                          <span class="episode-summary-number">Episode ${episode.number}${episode.provisional ? " · Provisional" : ""}</span>
                           <span>${escapeHtml(formatDate(episode.date))}</span>
                           <span>${episode.tracklist.length} tracks</span>
                         </summary>
+                        ${episode.provisional
+                          ? `<p class="panel-note">Tracklist from <a href="https://miroppb.com/ASOT/${episode.number}" target="_blank" rel="noopener">MiroPPB ↗</a> while the official list is pending.</p>`
+                          : ""}
                         <div class="episode-tracklist">
                           ${renderTracklist(episode)}
                         </div>
