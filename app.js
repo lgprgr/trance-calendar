@@ -16,7 +16,7 @@ const SHOWS = {
     name: "A State of Trance",
     host: "Armin van Buuren",
     logo:
-      "https://www.astateoftrance.com/wp-content/themes/asot/media/images/logo-word.svg",
+      "https://www.astateoftrance.com/wp-content/uploads/2025/02/NEW-LOGO-AVB-OCT-2015-PNGwhite.png",
   },
   abgt: {
     name: "Group Therapy",
@@ -112,7 +112,7 @@ function renderShows(shows) {
         return `
           <article class="calendar-event ${show.id}">
             <div class="calendar-event-top">
-              <img class="show-logo" src="${SHOWS[show.id].logo}" alt="${escapeHtml(SHOWS[show.id].name)}" />
+              <img class="artist-logo" src="${SHOWS[show.id].logo}" alt="" />
               <div class="calendar-event-date">
                 <strong>${parts.day}</strong>
                 <span>${parts.month}</span>
@@ -196,7 +196,7 @@ function renderTracklists(shows, episodes) {
     const show = SHOWS[id];
     const count = weeks.reduce((total, week) => total + week[id].length, 0);
     return `<div class="show-column-heading ${id}-column">
-      <img src="${show.logo}" alt="" />
+      <img class="artist-logo" src="${show.logo}" alt="${escapeHtml(show.host)}" />
       <h3>${escapeHtml(show.name)}</h3>
       <span class="show-count">${count} ${count === 1 ? "episode" : "episodes"}</span>
     </div>`;

@@ -39,7 +39,7 @@ npm test
 npm run update-data
 ```
 
-The scheduled GitHub Action runs every Saturday at 21:30 UTC. When a tracklist
+The scheduled GitHub Action runs daily at 21:30 UTC. When a tracklist
 is added or replaced, the updater rebuilds statistics from all stored episodes,
 updates the calendar and commits the three JSON files together. Each run's
 summary reports the outcome for each show.
@@ -53,12 +53,12 @@ they use a Spotify search URL.
 Exact links use the `spotify:track:` URI so Safari can open the Spotify app
 when it is installed. Search fallback links remain regular Spotify web URLs.
 
-To refresh between scheduled runs, select **Refresh data** in the calendar
+To refresh between scheduled runs, select **Refresh now** in the calendar
 header. Sign in to GitHub with write access to the repository, then choose
 **Run workflow** on the `main` branch.
 
 GitHub Pages deploys after a successful data update on `main`. Reload the
-calendar after the deployment completes. "Data updated" shows the last change
+calendar after the deployment completes. "Updated" shows the last change
 to the dataset. A check with no changes preserves that timestamp.
 
 ## 2026 test data

@@ -2,7 +2,7 @@ name: Update episode data
 
 on:
   schedule:
-    - cron: "30 21 * * 6"
+    - cron: "30 21 * * *"
   workflow_dispatch:
 
 permissions:
