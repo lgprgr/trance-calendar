@@ -2,6 +2,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const ASOT_HOME = "https://www.astateoftrance.com/home/";
+const ABGT_FEED =
+  "https://www.youtube.com/feeds/videos.xml?channel_id=UCVE-ybBDg3UHSUylEVdPAsw";
 const TRACK_MARKERS = [
   "PROGRESSIVE PICK:",
   "TUNE OF THE WEEK:",
@@ -393,7 +395,40 @@ export async function fetchASOTEpisode(number, fetchImpl = fetch) {
   };
 }
 
-export async function fetchABGTEpisode(number, fetchImpl = fetch) {
+export function parseABGTFeed(xml, number) {
+  const episodeTitle = new RegExp(
+    "^Group Therapy " + number + " with Above & Beyond\\b",
+    "i",
+  );
+  for (const [entry] of xml.matchAll(/<entry\b[^>]*>[\s\S]*?<\/entry>/g)) {
+    const title = entry.match(/<title>([\s\S]*?)<\/title>/)?.[1];
+    if (!title || !episodeTitle.test(decodeHtml(title).trim())) continue;
+
+    const date = entry.match(/<published>(\d{4}-\d{2}-\d{2})T/)?.[1];
+    const description = entry.match(
+      /<media:description>([\s\S]*?)<\/media:description>/,
+    )?.[1];
+    if (!date || !description) continue;
+
+    const tracklist = parseABGTTracklist(decodeHtml(description));
+    if (tracklist.length) return { show: "abgt", number, date, tracklist };
+  }
+  return null;
+}
+
+async function addABGTSpotifyLinks(episode, fetchImpl) {
+  const tracklist = await Promise.all(
+    episode.tracklist.map(async (track) => ({
+      ...track,
+      spotifyUrl:
+        (await fetchSpotifyTrackUrl(track, fetchImpl)) ??
+        getSpotifySearchUrl(track),
+    })),
+  );
+  return { ...episode, tracklist };
+}
+
+async function fetchABGTVideo(number, fetchImpl) {
   const query = encodeURIComponent(`Above & Beyond Group Therapy ${number}`);
   const searchResponse = await fetchImpl(
     `https://www.youtube.com/results?search_query=${query}`,
@@ -425,31 +460,49 @@ export async function fetchABGTEpisode(number, fetchImpl = fetch) {
   }
 
   const watchHtml = await watchResponse.text();
-  const descriptionMatch = watchHtml.match(
-    /"shortDescription":"((?:[^"\\]|\\.)*)"/,
-  );
-  const dateMatch = watchHtml.match(/"publishDate":"([^"]+)"/);
+  const descriptionMatch =
+    watchHtml.match(/"shortDescription":"((?:[^"\\]|\\.)+)"/) ??
+    watchHtml.match(/"attributedDescription":\{"content":"((?:[^"\\]|\\.)+)"/);
+  const dateMatch =
+    watchHtml.match(/"publishDate":"(\d{4}-\d{2}-\d{2})/) ??
+    watchHtml.match(/itemprop="datePublished" content="(\d{4}-\d{2}-\d{2})/);
   if (!descriptionMatch || !dateMatch) {
     throw new Error(`YouTube metadata missing for ABGT ${number}.`);
   }
 
   const description = JSON.parse(`"${descriptionMatch[1]}"`);
-  const tracklist = await Promise.all(
-    parseABGTTracklist(description).map(async (track) => ({
-      ...track,
-      spotifyUrl:
-        (await fetchSpotifyTrackUrl(track, fetchImpl)) ??
-        getSpotifySearchUrl(track),
-    })),
-  );
+  const tracklist = parseABGTTracklist(description);
   if (!tracklist.length) throw new Error(`No tracklist found for ABGT ${number}.`);
 
-  return {
-    show: "abgt",
-    number,
-    date: dateMatch[1].slice(0, 10),
-    tracklist,
-  };
+  return { show: "abgt", number, date: dateMatch[1], tracklist };
+}
+
+export async function fetchABGTEpisode(number, fetchImpl = fetch) {
+  const episode = await fetchABGTVideo(number, fetchImpl);
+  return addABGTSpotifyLinks(episode, fetchImpl);
+}
+
+export async function fetchNextABGTEpisode(number, fetchImpl = fetch) {
+  // The channel feed includes tracklists for recent uploads only.
+  let episode;
+  try {
+    const response = await fetchImpl(ABGT_FEED, {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error(`YouTube feed returned ${response.status}.`);
+    episode = parseABGTFeed(await response.text(), number);
+  } catch (error) {
+    console.warn(`ABGT ${number} feed unavailable. ${error.message}`);
+  }
+  if (!episode) {
+    try {
+      episode = await fetchABGTVideo(number, fetchImpl);
+    } catch (error) {
+      console.warn(`::warning::Skipping ABGT ${number} this run. ${error.message}`);
+      return null;
+    }
+  }
+  return addABGTSpotifyLinks(episode, fetchImpl);
 }
 
 export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
@@ -471,18 +524,10 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
   const asot = shows.shows.find((show) => show.id === "asot");
   const abgt = shows.shows.find((show) => show.id === "abgt");
   const asotEpisode = await fetchASOTEpisode(latestMatch, fetchImpl);
-  let abgtEpisode;
-
-  try {
-    abgtEpisode = await fetchABGTEpisode(abgt.latestEpisode.number + 1, fetchImpl);
-  } catch (error) {
-    if (
-      !error.message.includes("Could not find") &&
-      !error.message.includes("No tracklist")
-    ) {
-      throw error;
-    }
-  }
+  const abgtEpisode = await fetchNextABGTEpisode(
+    abgt.latestEpisode.number + 1,
+    fetchImpl,
+  );
 
   if (abgtEpisode) {
     abgtEpisode.tracklist = attachSpotifyUrls(

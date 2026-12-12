@@ -22,8 +22,10 @@ Open `http://localhost:8000`.
 
 The ASOT updater reads the official ASOT home page, finds the latest
 `listen-now-asot-*` episode and extracts the numbered tracklist. The Group
-Therapy updater reads the official YouTube episode description and extracts
-the timestamped tracklist.
+Therapy updater reads the timestamped tracklist from Above & Beyond's YouTube
+channel feed, then tries the video page if needed. If both sources lack usable
+metadata, the workflow logs a warning, saves ASOT and retries the same Group
+Therapy episode on the next run.
 
 ```sh
 npm test

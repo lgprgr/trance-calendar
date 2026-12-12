@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import {
   aggregateStats,
   attachSpotifyUrls,
+  fetchNextABGTEpisode,
   getSpotifySearchUrl,
+  parseABGTFeed,
   parseABGTTracklist,
   parseSpotifyTracklist,
   parseTracklist,
@@ -94,6 +96,59 @@ Tracklist:
       label: "Anjunabeats",
     },
   ]);
+});
+
+test("ABGT feed selects the requested full episode and decodes XML", () => {
+  const feed = `<feed>
+    <entry>
+      <title>Group Therapy 7070 with Above &amp; Beyond</title>
+      <published>2026-12-18T21:00:00Z</published>
+      <media:description>00:00:05 Other - Track</media:description>
+    </entry>
+    <entry>
+      <title>Group Therapy 707 with Above &amp; Beyond and Guest</title>
+      <published>2026-12-11T21:05:19+00:00</published>
+      <media:description>Tracklist:
+00:00:00 Intro
+00:00:30 Artist &amp; Guest - Track (Label)</media:description>
+    </entry>
+  </feed>`;
+  assert.deepEqual(parseABGTFeed(feed, 707), {
+    show: "abgt",
+    number: 707,
+    date: "2026-12-11",
+    tracklist: [{ artist: "Artist & Guest", title: "Track", label: "Label" }],
+  });
+  assert.equal(parseABGTFeed(feed, 708), null);
+});
+
+function mockYouTube(watchHtml) {
+  return async (url) => {
+    if (url.includes("/feeds/")) return new Response("<feed/>");
+    if (url.includes("/results?")) {
+      return new Response(
+        'var ytInitialData = {"videoId":"abc","title":{"runs":[{"text":"Group Therapy 707 with Above & Beyond"}]}};</script>',
+      );
+    }
+    if (url.endsWith("/watch?v=abc")) return new Response(watchHtml);
+    return new Response(null, { status: 404 });
+  };
+}
+
+test("ABGT falls back to the video page's alternate metadata", async () => {
+  const fetchImpl = mockYouTube(`<meta itemprop="datePublished" content="2026-12-11T21:05:19Z">
+    {"attributedDescription":{"content":"Tracklist:\\n00:01:00 Artist - Track"}}`);
+  const episode = await fetchNextABGTEpisode(707, fetchImpl);
+  assert.equal(episode.date, "2026-12-11");
+  assert.equal(episode.tracklist[0].title, "Track");
+  assert.equal(episode.tracklist[0].spotifyUrl, getSpotifySearchUrl(episode.tracklist[0]));
+});
+
+test("missing YouTube metadata leaves ABGT pending so ASOT can proceed", async (t) => {
+  const warnings = t.mock.method(console, "warn", () => {});
+  const episode = await fetchNextABGTEpisode(707, mockYouTube("<html></html>"));
+  assert.equal(episode, null);
+  assert.match(warnings.mock.calls[0].arguments[0], /YouTube metadata missing for ABGT 707/);
 });
 
 test("parseABGTTracklist handles live set timestamps", () => {
