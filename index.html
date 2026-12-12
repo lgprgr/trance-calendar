@@ -19,11 +19,22 @@
           <strong>Trance Calendar</strong>
         </a>
         <div class="header-actions">
-          <p id="data-status" class="data-status">Loading…</p>
-          <span class="year-label">Year</span>
-          <div class="year-switch" aria-label="Select year">
-            <button type="button" data-year="2026" class="active">2026</button>
-            <button type="button" data-year="2027">2027</button>
+          <div class="data-controls">
+            <p id="data-status" class="data-status">Loading…</p>
+            <a
+              class="refresh-link"
+              href="https://github.com/lgprgr/trance-calendar/actions/workflows/update-data.yml"
+              target="_blank"
+              rel="noopener"
+              aria-label="Refresh data on GitHub (opens in a new tab)"
+            >Refresh data <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="year-controls">
+            <span class="year-label">Year</span>
+            <div class="year-switch" aria-label="Select year">
+              <button type="button" data-year="2026" class="active">2026</button>
+              <button type="button" data-year="2027">2027</button>
+            </div>
           </div>
         </div>
       </header>

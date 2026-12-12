@@ -74,10 +74,32 @@ a {
   text-transform: uppercase;
 }
 
-.header-actions {
+.header-actions,
+.data-controls,
+.year-controls {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.refresh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.refresh-link:hover,
+.refresh-link:focus-visible {
+  border-color: var(--accent);
+  background: rgba(99, 217, 255, 0.08);
 }
 
 .year-label {
@@ -171,11 +193,8 @@ h2 {
   font-size: 11px;
 }
 
-.header-actions .data-status {
+.data-controls .data-status {
   margin: 0;
-  padding-right: 14px;
-  border-right: 1px solid var(--line);
-  white-space: nowrap;
 }
 
 .calendar-list,
@@ -688,21 +707,19 @@ footer p {
 
   .site-header {
     min-height: 78px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 12px;
   }
 
   .year-label {
     display: none;
   }
 
-  .header-actions {
-    gap: 8px;
-  }
-
-  .header-actions .data-status {
-    max-width: 110px;
-    padding-right: 8px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .header-actions,
+  .data-controls {
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
 
   .year-switch button {

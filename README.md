@@ -49,10 +49,13 @@ they use a Spotify search URL.
 Exact links use the `spotify:track:` URI so Safari can open the Spotify app
 when it is installed. Search fallback links remain regular Spotify web URLs.
 
-The Pages workflow deploys the static site after that push. A browser reload
-is required to load the newly deployed JSON files. The header's "Data
-refreshed" status applies to the full page because all three areas use the
-same refreshed data files.
+To refresh between scheduled runs, select **Refresh data** in the calendar
+header. Sign in to GitHub with write access to the repository, then choose
+**Run workflow** on the `main` branch.
+
+GitHub Pages deploys after a successful data update on `main`. Reload the
+calendar after the deployment completes. The header's "Data refreshed"
+status applies to the whole page.
 
 ## 2026 test data
 
