@@ -8,7 +8,7 @@ import {
   fetchNextABGTEpisode,
   getSpotifySearchUrl,
   parseABGTFeed,
-  parseASOTArchive,
+  fetchASOTEpisode,
   parseABGTTracklist,
   parseSpotifyTracklist,
   parseTracklist,
@@ -31,57 +31,21 @@ test("a historical backfill cannot roll back the current schedule", () => {
   assert.equal(show.nextEpisode.number, 1308);
 });
 
-const archive = `<h1>A State of Trance Episode 1307</h1>
-  <li class="track-1"><span class="tag">Tune of the Week:</span>
-  <strong>Artist &amp; Guest</strong> - Title <span class="label">[Label]</span>
-  <a href="#track-1">Jump</a></li>`;
-
-function mockASOT(url) {
-  if (url.endsWith("/listen-now-asot-1307/")) return new Response("", { status: 404 });
-  if (url.includes("/feeds/")) {
-    return new Response(`<entry><title>A State of Trance Episode 1307 - Guest Mix</title>
-      <published>2026-12-10T21:08:31+00:00</published></entry>`);
-  }
-  if (url.endsWith("/ASOT/1307")) return new Response(archive);
-  throw new Error(`Unexpected URL ${url}`);
-}
-
-test("a delayed ASOT post can be reconciled without counting tracks twice", async (t) => {
-  t.mock.method(console, "warn", () => {});
-  const show = asotSchedule();
-  const shows = { shows: [show] };
-  const episodes = [];
-  const first = await collectEpisodes(shows, episodes, "2026-12-11", mockASOT);
-  assert.equal(first.changed, true);
-  assert.equal(show.latestEpisode.number, 1307);
-  assert.equal(show.nextEpisode.date, "2026-12-17");
-  assert.equal(episodes[0].provisional, true);
-  assert.equal(episodes[0].tracklist[0].artist, "Artist & Guest");
-  assert.equal(episodes[0].tracklist[0].title, "Title");
-  assert.equal(episodes[0].tracklist[0].label, "Label");
-
-  const retry = await collectEpisodes(shows, episodes, "2026-12-12", mockASOT);
-  assert.equal(retry.changed, false);
-  assert.equal(episodes.length, 1);
-
-  const official = () => new Response(`<title>Listen Now: ASOT 1307</title>
-    {"datePublished":"2026-12-17T15:00:00Z"}
-    <li>1. Artist – Official title [Label]</li>`);
-  const final = await collectEpisodes(shows, episodes, "2026-12-17", official);
-  assert.equal(final.changed, true);
-  assert.equal(episodes.length, 1);
-  assert.equal(episodes[0].date, "2026-12-10");
-  assert.equal(episodes[0].provisional, undefined);
-  assert.equal(show.latestEpisode.number, 1307);
-  const stats = aggregateStats(episodes, "2026-12-17").years["2026"];
-  assert.equal(stats.totalTrackplays, 1);
-  assert.equal(stats.tracks[0].title, "Official title");
+test("ASOT waits for an official tracklist even when Spotify is embedded", async () => {
+  const fetchImpl = () => new Response(
+    '<title>Listen Now: ASOT 1307</title><iframe src="https://open.spotify.com/embed/album/abc"></iframe>',
+  );
+  assert.equal(await fetchASOTEpisode(1307, fetchImpl), null);
+  await assert.rejects(fetchASOTEpisode(1308, fetchImpl), /Unexpected page/);
 });
 
-test("rejects placeholders, other episodes and broken archive sequences", () => {
-  assert.deepEqual(parseASOTArchive(archive, 1308), []);
-  assert.deepEqual(parseASOTArchive(archive.split("<li")[0], 1307), []);
-  assert.deepEqual(parseASOTArchive(archive.replace("track-1", "track-3"), 1307), []);
+test("ASOT parses both hours of a numbered paragraph tracklist", () => {
+  assert.deepEqual(parseTracklist(
+    "<p>1. Artist &#8211; Title [Label]</p><p>Hour 2</p><p>1. ID-ID</p>",
+  ), [
+    { artist: "Artist", title: "Title", label: "Label" },
+    { artist: "ID", title: "ID", label: "" },
+  ]);
 });
 
 test("a missing ASOT source leaves the schedule intact and allows ABGT to advance", async (t) => {
@@ -96,7 +60,7 @@ test("a missing ASOT source leaves the schedule intact and allows ABGT to advanc
   const episodes = [];
   const result = await collectEpisodes({ shows: [asot, abgt] }, episodes, "2026-12-12", (url) => {
     if (url.includes("youtube.com/feeds/")) {
-      return new Response(`<entry><title>Group Therapy 707 with Above &amp; Beyond</title>
+      return new Response(`<entry><yt:channelId>UCVE-ybBDg3UHSUylEVdPAsw</yt:channelId><title>Group Therapy 707 with Above &amp; Beyond</title>
         <published>2026-12-11T21:00:00Z</published>
         <media:description>00:00:05 Artist - Track</media:description></entry>`);
     }
@@ -211,14 +175,23 @@ Tracklist:
   ]);
 });
 
+test("ABGT rejects a matching title uploaded by a different channel", () => {
+  const feed = `<entry><yt:channelId>other</yt:channelId>
+    <title>Group Therapy 707 with Above &amp; Beyond</title>
+    <published>2026-12-11T21:00:00Z</published>
+    <media:description>00:00:30 Artist - Track</media:description>
+  </entry>`;
+  assert.equal(parseABGTFeed(feed, 707), null);
+});
+
 test("ABGT feed selects the requested full episode and decodes XML", () => {
   const feed = `<feed>
-    <entry>
+    <entry><yt:channelId>UCVE-ybBDg3UHSUylEVdPAsw</yt:channelId>
       <title>Group Therapy 7070 with Above &amp; Beyond</title>
       <published>2026-12-18T21:00:00Z</published>
       <media:description>00:00:05 Other - Track</media:description>
     </entry>
-    <entry>
+    <entry><yt:channelId>UCVE-ybBDg3UHSUylEVdPAsw</yt:channelId>
       <title>Group Therapy 707 with Above &amp; Beyond and Guest</title>
       <published>2026-12-11T21:05:19+00:00</published>
       <media:description>Tracklist:
@@ -240,10 +213,10 @@ function mockYouTube(watchHtml) {
     if (url.includes("/feeds/")) return new Response("<feed/>");
     if (url.includes("/results?")) {
       return new Response(
-        'var ytInitialData = {"videoId":"abc","title":{"runs":[{"text":"Group Therapy 707 with Above & Beyond"}]}};</script>',
+        'var ytInitialData = {"videoId":"abc","ownerText":{"runs":[{"navigationEndpoint":{"browseEndpoint":{"browseId":"UCVE-ybBDg3UHSUylEVdPAsw"}}}]},"title":{"runs":[{"text":"Group Therapy 707 with Above & Beyond"}]}};</script>',
       );
     }
-    if (url.endsWith("/watch?v=abc")) return new Response(watchHtml);
+    if (url.endsWith("/watch?v=abc")) return new Response('{"channelId":"UCVE-ybBDg3UHSUylEVdPAsw"}' + watchHtml);
     return new Response(null, { status: 404 });
   };
 }

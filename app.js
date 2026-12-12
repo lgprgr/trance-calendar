@@ -64,14 +64,29 @@ function dateParts(value) {
   };
 }
 
-function relativeDate(value) {
+function localDay() {
   const now = new Date();
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = (Date.parse(value) - today) / 86400000;
-  if (diff === 0) return "Today";
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function relativeDate(value) {
+  const diff = (Date.parse(value) - localDay()) / 86400000;
   if (diff === 1) return "Tomorrow";
   if (diff > 1) return `In ${diff} days`;
-  return "Tracklist pending";
+  return "Today";
+}
+
+function upcomingEpisode(show) {
+  const next = show.nextEpisode;
+  if (!next) return null;
+  const week = 7 * 86400000;
+  const weeks = Math.ceil((localDay() - Date.parse(next.date)) / week);
+  if (weeks <= 0) return next;
+  return {
+    title: show.name,
+    date: new Date(Date.parse(next.date) + weeks * week).toISOString().slice(0, 10),
+    pending: next.number,
+  };
 }
 
 async function fetchJson(url) {
@@ -84,14 +99,8 @@ async function fetchJson(url) {
 
 function renderShows(shows) {
   const upcoming = shows.shows
-    .map((show) => ({
-      ...show,
-      nextEpisode:
-        show.nextEpisode?.date.slice(0, 4) === state.year
-          ? show.nextEpisode
-          : null,
-    }))
-    .filter((show) => show.nextEpisode);
+    .map((show) => ({ ...show, nextEpisode: upcomingEpisode(show) }))
+    .filter((show) => show.nextEpisode?.date.startsWith(state.year));
 
   if (!upcoming.length) {
     $("#show-grid").innerHTML =
@@ -112,8 +121,9 @@ function renderShows(shows) {
             </div>
             <h3>${escapeHtml(next.title)}</h3>
             <p>${escapeHtml(SHOWS[show.id].host)} · ${relativeDate(next.date)}</p>
+            ${next.pending ? `<p>Episode ${next.pending} tracklist pending</p>` : ""}
             <div class="calendar-event-footer">
-              <span>Episode ${next.number}</span>
+              <span>Expected</span>
               <span>${escapeHtml(formatDate(next.date))}</span>
             </div>
           </article>
@@ -176,13 +186,10 @@ function renderTracklists(episodes) {
                     (episode) => `
                       <details class="episode-details">
                         <summary>
-                          <span class="episode-summary-number">Episode ${episode.number}${episode.provisional ? " · Provisional" : ""}</span>
+                          <span class="episode-summary-number">Episode ${episode.number}</span>
                           <span>${escapeHtml(formatDate(episode.date))}</span>
                           <span>${episode.tracklist.length} tracks</span>
                         </summary>
-                        ${episode.provisional
-                          ? `<p class="panel-note">Tracklist from <a href="https://miroppb.com/ASOT/${episode.number}" target="_blank" rel="noopener">MiroPPB ↗</a> while the official list is pending.</p>`
-                          : ""}
                         <div class="episode-tracklist">
                           ${renderTracklist(episode)}
                         </div>
@@ -199,7 +206,7 @@ function renderTracklists(episodes) {
 }
 
 function renderStats(stats) {
-  const yearData = stats.years[state.year];
+  const yearData = stats.years[state.year] ?? { tracks: [], totalEpisodes: 0 };
   let tracks = TranceStats.applyFilters(yearData.tracks, {
     selectedShows: state.shows,
     hideIds: state.hideIds,
@@ -207,12 +214,11 @@ function renderStats(stats) {
     hideSingles: state.hideSingles,
   });
 
-  const query = state.query.trim().toLowerCase();
+  const query = TranceStats.normalize(state.query);
   if (query) {
     tracks = tracks.filter((track) => {
       const variantTitles = track.variants?.map((variant) => variant.title) ?? [];
-      return `${track.artist} ${track.title} ${variantTitles.join(" ")}`
-        .toLowerCase()
+      return TranceStats.normalize([track.artist, track.title, ...variantTitles].join(" "))
         .includes(query);
     });
   }
@@ -221,8 +227,10 @@ function renderStats(stats) {
     $("#stats-body").innerHTML = `
       <tr class="empty-row">
         <td colspan="3">
-          ${state.year === "2027"
-            ? "2027 starts with the first stored episode."
+          ${!yearData.totalEpisodes
+            ? "No episodes stored for " + state.year + "."
+            : !state.shows.asot && !state.shows.abgt
+              ? "Select a show to see tracks."
             : "No tracks match the current filters."}
         </td>
       </tr>
@@ -275,19 +283,40 @@ function renderYear(shows, episodes, stats) {
   renderShows(shows);
   renderTracklists(episodes);
   renderStats(stats);
-  document.querySelectorAll("[data-year]").forEach((button) =>
-    button.classList.toggle("active", button.dataset.year === state.year),
-  );
+  document.querySelectorAll("[data-year]").forEach((button) => {
+    const selected = button.dataset.year === state.year;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 }
 
 async function boot() {
   try {
-    const [shows, episodes, stats] = await Promise.all([
-      fetchJson("./data/shows.json"),
-      fetchJson("./data/episodes.json"),
-      fetchJson("./data/stats.json"),
+    const shows = await fetchJson("./data/shows.json");
+    const version = encodeURIComponent(shows.updatedAt);
+    const [episodes, stats] = await Promise.all([
+      fetchJson("./data/episodes.json?v=" + version),
+      fetchJson("./data/stats.json?v=" + version),
     ]);
 
+    if (shows.updatedAt !== stats.updatedAt ||
+        Object.values(stats.years).reduce((total, year) => total + year.totalEpisodes, 0) !== episodes.length) {
+      throw new Error("A data update is in progress. Reload the calendar in a moment.");
+    }
+    const years = new Set(Object.keys(stats.years));
+    for (const show of shows.shows) {
+      const next = upcomingEpisode(show);
+      if (next) years.add(next.date.slice(0, 4));
+    }
+    const currentYear = String(new Date().getFullYear());
+    if (years.has(currentYear)) state.year = currentYear;
+    $(".year-switch").replaceChildren(...[...years].sort().map((year) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.year = year;
+      button.textContent = year;
+      return button;
+    }));
     renderYear(shows, episodes, stats);
 
     document.querySelectorAll("[data-year]").forEach((button) => {

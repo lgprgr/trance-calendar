@@ -1,35 +1,23 @@
 {
-  "updatedAt": "2026-12-12T01:26:37.083Z",
+  "updatedAt": "2026-12-12T01:47:25.774Z",
   "years": {
     "2026": {
-      "totalEpisodes": 97,
-      "totalTrackplays": 3012,
+      "totalEpisodes": 98,
+      "totalTrackplays": 3002,
       "tracks": [
         {
           "artist": "ID",
           "title": "ID",
-          "plays": 114,
+          "plays": 139,
           "shows": [
             "asot",
             "abgt"
           ],
           "perShow": {
-            "asot": 101,
-            "abgt": 13
+            "asot": 104,
+            "abgt": 35
           },
           "spotifyUrl": "https://open.spotify.com/search/ID%20ID"
-        },
-        {
-          "artist": "FIRST PLAY: ID",
-          "title": "ID",
-          "plays": 22,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 22
-          },
-          "spotifyUrl": "https://open.spotify.com/search/FIRST%20PLAY%3A%20ID%20ID"
         },
         {
           "artist": "Ronski Speed",
@@ -72,6 +60,18 @@
           "spotifyUrl": "https://open.spotify.com/track/1F6OuRvIF6LfgFaZzqUppc"
         },
         {
+          "artist": "Armin van Buuren & ARGY feat. Marlo Rex",
+          "title": "Like A Child",
+          "plays": 7,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 7
+          },
+          "spotifyUrl": "https://open.spotify.com/track/1mQ9oUaUSqxcXP89KqfdWx"
+        },
+        {
           "artist": "Ferry Corsten x Leon Bolier x Mostly Cloudy",
           "title": "Bring Me Back To Life",
           "plays": 6,
@@ -112,8 +112,22 @@
           "spotifyUrl": "https://open.spotify.com/search/Atlantis%20Fiji%20%5BOliver%20Smith%20Remix%5D"
         },
         {
-          "artist": "Armin van Buuren & ARGY feat. Marlo Rex",
-          "title": "Like A Child",
+          "artist": "Estiva",
+          "title": "TCL",
+          "plays": 6,
+          "shows": [
+            "asot",
+            "abgt"
+          ],
+          "perShow": {
+            "asot": 2,
+            "abgt": 4
+          },
+          "spotifyUrl": "https://open.spotify.com/track/3DmmRHFNDcLuWyPQQSh6O2"
+        },
+        {
+          "artist": "Armin van Buuren x Hannah Laing x Wippenberg",
+          "title": "U Got 2 Know",
           "plays": 6,
           "shows": [
             "asot"
@@ -121,7 +135,7 @@
           "perShow": {
             "asot": 6
           },
-          "spotifyUrl": "https://open.spotify.com/track/1mQ9oUaUSqxcXP89KqfdWx"
+          "spotifyUrl": "https://open.spotify.com/track/31ndw2VNqAhCbsI4yemZO4"
         },
         {
           "artist": "R3HAB x ARTBAT",
@@ -148,6 +162,20 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/30AtDlT0lyIzId63F2Zifw"
+        },
+        {
+          "artist": "EBENEZER",
+          "title": "Falls",
+          "plays": 5,
+          "shows": [
+            "asot",
+            "abgt"
+          ],
+          "perShow": {
+            "asot": 2,
+            "abgt": 3
+          },
+          "spotifyUrl": "https://open.spotify.com/track/78TFygB9cSCnWPzYyKzVih"
         },
         {
           "artist": "Above & Beyond",
@@ -240,32 +268,6 @@
           "spotifyUrl": "https://open.spotify.com/track/7KD5qmMUVAC0AwVOjzFWVR"
         },
         {
-          "artist": "Estiva",
-          "title": "TCL",
-          "plays": 5,
-          "shows": [
-            "asot",
-            "abgt"
-          ],
-          "perShow": {
-            "asot": 1,
-            "abgt": 4
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Estiva%20TCL"
-        },
-        {
-          "artist": "Armin van Buuren x Hannah Laing x Wippenberg",
-          "title": "U Got 2 Know",
-          "plays": 5,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 5
-          },
-          "spotifyUrl": "https://open.spotify.com/track/31ndw2VNqAhCbsI4yemZO4"
-        },
-        {
           "artist": "Ferry Corsten & Marsh",
           "title": "Attraction (Ferry’s Mix)",
           "plays": 4,
@@ -328,20 +330,6 @@
             "asot": 4
           },
           "spotifyUrl": "https://open.spotify.com/track/4n9ztFS0hHGmEB5g6yAp4W"
-        },
-        {
-          "artist": "EBENEZER",
-          "title": "Falls",
-          "plays": 4,
-          "shows": [
-            "asot",
-            "abgt"
-          ],
-          "perShow": {
-            "asot": 1,
-            "abgt": 3
-          },
-          "spotifyUrl": "https://open.spotify.com/search/EBENEZER%20Falls"
         },
         {
           "artist": "Above & Beyond",
@@ -476,6 +464,20 @@
           "spotifyUrl": "https://open.spotify.com/track/4pLwmpLa11SfOVakFQvIxk"
         },
         {
+          "artist": "EBENEZER feat. Lovlee",
+          "title": "On My Skin",
+          "plays": 4,
+          "shows": [
+            "asot",
+            "abgt"
+          ],
+          "perShow": {
+            "asot": 2,
+            "abgt": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/5U0MmUnqjyFqIt0o32Lovs"
+        },
+        {
           "artist": "Kyau & Albert x Hello Machines",
           "title": "One Last Time",
           "plays": 4,
@@ -526,6 +528,18 @@
             "abgt": 4
           },
           "spotifyUrl": "https://open.spotify.com/search/J%20Ribbon%20Redemption"
+        },
+        {
+          "artist": "Mirage",
+          "title": "Remember The Future",
+          "plays": 4,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 4
+          },
+          "spotifyUrl": "https://open.spotify.com/track/0epTaaKJOg4jcoELisbQjf"
         },
         {
           "artist": "ARGY x Paul Oakenfold x Planet Perfecto Knights",
@@ -616,6 +630,32 @@
             "abgt": 3
           },
           "spotifyUrl": "https://open.spotify.com/track/5LFpHU6yBLu8zGA4RsPaNd"
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "The Prophet",
+          "plays": 4,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 4
+          },
+          "spotifyUrl": "https://open.spotify.com/track/1nDvUQpCoKvepcjZvL7bFg"
+        },
+        {
+          "artist": "LÜRUM",
+          "title": "Where We Begin",
+          "plays": 4,
+          "shows": [
+            "abgt",
+            "asot"
+          ],
+          "perShow": {
+            "abgt": 3,
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/6lSZYgaT2qyzr4howVBSa3"
         },
         {
           "artist": "Grum",
@@ -792,6 +832,20 @@
             "abgt": 3
           },
           "spotifyUrl": "https://open.spotify.com/search/Marsh%20Beside"
+        },
+        {
+          "artist": "Farius & Parallels",
+          "title": "Beyond The Light",
+          "plays": 3,
+          "shows": [
+            "abgt",
+            "asot"
+          ],
+          "perShow": {
+            "abgt": 2,
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/6zjGFuyuCXxcnmxRLf1qhW"
         },
         {
           "artist": "Dusky",
@@ -1046,6 +1100,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Kudus%20Feel%20The%20Light"
         },
         {
+          "artist": "Atlantis",
+          "title": "Fiji (Olly James Rework)",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 3
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "LÜRUM",
           "title": "Find You Here",
           "plays": 3,
@@ -1092,6 +1158,30 @@
             "abgt": 3
           },
           "spotifyUrl": "https://open.spotify.com/search/Marcel%20Vautier%20Fragmented"
+        },
+        {
+          "artist": "Mauro Picotto & Mark Sherry",
+          "title": "Gecko",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 3
+          },
+          "spotifyUrl": "https://open.spotify.com/track/4AQVJ5JunJuZiQwI4AcbRF"
+        },
+        {
+          "artist": "Armin van Buuren",
+          "title": "Go All Night",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 3
+          },
+          "spotifyUrl": "https://open.spotify.com/track/28EjNxmhCqzM9WUrphoQig"
         },
         {
           "artist": "Massane and Qrion",
@@ -1254,6 +1344,18 @@
             "asot": 3
           },
           "spotifyUrl": "https://open.spotify.com/track/28SrbeI51uYylC1fbPGiDh"
+        },
+        {
+          "artist": "Karla Blum",
+          "title": "La Vida Loca",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 3
+          },
+          "spotifyUrl": "https://open.spotify.com/track/1S46jWqYYEPSo19gxSWvY6"
         },
         {
           "artist": "Dusky",
@@ -1530,20 +1632,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Jaytech%20Omni%20%5BASTRON4UT%20Remix%5D"
         },
         {
-          "artist": "EBENEZER feat. Lovlee",
-          "title": "On My Skin",
-          "plays": 3,
-          "shows": [
-            "asot",
-            "abgt"
-          ],
-          "perShow": {
-            "asot": 1,
-            "abgt": 2
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5U0MmUnqjyFqIt0o32Lovs"
-        },
-        {
           "artist": "Trilucid",
           "title": "One Day At A Time [Tim Green Remix]",
           "plays": 3,
@@ -1592,18 +1680,6 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/5TWrcprm3NTAye4T7VspQR"
-        },
-        {
-          "artist": "Mirage",
-          "title": "Remember The Future",
-          "plays": 3,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 3
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0epTaaKJOg4jcoELisbQjf"
         },
         {
           "artist": "Ruben de Ronde & Amber Revival",
@@ -1822,18 +1898,6 @@
           "spotifyUrl": "https://open.spotify.com/track/6BOqQxdLzBbTM39cBfjTMR"
         },
         {
-          "artist": "Armin van Buuren",
-          "title": "The Prophet",
-          "plays": 3,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 3
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1nDvUQpCoKvepcjZvL7bFg"
-        },
-        {
           "artist": "Pascal M & Scott Mac",
           "title": "The Remedy",
           "plays": 3,
@@ -1908,6 +1972,18 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/4OvFIgAca2jgVlfyjU2A01"
+        },
+        {
+          "artist": "Giuseppe Ottaviani & Ilan Bluestone",
+          "title": "Together Again",
+          "plays": 3,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 3
+          },
+          "spotifyUrl": "https://open.spotify.com/track/34G14pQjuiqCxN1uk0XNSe"
         },
         {
           "artist": "Matt Fax",
@@ -2100,18 +2176,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Kyau%20%26%20Albert%20x%20Stoneface%20%26%20Terminal%20When%20You%20Go"
         },
         {
-          "artist": "LÜRUM",
-          "title": "Where We Begin",
-          "plays": 3,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 3
-          },
-          "spotifyUrl": "https://open.spotify.com/search/L%C3%9CRUM%20Where%20We%20Begin"
-        },
-        {
           "artist": "2nd Chemistry",
           "title": "Wide Awake",
           "plays": 3,
@@ -2184,6 +2248,18 @@
             "asot": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/3AAJ0NF9c9hHDiP0VMDzF4"
+        },
+        {
+          "artist": "LYNSY",
+          "title": "303 in my face",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/6Z1glbwb46sxblyQHQyUkN"
         },
         {
           "artist": "Julian Nates",
@@ -2304,6 +2380,18 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/search/L%C3%9CRUM%20All%20That%20Remains"
+        },
+        {
+          "artist": "SUPERSTRINGS",
+          "title": "ALL THE THINGS",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/1zONDTcDDlZ1mXxxEMAc1Z"
         },
         {
           "artist": "Sonatine & Fort Romeau & Jackson Mico Milas",
@@ -2538,6 +2626,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Fejka%20Azur%20%5BEinmusik%20Remix%5D"
         },
         {
+          "artist": "StanV x Krevix",
+          "title": "Azure",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/0Z1mFMyKU3oUvcTOCKORgK"
+        },
+        {
           "artist": "Eelke Kleijn x Layla Benitez feat. Leo Wood",
           "title": "Beg You",
           "plays": 2,
@@ -2598,18 +2698,6 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/search/Arodes%20x%20Mojave%20Grey%20Beyond"
-        },
-        {
-          "artist": "Farius & Parallels",
-          "title": "Beyond The Light",
-          "plays": 2,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 2
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Farius%20%26%20Parallels%20Beyond%20The%20Light"
         },
         {
           "artist": "Super8 & Tab and SØNIN",
@@ -2876,6 +2964,18 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/search/Mees%20Salom%C3%A9%20%26%20Linney%20Constellations"
+        },
+        {
+          "artist": "Marie Vaunt, Olly James, MDDLTN & Nico La Nova",
+          "title": "Cooked",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/2XxmOkOyAt3pDrv5ldkG7T"
         },
         {
           "artist": "Eric Luttrell",
@@ -3190,6 +3290,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Dusky%20Elm%20%5BLost%20A%20Shoe%20in%2092%20Mix%5D"
         },
         {
+          "artist": "RIVER & DEVERAUX",
+          "title": "Empathy",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/0dW2lLgaeSVvULS31obOQ4"
+        },
+        {
           "artist": "Emi Galvan",
           "title": "Empathy",
           "plays": 2,
@@ -3392,18 +3504,6 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/search/CRi%20Fight%20It"
-        },
-        {
-          "artist": "Atlantis",
-          "title": "Fiji (Olly James Rework)",
-          "plays": 2,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 2
-          },
-          "spotifyUrl": null
         },
         {
           "artist": "Atlantis",
@@ -3614,18 +3714,6 @@
           "spotifyUrl": "https://open.spotify.com/track/1uOg24m02iBme65hY5vfGy"
         },
         {
-          "artist": "Mauro Picotto & Mark Sherry",
-          "title": "Gecko",
-          "plays": 2,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 2
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4AQVJ5JunJuZiQwI4AcbRF"
-        },
-        {
           "artist": "Elliot Vast & Warung",
           "title": "Ghost",
           "plays": 2,
@@ -3650,18 +3738,6 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Alcatraz%20Giv%20Me%20Luv%20%5BJerome%20Isma-Ae%20Remix%5D"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "Go All Night",
-          "plays": 2,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 2
-          },
-          "spotifyUrl": "https://open.spotify.com/track/28EjNxmhCqzM9WUrphoQig"
         },
         {
           "artist": "Armin van Buuren feat. Mary Jensen",
@@ -3758,6 +3834,20 @@
             "asot": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/0ZGl7E4EuSAwNPdXIDy5T8"
+        },
+        {
+          "artist": "Lycii",
+          "title": "Head Spin",
+          "plays": 2,
+          "shows": [
+            "abgt",
+            "asot"
+          ],
+          "perShow": {
+            "abgt": 1,
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/7bkOykPyfs04UbWrpcsKJf"
         },
         {
           "artist": "AVIRA & ARI.",
@@ -4306,18 +4396,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Cubicolor%20Kindred"
         },
         {
-          "artist": "Karla Blum",
-          "title": "La Vida Loca",
-          "plays": 2,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 2
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1S46jWqYYEPSo19gxSWvY6"
-        },
-        {
           "artist": "Tai Woffinden & SUPERSTRINGS",
           "title": "Latitude 38.9",
           "plays": 2,
@@ -4766,6 +4844,18 @@
             "abgt": 2
           },
           "spotifyUrl": "https://open.spotify.com/search/Nox%20Vahn%20%26%20Marsh%20Nemora"
+        },
+        {
+          "artist": "SUPERSTRINGS",
+          "title": "Neon Dusk Protocol",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/6Xkukce2kzKdBzBkkVuDtc"
         },
         {
           "artist": "Stoneface & Terminal",
@@ -5536,6 +5626,18 @@
           "spotifyUrl": "https://open.spotify.com/search/YORK%20x%20Glenn%20Morrison%20x%20Skye%20Silansky%20Silver%20On%20My%20Skin"
         },
         {
+          "artist": "KASIA",
+          "title": "Simulate",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Ezequiel Arias",
           "title": "Sin Control",
           "plays": 2,
@@ -5926,6 +6028,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "ANOTR & 54 Ultra",
+          "title": "Talk To You (Eli Brown Bootleg)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Alex M.O.R.P.H. & Paul Denton",
           "title": "Teleporter",
           "plays": 2,
@@ -6032,6 +6146,18 @@
             "asot": 2
           },
           "spotifyUrl": "https://open.spotify.com/track/5upDHLefPfyXgMRRhjXUjb"
+        },
+        {
+          "artist": "Saltwater",
+          "title": "The Legacy (Sneijder Remix)",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Avenue One & Lake Silver",
@@ -6152,18 +6278,6 @@
             "asot": 2
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Giuseppe Ottaviani & Ilan Bluestone",
-          "title": "Together Again",
-          "plays": 2,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 2
-          },
-          "spotifyUrl": "https://open.spotify.com/track/34G14pQjuiqCxN1uk0XNSe"
         },
         {
           "artist": "Trilucid",
@@ -6666,6 +6780,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Karen%20Overton%20%26%20Siimon%20Your%20Loving%20Arms"
         },
         {
+          "artist": "Talla 2XLC & Dark Moon",
+          "title": "Zeitreise",
+          "plays": 2,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 2
+          },
+          "spotifyUrl": "https://open.spotify.com/track/3yWIoa6OJPcGv5k1LI6kE7"
+        },
+        {
           "artist": "Above & Beyond feat. Richard Bedford",
           "title": "’Til I’m Home",
           "plays": 1,
@@ -6750,6 +6876,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Trilucid%202000"
         },
         {
+          "artist": "Binary Finary x DuMonde",
+          "title": "2000 vs 2026",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "FJL",
           "title": "3 Days To Go",
           "plays": 1,
@@ -6762,18 +6900,6 @@
           "spotifyUrl": "https://open.spotify.com/search/FJL%203%20Days%20To%20Go"
         },
         {
-          "artist": "LYNSY",
-          "title": "303 In My Face",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6Z1glbwb46sxblyQHQyUkN"
-        },
-        {
           "artist": "Olly James, Sarah De Warren",
           "title": "303 State",
           "plays": 1,
@@ -6784,30 +6910,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Sebastian Brandt",
-          "title": "450",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0rKyPrqOnSoy3LfcqdC1WS"
-        },
-        {
-          "artist": "Sebastian Brandt",
-          "title": "450 - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0IIoVC5U0JZGIwf8u19bY3"
         },
         {
           "artist": "KI/KI",
@@ -6883,258 +6985,6 @@
         },
         {
           "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - ASOT London, Pt. 1",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/779M1LVSzbRguxabV7JzqW"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - ASOT London, Pt. 2",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6OERqcTxNnZpb6b8zi891a"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - ASOT Top 50 Announcement, Pt. 1",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5viQ0n8TgLSUxwJTT4thQ9"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - ASOT Top 50 Announcement, Pt. 2",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/51DKaDFKLwNu4XAlF3ILju"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Coming Up, Pt. 1",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4nTaGr5l4iwPzv18ZzxTZd"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Intro",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/3IJf7ysFhW2sOrSWIsefld"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Outro",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4v2q3sJfqii68ZPvmBQHok"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 1",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1XNizUQkyuAflXf1aHgTHj"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 2",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4O3OYelV79RJCrjZNurQV8"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 3",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/40bBENT92ol8wuRbSDi5zX"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 4",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4bdu2e7LBKRXv5mnRhJVbI"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 5",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/16X8QXd5YMEwU3SfAZqI0n"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 6",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6rsBKVHWe8jr6h39adXw0z"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 7",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/38V0eU2OG5OlaVOMB5fBEW"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 8",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/2cp0Ju7H8PeONyqgDhQpjd"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Service For Dreamers, Pt. 9",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1Rl8IB9eutXO9tltvcSZZ2"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Shoutouts",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4DPbrpBX7Ri9FO9rYV3bJ8"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Track Recap, Pt. 1",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0lRDLQFmKEIUIIiJUsIP9J"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Track Recap, Pt. 2",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5m1kpauYZsCH8SUG81xBni"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Track Recap, Pt. 3",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1VIQxqbd6RxywuhuGU7aVZ"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "A State of Trance (ASOT 1304) - Tune Of The Week",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/66hNEG9i2SRzPjX4DbpecL"
-        },
-        {
-          "artist": "Armin van Buuren",
           "title": "A State of Trance (Intro)",
           "plays": 1,
           "shows": [
@@ -7156,18 +7006,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/3DV1x379X5YbsnVPaxyAnG"
-        },
-        {
-          "artist": "ID",
-          "title": "A State of Trance ID #001 (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1U0uoTKpm6Px8Ma1amuGUr"
         },
         {
           "artist": "KI/KI",
@@ -7458,30 +7296,6 @@
           "spotifyUrl": "https://open.spotify.com/track/1Xwp3M6Ek1lBsuv15KSqEt"
         },
         {
-          "artist": "GAIA",
-          "title": "Aisha (Official Sail 2010 Anthem)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/350S1jMR2I7LxMt3v0w4bs"
-        },
-        {
-          "artist": "GAIA",
-          "title": "Aisha (Official Sail 2010 Anthem) - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/7fboivGaGa6gnyq1PDu6YD"
-        },
-        {
           "artist": "Mark Eteson, Bluebird Wood",
           "title": "ALI",
           "plays": 1,
@@ -7566,30 +7380,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Estiva%20All%20Night%20%5BTrilucid%20Remix%5D"
         },
         {
-          "artist": "SUPERSTRINGS",
-          "title": "ALL THE THINGS",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1zONDTcDDlZ1mXxxEMAc1Z"
-        },
-        {
-          "artist": "SUPERSTRINGS",
-          "title": "ALL THE THINGS (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4BrT4RwlU6rRL5EJrzVItN"
-        },
-        {
           "artist": "Kasbo",
           "title": "All This Time",
           "plays": 1,
@@ -7600,30 +7390,6 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Kasbo%20All%20This%20Time"
-        },
-        {
-          "artist": "W&W",
-          "title": "Alpha",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/59f7Rr7xzvEv4z8eInqvHh"
-        },
-        {
-          "artist": "W&W",
-          "title": "Alpha - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6kL2k2fPRdoB9mFAJNZoDR"
         },
         {
           "artist": "Alt + F4",
@@ -7806,30 +7572,6 @@
           "spotifyUrl": "https://open.spotify.com/track/0U3bvUOJEGBhjoI6p1mCRS"
         },
         {
-          "artist": "Roger Shah, Signum",
-          "title": "Ancient World - Roger Shah Club Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/2NC3UWc86QEMAfJMdt6JD0"
-        },
-        {
-          "artist": "Roger Shah, Signum",
-          "title": "Ancient World - Roger Shah Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0GdHeBhlYx37SWVh0sUwwB"
-        },
-        {
           "artist": "West of the Sun & Amber Revival",
           "title": "And If You Go (BLR Podium Mix)",
           "plays": 1,
@@ -8000,6 +7742,18 @@
         {
           "artist": "Argy, Omnya",
           "title": "Aria vs Armin van Buuren – Communication",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
+          "artist": "Argy, Omnya",
+          "title": "Aria vs. Armin van Buuren – Communication vs Ahmed Helmy & Doppenberg",
           "plays": 1,
           "shows": [
             "asot"
@@ -8202,6 +7956,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Marsh & Ferry Corsten",
+          "title": "Attraction (Marsh Mix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "AVIRA & Silvio Soul",
           "title": "Aurea",
           "plays": 1,
@@ -8296,30 +8062,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "StanV x Krevix",
-          "title": "Azure",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": null
-        },
-        {
-          "artist": "StanV, Krevix",
-          "title": "Azure (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0Z1mFMyKU3oUvcTOCKORgK"
         },
         {
           "artist": "CRi & Jesse MacCormack",
@@ -8548,6 +8290,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Dennis%20Sheperd%20%26%20Ayandra%20Begin%20Again%20%5BJerome%20Isma-Ae%20Remix%5D"
+        },
+        {
+          "artist": "Eynka",
+          "title": "Believe",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/3ekql4kZMvkeuyEvbCM7YB"
         },
         {
           "artist": "dj try & sølare",
@@ -8982,6 +8736,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Underworld",
+          "title": "Born Slippy (Giuseppe Ottaviani Edit)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Ahmed Helmy",
           "title": "Bounce Back Flow",
           "plays": 1,
@@ -9390,6 +9156,18 @@
           "spotifyUrl": "https://open.spotify.com/track/3joKX5XHqWC8MLhYG7BggG"
         },
         {
+          "artist": "Soulsearcher",
+          "title": "Can’t Get Enough vs Party People (Giuseppe Ottaviani mashup)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Above & Beyond",
           "title": "Can't Sleep [SØNIN Remix]",
           "plays": 1,
@@ -9486,8 +9264,8 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Vall Du Son, Veracocha",
-          "title": "Carte Blanche (ASOT 1304)",
+          "artist": "Vall Du Son x Veracocha",
+          "title": "Carte Blanche",
           "plays": 1,
           "shows": [
             "asot"
@@ -9846,18 +9624,6 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Susana, Omnia, The Blizzard",
-          "title": "Closer",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5EXrqXqakzi57BchR5xiSY"
-        },
-        {
           "artist": "Runge",
           "title": "Closer",
           "plays": 1,
@@ -9880,18 +9646,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Susana, The Blizzard, Omnia",
-          "title": "Closer - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1nag5A23EaIa44LJDpYMa2"
         },
         {
           "artist": "Pennyman",
@@ -10026,18 +9780,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Spencer%20Brown%20Comeback%20Kids"
         },
         {
-          "artist": "Armin van Buuren",
-          "title": "Coming Home",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6UDoyFOxqmSnoZe6DktUum"
-        },
-        {
           "artist": "Maddix",
           "title": "Coming Home",
           "plays": 1,
@@ -10048,18 +9790,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/3LxJfWioVWPHuQyfulGgur"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "Coming Home - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1VJ3u9Tr9GcCeSDjD5Kcv6"
         },
         {
           "artist": "Nifra & Frank Spector",
@@ -10228,30 +9958,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Marie Vaunt, Olly James, MDDLTN & Nico La Nova",
-          "title": "Cooked",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": null
-        },
-        {
-          "artist": "Marie Vaunt, Olly James, MDDLTN, Nico La Nova",
-          "title": "Cooked (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/2XxmOkOyAt3pDrv5ldkG7T"
         },
         {
           "artist": "Benwal, Baron Von Trax & Entasia",
@@ -10770,8 +10476,8 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Nitrous Oxide, tjam",
-          "title": "Different Places (ASOT 1304)",
+          "artist": "Nitrous Oxide & tjam",
+          "title": "Different Places",
           "plays": 1,
           "shows": [
             "asot"
@@ -10902,8 +10608,8 @@
           "spotifyUrl": "https://open.spotify.com/search/Because%20of%20Art%20%26%20Qrion%20Divine"
         },
         {
-          "artist": "Brainbashers",
-          "title": "Do It Now (Jake Shore x NRG Trax Remix)",
+          "artist": "Eli Brown",
+          "title": "Do It Again",
           "plays": 1,
           "shows": [
             "asot"
@@ -10914,8 +10620,8 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Markus Schulz",
-          "title": "Do You Dream",
+          "artist": "Brainbashers",
+          "title": "Do It Now (Jake Shore x NRG Trax Remix)",
           "plays": 1,
           "shows": [
             "asot"
@@ -10923,19 +10629,7 @@
           "perShow": {
             "asot": 1
           },
-          "spotifyUrl": "https://open.spotify.com/track/3GYW7qrKo6lVt21qMqllHf"
-        },
-        {
-          "artist": "Markus Schulz",
-          "title": "Do You Dream - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/668JGf3DPLUXMlvzr84fYD"
+          "spotifyUrl": null
         },
         {
           "artist": "Mark Eteson, Bluebird Wood & Drago feat. Brother Schmucker",
@@ -10996,6 +10690,18 @@
             "asot": 1
           },
           "spotifyUrl": null
+        },
+        {
+          "artist": "Made Of Light",
+          "title": "Don’t Cry for Me",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/1hqujvmi1Mo440yjaG30am"
         },
         {
           "artist": "Mirage x Yolaine",
@@ -11430,6 +11136,18 @@
           "spotifyUrl": "https://open.spotify.com/track/0a4rxtCX74FJD051yWZucD"
         },
         {
+          "artist": "HALIENE & Ilan Bluestone",
+          "title": "Eclipsed By You",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/6TZMQTddVUD1SEmMWksBU3"
+        },
+        {
           "artist": "Asteroid & Ben Stone",
           "title": "Edge of The Atmosphere",
           "plays": 1,
@@ -11620,30 +11338,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "RIVER & DEVERAUX",
-          "title": "Empathy",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0dW2lLgaeSVvULS31obOQ4"
-        },
-        {
-          "artist": "RIVER, DEVERAUX",
-          "title": "Empathy (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/7t1jmBQ39NCvzTRhVNpoX5"
         },
         {
           "artist": "Key4050 & Bo Bruce",
@@ -12498,18 +12192,6 @@
           "spotifyUrl": "https://open.spotify.com/track/3LRCqhOhfXUwffv7tpt8xg"
         },
         {
-          "artist": "Paul Oakenfold, Matt Goss",
-          "title": "Firefly",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4ffCNnXhOtHsa6Yt4y3hRS"
-        },
-        {
           "artist": "Signum",
           "title": "First Strike",
           "plays": 1,
@@ -12631,6 +12313,18 @@
         },
         {
           "artist": "Vincent de Moor, Ahmed Helmy & Doppenberg pres HEL:BRG",
+          "title": "Fly Away",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
+          "artist": "Joseph James",
           "title": "Fly Away",
           "plays": 1,
           "shows": [
@@ -13038,30 +12732,6 @@
           "spotifyUrl": "https://open.spotify.com/track/1NQwFhv8MnYwu4vGvAwDOE"
         },
         {
-          "artist": "Armin van Buuren",
-          "title": "Full Focus",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/38T5KzjYqySV6W4BjStPGU"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "Full Focus - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4zfKRmEHQp5LLrUcCmvLXF"
-        },
-        {
           "artist": "CIS",
           "title": "Funk",
           "plays": 1,
@@ -13072,6 +12742,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/4VwDcSjWfke2Z8Ltvmamnm"
+        },
+        {
+          "artist": "Talla 2XLC, York, Hiver & Hammer",
+          "title": "Fusion",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/0pI5Jf8zFRKHtQIlXKqI3w"
         },
         {
           "artist": "PUSH",
@@ -13098,8 +12780,8 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Mauro Picotto, Mark Sherry",
-          "title": "Gecko (ASOT 1304)",
+          "artist": "Lost Tribe",
+          "title": "Gamemaster (Ciaran McAuley Remix)",
           "plays": 1,
           "shows": [
             "asot"
@@ -13107,7 +12789,7 @@
           "perShow": {
             "asot": 1
           },
-          "spotifyUrl": "https://open.spotify.com/track/6MoeB0rnnQbzxuIsaO0ZWr"
+          "spotifyUrl": "https://open.spotify.com/track/0hxTqPbQwQ0AiqhF6DfsRw"
         },
         {
           "artist": "Vinny DeGeorge",
@@ -13204,18 +12886,6 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Ezequiel%20Arias%20%26%20HANA%20Go"
-        },
-        {
-          "artist": "Armin van Buuren, Mary Jensen",
-          "title": "Go All Night",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6zQe3nAeImSoEMxI2mkKRl"
         },
         {
           "artist": "Edu Bravo",
@@ -13386,6 +13056,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Alan%20Dixon%20x%20Mojave%20Grey%20Gravity"
         },
         {
+          "artist": "Armin van Buuren vs Vini Vici feat. Hilight Tribe",
+          "title": "Great Spirit",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Armin van Buuren & Vini Vici ft Hilight Tribe",
           "title": "Great Spirit Great Profile 2021 Edit",
           "plays": 1,
@@ -13494,8 +13176,8 @@
           "spotifyUrl": "https://open.spotify.com/search/Bunched%20%26%20Martin%20Ballack%20Half-Light%2C%20Half-Fire"
         },
         {
-          "artist": "Armin van Buuren, Rock Mafia",
-          "title": "Hands To Heaven (ASOT 1304) [Service For Dreamers]",
+          "artist": "Armin van Buuren feat. Rock Mafia",
+          "title": "Hands To Heaven",
           "plays": 1,
           "shows": [
             "asot"
@@ -13503,7 +13185,7 @@
           "perShow": {
             "asot": 1
           },
-          "spotifyUrl": "https://open.spotify.com/track/0aXNbE5AwGflQ5kdnWGuUK"
+          "spotifyUrl": null
         },
         {
           "artist": "Swedish House Mafia",
@@ -13520,6 +13202,18 @@
         {
           "artist": "Frank Spector",
           "title": "Happyness (Alex M.O.R.P.H. Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
+          "artist": "Swedish House Mafia",
+          "title": "Happyness Is So Sad (Mark Roma vs Giuseppe Ottaviani Bootleg)",
           "plays": 1,
           "shows": [
             "asot"
@@ -13588,18 +13282,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Lycii",
-          "title": "Head Spin",
-          "plays": 1,
-          "shows": [
-            "abgt"
-          ],
-          "perShow": {
-            "abgt": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/search/Lycii%20Head%20Spin"
         },
         {
           "artist": "Aldous feat. Q’aila",
@@ -13818,6 +13500,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Olly James",
+          "title": "Hey Boy, Hey Girl",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "station2station",
           "title": "Hi-Tech",
           "plays": 1,
@@ -13951,6 +13645,18 @@
         },
         {
           "artist": "dj try",
+          "title": "Hold On",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
+          "artist": "Giuseppe Ottaviani",
           "title": "Hold On",
           "plays": 1,
           "shows": [
@@ -14202,6 +13908,18 @@
           "spotifyUrl": "https://open.spotify.com/search/Nourey%20%26%20Amy%20Wiles%20Human"
         },
         {
+          "artist": "The Killers",
+          "title": "Human – (Giuseppe Ottaviani Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Andrew Rayel pres.  EXTASIA",
           "title": "Human Technology",
           "plays": 1,
@@ -14406,8 +14124,8 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Hannah Laing, rhys from the sticks",
-          "title": "I Need a Breather (ASOT 1304)",
+          "artist": "Hannah Laing feat. Rhys From The Sticks",
+          "title": "I Need a Breather",
           "plays": 1,
           "shows": [
             "asot"
@@ -14452,6 +14170,18 @@
             "asot": 1
           },
           "spotifyUrl": null
+        },
+        {
+          "artist": "Frankyeffe",
+          "title": "I Want You",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/0Ul6NkFKrwvJxy4ShfJGzU"
         },
         {
           "artist": "Ciaran McAuley & Brittany Egbert",
@@ -15090,6 +14820,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Simon Patterson",
+          "title": "In The Wire",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/6MtOf1T79Vr5xCh24Rfnys"
+        },
+        {
           "artist": "Stoneface & Terminal",
           "title": "In Your Arms",
           "plays": 1,
@@ -15100,6 +14842,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/1QWheGQg26KExpSiLKcP08"
+        },
+        {
+          "artist": "DJ HEARTSTRING & SWIM",
+          "title": "IN2ME (Taken from Sentimental Ultra)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Robby East",
@@ -15160,6 +14914,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/3fHdoAmYrtWlPHMK7YgWHA"
+        },
+        {
+          "artist": "Joker Jam",
+          "title": "Innocence (Rich Hepworth Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Maarten de Jong",
@@ -15235,7 +15001,7 @@
         },
         {
           "artist": "Asteroid",
-          "title": "Into The Ether (ASOT 1304)",
+          "title": "Into The Ether",
           "plays": 1,
           "shows": [
             "asot"
@@ -15834,18 +15600,6 @@
           "spotifyUrl": null
         },
         {
-          "artist": "Karla Blum",
-          "title": "La Vida Loca (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/2RAunjo7TYiQZjPV6vnKcC"
-        },
-        {
           "artist": "DIM3NSION x StanV",
           "title": "Lacrimosa",
           "plays": 1,
@@ -15904,30 +15658,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Ron Hagen, Al Exander",
-          "title": "Last Minute",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/7btb7bZLpIqODPSoIc8sFO"
-        },
-        {
-          "artist": "Ron Hagen, Al Exander",
-          "title": "Last Minute - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0ZTXkEIymOCIncoX5k1hDH"
         },
         {
           "artist": "EVERI",
@@ -16410,30 +16140,6 @@
           "spotifyUrl": "https://open.spotify.com/track/4UKO8fRf2iJ1rTSABSelzW"
         },
         {
-          "artist": "Sophie Sugar, Sunlounger, Zara Taylor, Armin van Buuren",
-          "title": "Lost Together - Armin van Buuren Extended Mash Up",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5yfavYfiCzvkn2ZfQCnOYK"
-        },
-        {
-          "artist": "Sophie Sugar, Sunlounger, Zara Taylor, Armin van Buuren",
-          "title": "Lost Together - Armin van Buuren Mash Up",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5RRIvC7RO9oDlwA6oSRCH1"
-        },
-        {
           "artist": "ALLFREE",
           "title": "Lost Vagueness",
           "plays": 1,
@@ -16624,6 +16330,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/5Jd2yvPFwKbY8BVtxy1Xns"
+        },
+        {
+          "artist": "Dimitri Vegas & Like Mike, Maddix, Da Hool ft. Kiki Solvej",
+          "title": "Love Parade",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Wojciech Kilar",
@@ -17706,18 +17424,6 @@
           "spotifyUrl": "https://open.spotify.com/track/0ssI2Rm2a1DCBE6102mM9M"
         },
         {
-          "artist": "SUPERSTRINGS",
-          "title": "Neon Dusk Protocol",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": null
-        },
-        {
           "artist": "⁠Driftmoon with Sue McLaren & Susie Ledge",
           "title": "Neon Glow – Taken from “Moonstruck”",
           "plays": 1,
@@ -18136,30 +17842,6 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Above%20%26%20Beyond%20feat.%20Richard%20Bedford%20Northern%20Soul%20%5BBen%20B%C3%B6hmer%20Remix%5D"
-        },
-        {
-          "artist": "Armin van Buuren, Sophie Ellis-Bextor",
-          "title": "Not Giving Up On Love",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1jVynPQYTv8jJPgYtCq48v"
-        },
-        {
-          "artist": "Armin van Buuren, Sophie Ellis-Bextor",
-          "title": "Not Giving Up On Love - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0haLEEPDrca5RxArohStZz"
         },
         {
           "artist": "Ciaran McAuley & Roger Shah & Sue McLaren",
@@ -18643,6 +18325,18 @@
         },
         {
           "artist": "Paul Oakenfold x Markus Schulz",
+          "title": "Orange",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": "https://open.spotify.com/track/0dQ6uqouYIMGGJ0L9B0LGA"
+        },
+        {
+          "artist": "Paul Oakenfold x Markus Schulz",
           "title": "Orange (Taken from Mission Underground)",
           "plays": 1,
           "shows": [
@@ -18664,30 +18358,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/6GSbM357kIxvAVuvCD80it"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "Orbion",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/2rLz78kG6JukyDi1dMjFkH"
-        },
-        {
-          "artist": "Armin van Buuren",
-          "title": "Orbion - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5wBN8BN7XZRWVewekGhn17"
         },
         {
           "artist": "Armin van Buuren",
@@ -18930,18 +18600,6 @@
           "spotifyUrl": "https://open.spotify.com/search/Nordfold%20Pathways"
         },
         {
-          "artist": "Markus Schulz, Justine Suissa",
-          "title": "Perception",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1DKNXZzzhwHURdRuSmeOND"
-        },
-        {
           "artist": "Because of Art & Shadow Child",
           "title": "Perception",
           "plays": 1,
@@ -18952,18 +18610,6 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Because%20of%20Art%20%26%20Shadow%20Child%20Perception"
-        },
-        {
-          "artist": "Markus Schulz, Justine Suissa",
-          "title": "Perception - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6f0jedk9nJexT7RwNnUXtN"
         },
         {
           "artist": "Markus Schulz feat. Dauby",
@@ -19734,30 +19380,6 @@
           "spotifyUrl": "https://open.spotify.com/track/1yn0YnXiN3w6B3ujwaG41l"
         },
         {
-          "artist": "DJ's United",
-          "title": "Remember Love",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4yZ5ayuzBsNPPBZkEQrBpW"
-        },
-        {
-          "artist": "DJ's United",
-          "title": "Remember Love - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/5BZHIofjybAkSGRYTSgYPV"
-        },
-        {
           "artist": "Mirage",
           "title": "Remember The Future (Outro Mix)",
           "plays": 1,
@@ -19936,30 +19558,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/4TQLcecqD1HwxQ37Cu4vQM"
-        },
-        {
-          "artist": "Yuri Kane",
-          "title": "Right Back",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/3zkowtANsBElH99kk4cbrX"
-        },
-        {
-          "artist": "Yuri Kane",
-          "title": "Right Back - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4sRBKxifh2IjQxEkXqIiRu"
         },
         {
           "artist": "Alex Metric & Damian Taylor",
@@ -20190,6 +19788,18 @@
           "spotifyUrl": "https://open.spotify.com/track/4DKsEsP8Hb5Ci25JWgPGQZ"
         },
         {
+          "artist": "Giuseppe Ottaviani & Dicosis",
+          "title": "Runaway",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Ciaran McAuley & Sean Tyas & Clara Yates",
           "title": "Runaway (Taken from Finding Me)",
           "plays": 1,
@@ -20358,6 +19968,18 @@
           "spotifyUrl": null
         },
         {
+          "artist": "Darude",
+          "title": "Sandstorm 2026",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "DJ CØSMIC DREAM",
           "title": "Sangria Summer",
           "plays": 1,
@@ -20442,18 +20064,6 @@
           "spotifyUrl": "https://open.spotify.com/track/3bHvYporlxVYF1zexkkgeh"
         },
         {
-          "artist": "Shogun, Emma Lock",
-          "title": "Save Me",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0zwmJt91qANJzS50u2vnW8"
-        },
-        {
           "artist": "Alex M.O.R.P.H. X TYGR TYGR X MRPHLNDR",
           "title": "Save Me",
           "plays": 1,
@@ -20464,18 +20074,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/142QpxGDDM3IyKbhWIJj5O"
-        },
-        {
-          "artist": "Shogun, Emma Lock",
-          "title": "Save Me - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0GSn30eQnuR8cn8l7R5in2"
         },
         {
           "artist": "Somewhen",
@@ -20599,7 +20197,7 @@
         },
         {
           "artist": "Amy Wiles",
-          "title": "Separated (ASOT 1304)",
+          "title": "Separated",
           "plays": 1,
           "shows": [
             "asot"
@@ -20812,30 +20410,6 @@
             "asot": 1
           },
           "spotifyUrl": null
-        },
-        {
-          "artist": "Andy Moor, Carrie Skipper",
-          "title": "She Moves",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6wSimOqHad6kBmXmeNqRLP"
-        },
-        {
-          "artist": "Andy Moor, Carrie Skipper",
-          "title": "She Moves - Extended Mix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1q8SB5qQs7R73O4wztaM0Z"
         },
         {
           "artist": "Tatana & Patrik Humann",
@@ -21090,6 +20664,18 @@
           "spotifyUrl": "https://open.spotify.com/track/2WiX5TxOLQi3qdVWuk0CaC"
         },
         {
+          "artist": "Christopher Larkin",
+          "title": "Silksong OST Bilewater (BLR Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
           "artist": "Plastic Boy",
           "title": "Silver Bath",
           "plays": 1,
@@ -21148,18 +20734,6 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Rules%20Silverlight"
-        },
-        {
-          "artist": "KASIA",
-          "title": "Simulate",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": null
         },
         {
           "artist": "Marco V",
@@ -21978,30 +21552,6 @@
           "spotifyUrl": null
         },
         {
-          "artist": "John O'Callaghan, Ummet Ozcan",
-          "title": "Striker - Ummet Ozcan Extended Remix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/3lKBy8kUgVTMWHH4vqz2kW"
-        },
-        {
-          "artist": "John O'Callaghan, Ummet Ozcan",
-          "title": "Striker - Ummet Ozcan Remix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/4YrECOHceLdi5urUj7fcSJ"
-        },
-        {
           "artist": "Trilucid & Thysma",
           "title": "Strings of Light",
           "plays": 1,
@@ -22192,30 +21742,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/4MyZKsE0RT4Jsh2TgfLCP9"
-        },
-        {
-          "artist": "Max Graham, Neev Kennedy, Estiva",
-          "title": "Sun In The Winter - Estiva Extended Remix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/6OeqafzHMqDktgJQ0kmfHM"
-        },
-        {
-          "artist": "Max Graham, Neev Kennedy, Estiva",
-          "title": "Sun In The Winter - Estiva Remix",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/45T9CjMgI0oSzWrqcWDL4n"
         },
         {
           "artist": "Above & Beyond",
@@ -22662,18 +22188,6 @@
           "spotifyUrl": "https://open.spotify.com/track/1szcGEafUYmpSHjI76j2GE"
         },
         {
-          "artist": "ANOTR & 54 Ultra",
-          "title": "Talk To You (Eli Brown Bootleg)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": null
-        },
-        {
           "artist": "T78, Caroline Roxy",
           "title": "Tame My Demons",
           "plays": 1,
@@ -22804,6 +22318,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Yuv%C3%A8e%2C%20Omer%20Eylon%20feat.%20Dasher%20Tension"
+        },
+        {
+          "artist": "Marie Vaunt",
+          "title": "That Acid",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "The Rocketman & Joyhauser",
@@ -23046,18 +22572,6 @@
           "spotifyUrl": "https://open.spotify.com/track/2Lx7CpaYd137wQSg57q8OC"
         },
         {
-          "artist": "Saltwater",
-          "title": "The Legacy (Sneijder Remix)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": null
-        },
-        {
           "artist": "Dosem & SOHMI",
           "title": "The Light",
           "plays": 1,
@@ -23250,18 +22764,6 @@
           "spotifyUrl": "https://open.spotify.com/search/S3PPA%20x%20RSCL%20The%20Pressure"
         },
         {
-          "artist": "Armin van Buuren",
-          "title": "The Prophet (ASOT 1304) [Tune Of The Week]",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/0SdsMpab2Zc317QmSrqFID"
-        },
-        {
           "artist": "Ciaran McAuley & Ferry Tayle",
           "title": "The Road Less Travelled (Taken from Finding Me)",
           "plays": 1,
@@ -23284,6 +22786,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Mat%20Zo%20feat.%20Linnea%20Schossow%20The%20Sky%20%5BClub%20Mix%5D"
+        },
+        {
+          "artist": "Ultra Shock x Giuseppe Ottaviani",
+          "title": "The sound of E",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Giuseppe Ottaviani x Ultra Shock",
@@ -23500,6 +23014,18 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/2yMfmq4yFonLmGoJt9wWg3"
+        },
+        {
+          "artist": "Nora En Pure",
+          "title": "Tibet",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Yerbby",
@@ -24247,6 +23773,18 @@
         },
         {
           "artist": "HI-LO",
+          "title": "United in Trance vs Orjan Nilsen – Amsterdam vs Armin van Buuren & Martin Garrix feat. Libby Whitehouse – Sleepless Nights (Armin van Buuren Mashup)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
+          "artist": "HI-LO",
           "title": "United in Trance vs Orjan Nilsen – Amsterdam vs Armin van Buuren & Martin Garrix feat. Libby Whitehouse – Sleepless Nights (AvB Mashup)",
           "plays": 1,
           "shows": [
@@ -24739,6 +24277,18 @@
         },
         {
           "artist": "Armin van Buuren & Gryffin",
+          "title": "What Took You So Long (Daxson Extended Remix)",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
+        },
+        {
+          "artist": "Armin van Buuren & Gryffin",
           "title": "What Took You So Long (Drove Remix)",
           "plays": 1,
           "shows": [
@@ -24928,6 +24478,18 @@
             "abgt": 1
           },
           "spotifyUrl": "https://open.spotify.com/search/Lycii%20When%20You%E2%80%99re%20With%20Me"
+        },
+        {
+          "artist": "MORTEN, WUKONG, Chuanzi",
+          "title": "Whenever You’re Alone",
+          "plays": 1,
+          "shows": [
+            "asot"
+          ],
+          "perShow": {
+            "asot": 1
+          },
+          "spotifyUrl": null
         },
         {
           "artist": "Sanaz",
@@ -25252,30 +24814,6 @@
             "asot": 1
           },
           "spotifyUrl": "https://open.spotify.com/track/46KWHOW47MamqBOpE9NcJK"
-        },
-        {
-          "artist": "Talla 2XLC & Dark Moon",
-          "title": "Zeitreise",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/1jGw2ILk75ZULvOmzGvb1M"
-        },
-        {
-          "artist": "Talla 2XLC, Dark Moon",
-          "title": "Zeitreise (ASOT 1304)",
-          "plays": 1,
-          "shows": [
-            "asot"
-          ],
-          "perShow": {
-            "asot": 1
-          },
-          "spotifyUrl": "https://open.spotify.com/track/3yWIoa6OJPcGv5k1LI6kE7"
         },
         {
           "artist": "Cubicore",

@@ -13,7 +13,7 @@ const execFileAsync = promisify(execFile);
 const ASOT_EPISODES = Array.from(
   { length: 49 },
   (_, index) => 1258 + index,
-).filter((number) => number !== 1271);
+);
 const ABGT_EPISODES = Array.from(
   { length: 48 },
   (_, index) => 659 + index,
@@ -69,7 +69,7 @@ const [asotEpisodes, abgtEpisodes] = await Promise.all([
   ),
 ]);
 
-const allEpisodes = [...asotEpisodes, ...abgtEpisodes];
+const allEpisodes = [...asotEpisodes, ...abgtEpisodes].filter(Boolean);
 for (const episode of allEpisodes) {
   const index = existingEpisodes.findIndex(
     (item) => item.show === episode.show && item.number === episode.number,
@@ -94,5 +94,5 @@ await Promise.all([
 ]);
 
 console.log(
-  `Stored ${asotEpisodes.length} ASOT and ${abgtEpisodes.length} ABGT episodes.`,
+  `Stored ${asotEpisodes.filter(Boolean).length} ASOT and ${abgtEpisodes.length} ABGT episodes.`,
 );

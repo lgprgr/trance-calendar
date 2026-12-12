@@ -367,7 +367,7 @@ h2 {
 
 .episode-details summary {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto auto;
   gap: 10px;
   align-items: center;
   min-height: 54px;
@@ -397,14 +397,6 @@ h2 {
   font-weight: 800;
 }
 
-.episode-details .panel-note {
-  margin: 0 12px 8px;
-}
-
-.episode-details .panel-note a {
-  color: var(--accent);
-}
-
 .episode-tracklist {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,7 +406,8 @@ h2 {
 
 .track-row {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 22px minmax(0, 1fr) fit-content(32%);
+  overflow-wrap: anywhere;
   gap: 8px;
   align-items: center;
   min-height: 58px;
@@ -774,6 +767,6 @@ footer p {
   }
 
   .episode-details summary {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto auto auto;
   }
 }

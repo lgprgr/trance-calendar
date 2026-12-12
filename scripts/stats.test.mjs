@@ -9,6 +9,20 @@ vm.createContext(context);
 vm.runInContext(source, context);
 const stats = context.TranceStats;
 
+test("single-show rankings use the selected counts even with merging off", () => {
+  const rows = stats.applyFilters([
+    { artist: "A", title: "First", plays: 9, perShow: { asot: 1, abgt: 8 } },
+    { artist: "B", title: "Second", plays: 3, perShow: { asot: 3 } },
+  ], { selectedShows: { asot: true }, mergeRemixes: false });
+  assert.equal(rows[0].title, "Second");
+  assert.equal(rows[1].plays, 1);
+});
+
+test("normalization retains non-Latin titles and folds accents for search", () => {
+  assert.notEqual(stats.normalize("星"), stats.normalize("空"));
+  assert.equal(stats.normalize("Café"), "cafe");
+});
+
 test("isIdTrack hides full and partial IDs", () => {
   assert.equal(stats.isIdTrack({ artist: "Above & Beyond", title: "ID" }), true);
   assert.equal(

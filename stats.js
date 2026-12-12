@@ -4,7 +4,7 @@
       .toLowerCase()
       .normalize("NFKD")
       .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
   }
 
@@ -27,7 +27,7 @@
       previous = result;
       result = result
         .replace(
-          /\s*(?:\([^)]*(?:remix|rework|edit|mix|vip|bootleg|dub)[^)]*\)|\[[^\]]*(?:remix|rework|edit|mix|vip|bootleg|dub)[^\]]*\])\s*$/i,
+          /\s*(?:\([^)]*(?:remix|rework|edit|mix|vip|bootleg|dub)\b[^)]*\)|\[[^\]]*(?:remix|rework|edit|mix|vip|bootleg|dub)\b[^\]]*\])\s*$/i,
           "",
         )
         .trim();
@@ -142,10 +142,13 @@
       filtered = filtered.filter((track) => track.plays > 1);
     }
 
-    return filtered;
+    return filtered.sort(
+      (a, b) => b.plays - a.plays || a.title.localeCompare(b.title),
+    );
   }
 
   root.TranceStats = {
+    normalize,
     applyFilters,
     baseTitle,
     isIdTrack,

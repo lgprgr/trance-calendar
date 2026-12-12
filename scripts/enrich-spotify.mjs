@@ -61,7 +61,7 @@ const [episodes, shows] = await Promise.all([
 ]);
 
 const asotEpisodes = episodes.filter(
-  (episode) => episode.show === "asot" && !episode.provisional,
+  (episode) => episode.show === "asot",
 );
 const enrichedASOT = await mapWithConcurrency(
   asotEpisodes,
@@ -70,9 +70,9 @@ const enrichedASOT = await mapWithConcurrency(
 );
 
 const asotByNumber = new Map(
-  enrichedASOT.map((episode) => [episode.number, episode]),
+  enrichedASOT.filter(Boolean).map((episode) => [episode.number, episode]),
 );
-const asotTracklist = enrichedASOT.flatMap((episode) => episode.tracklist);
+const asotTracklist = enrichedASOT.filter(Boolean).flatMap((episode) => episode.tracklist);
 
 for (const episode of episodes) {
   if (episode.show === "asot") {

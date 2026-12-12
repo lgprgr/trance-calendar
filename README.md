@@ -24,14 +24,14 @@ The updater checks each show independently, starting with the next scheduled
 episode. It works through overdue episodes in order until a tracklist is
 unavailable or the next episode is in the future.
 
-ASOT uses the numbered episode page on astateoftrance.com. If the official
-tracklist is delayed, the updater checks the episode number and broadcast date
-against Armin van Buuren's YouTube feed and looks for a numbered tracklist on
-MiroPPB. The calendar marks these lists as provisional. They count toward
-statistics until a later run replaces them with the official tracklist.
+ASOT uses the numbered tracklist on the official A State of Trance episode
+page. The parser accepts list items and numbered paragraphs. Spotify supplies
+optional links only. For Group Therapy, the updater checks the channel ID on
+Above & Beyond's official YouTube feed and on any fallback video.
 
-Group Therapy uses the timestamped tracklist in Above & Beyond's YouTube
-channel feed, then tries a matching video page if needed.
+A missing tracklist stays pending for the next run. The calendar projects the
+next weekly date separately and labels it as expected. Only saved episodes
+contribute to annual statistics.
 
 ```sh
 npm test
@@ -62,7 +62,7 @@ to the dataset. A check with no changes preserves that timestamp.
 
 ## 2026 test data
 
-The initial backfill covers ASOT 1258–1306 (excluding 1271) and Group Therapy
+The initial backfill covers ASOT 1258–1306 and Group Therapy
 659–706. It is separate from the weekly updater.
 
 ```sh
@@ -70,7 +70,7 @@ npm run backfill-2026
 ```
 
 The 2027 statistics view is intentionally active and empty until the first
-2027 episode is stored. The 2026 view is the default.
+2027 episode is stored. The current year is selected when available.
 
 The statistics page has three optional switches:
 
