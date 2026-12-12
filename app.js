@@ -98,14 +98,28 @@ function renderBroadcastTime(instant) {
   </time>`;
 }
 
+function youtubeLink(broadcast, fallback) {
+  const name = escapeHtml(broadcast?.title || fallback);
+  const icon = `<svg width="19" height="14" viewBox="0 0 20 14" aria-hidden="true">
+    <rect width="20" height="14" rx="4" fill="currentColor"/>
+    <path d="M8 4v6l5-3z" fill="white"/>
+  </svg>`;
+  if (!/^[\w-]{11}$/.test(broadcast?.videoId ?? "")) {
+    const label = `YouTube link unavailable for ${name}`;
+    return `<span class="youtube-link" role="img" aria-label="${label}" title="${label}">${icon}</span>`;
+  }
+  const label = `Watch ${name} on YouTube (opens in a new tab)`;
+  return `<a class="youtube-link" href="https://www.youtube.com/watch?v=${broadcast.videoId}"
+    target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${icon}</a>`;
+}
+
 function renderAnnouncement(announcement) {
   if (!announcement) return "";
-  const { title, videoId } = announcement;
+  const { title } = announcement;
   const subtitle = title.replace(/^(?:A State of Trance|Group Therapy)\s+/i, "")
     .replace(/^(\d+)\s+with Above & Beyond and /i, "Episode $1 · ")
     .replace(/^Episode (\d+)\s+-\s+/i, "Episode $1 · ");
-  return `<a class="announcement" href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}"
-    target="_blank" rel="noopener" title="${escapeHtml(title)}">${escapeHtml(subtitle)} ↗</a>`;
+  return `<span class="announcement" title="${escapeHtml(title)}">${escapeHtml(subtitle)}</span>`;
 }
 
 async function fetchJson(url) {
@@ -136,8 +150,11 @@ function renderShows(shows) {
               ${renderBroadcastTime(next.instant)}
             </div>
             <div class="calendar-event-footer">
-              <h3>${escapeHtml(show.name)}</h3>
-              ${renderAnnouncement(next.announcement)}
+              <div>
+                <h3>${escapeHtml(show.name)}</h3>
+                ${renderAnnouncement(next.announcement)}
+              </div>
+              ${youtubeLink(next.announcement, show.name)}
             </div>
           </article>
         `;
@@ -214,10 +231,13 @@ function episodeButton(entry, showId, id) {
     ${subtitle ? `<small title="${escapeHtml(entry.broadcast.title)}">${escapeHtml(subtitle)}</small>` : ""}
     <time datetime="${entry.date}">${formatDate(entry.date)}</time>
     <span>${status}</span>`;
-  if (entry.pending) return `<div class="episode-summary pending">${content}</div>`;
-  return `<button type="button" class="episode-summary" aria-expanded="false"
-    aria-label="${escapeHtml(entry.broadcast?.title ?? SHOWS[showId].name + ' ' + name)}, ${formatDate(entry.date)}, ${status}"
-    aria-controls="${id}">${content}</button>`;
+  const fallback = SHOWS[showId].name + " " + name;
+  const summary = entry.pending
+    ? `<div class="episode-summary pending">${content}</div>`
+    : `<button type="button" class="episode-summary" aria-expanded="false"
+        aria-label="${escapeHtml(entry.broadcast?.title ?? fallback)}, ${formatDate(entry.date)}, ${status}"
+        aria-controls="${id}">${content}</button>`;
+  return `<div class="episode-cell">${summary}${youtubeLink(entry.broadcast, fallback)}</div>`;
 }
 
 function renderTracklists(shows, episodes) {
@@ -259,7 +279,7 @@ function renderTracklists(shows, episodes) {
     const id = button.getAttribute("aria-controls");
     const panel = document.getElementById(id);
     if (panel.hidden && window.matchMedia("(max-width: 800px)").matches) {
-      const other = button.parentElement.querySelector('[aria-expanded="true"]');
+      const other = button.closest(".episode-week").querySelector('[aria-expanded="true"]');
       if (other) {
         other.setAttribute("aria-expanded", "false");
         document.getElementById(other.getAttribute("aria-controls")).hidden = true;
