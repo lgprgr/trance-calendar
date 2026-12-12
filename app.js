@@ -85,7 +85,6 @@ function upcomingEpisode(show) {
   return {
     title: show.name,
     date: new Date(Date.parse(next.date) + weeks * week).toISOString().slice(0, 10),
-    pending: next.number,
   };
 }
 
@@ -121,7 +120,6 @@ function renderShows(shows) {
             </div>
             <h3>${escapeHtml(next.title)}</h3>
             <p>${escapeHtml(SHOWS[show.id].host)} · ${relativeDate(next.date)}</p>
-            ${next.pending ? `<p>Episode ${next.pending} tracklist pending</p>` : ""}
             <div class="calendar-event-footer">
               <span>Expected</span>
               <span>${escapeHtml(formatDate(next.date))}</span>
@@ -133,8 +131,9 @@ function renderShows(shows) {
   }
 
   const updated = new Date(shows.updatedAt);
+  $("#data-status").dateTime = shows.updatedAt;
   $("#data-status").textContent =
-    `Data updated ${updated.toLocaleDateString("en", { dateStyle: "medium" })}`;
+    updated.toLocaleDateString("en", { dateStyle: "medium" });
   $("#data-status").title = updated.toLocaleString();
 }
 
@@ -155,54 +154,90 @@ function renderTracklist(episode) {
     .join("");
 }
 
-function renderTracklists(episodes) {
-  const yearEpisodes = episodes.filter(
-    (episode) => episode.date.slice(0, 4) === state.year,
-  );
+function episodeWeeks(shows, episodes) {
+  const rows = [...episodes];
+  for (const show of shows.shows) {
+    const next = show.nextEpisode;
+    if (next && Date.parse(next.date) < localDay() &&
+        !episodes.some((entry) => entry.show === show.id && entry.number === next.number)) {
+      rows.push({ show: show.id, number: next.number, date: next.date, pending: true });
+    }
+  }
 
-  $("#tracklist-content").innerHTML = ["asot", "abgt"]
-    .map((showId) => {
-      const showEpisodes = yearEpisodes
-        .filter((episode) => episode.show === showId)
-        .sort(
-          (a, b) =>
-            b.number - a.number || b.date.localeCompare(a.date),
-        );
-      const show = SHOWS[showId];
+  const weeks = new Map();
+  for (const entry of rows.sort((a, b) => b.date.localeCompare(a.date))) {
+    if (!entry.date.startsWith(state.year)) continue;
+    const day = new Date(entry.date);
+    const monday = day.getTime() - ((day.getUTCDay() + 6) % 7) * 86400000;
+    if (!weeks.has(monday)) weeks.set(monday, { asot: [], abgt: [] });
+    weeks.get(monday)[entry.show].push(entry);
+  }
+  return [...weeks.values()];
+}
 
-      return `
-        <section class="show-column ${showId}-column">
-          <div class="show-column-heading">
-            <div class="show-heading">
-              <img src="${show.logo}" alt="${escapeHtml(show.name)}" />
-              <h3>${escapeHtml(show.name)}</h3>
-            </div>
-            <span class="show-count">${showEpisodes.length} episodes</span>
-          </div>
-          ${
-            showEpisodes.length
-              ? `<div class="episode-list">${showEpisodes
-                  .map(
-                    (episode) => `
-                      <details class="episode-details">
-                        <summary>
-                          <span class="episode-summary-number">Episode ${episode.number}</span>
-                          <span>${escapeHtml(formatDate(episode.date))}</span>
-                          <span>${episode.tracklist.length} tracks</span>
-                        </summary>
-                        <div class="episode-tracklist">
-                          ${renderTracklist(episode)}
-                        </div>
-                      </details>
-                    `,
-                  )
-                  .join("")}</div>`
-              : '<p class="empty-show">No stored episodes for this year.</p>'
-          }
-        </section>
-      `;
-    })
-    .join("");
+function episodeButton(entry, showId, id) {
+  if (!entry) return '<div class="episode-gap" aria-hidden="true">—</div>';
+  const name = entry.number ? `Episode ${entry.number}` : entry.title;
+  const status = entry.pending ? "Tracklist pending" : `${entry.tracklist.length} tracks`;
+  const content = `
+    <strong>${escapeHtml(name)}</strong>
+    <time datetime="${entry.date}">${formatDate(entry.date)}</time>
+    <span>${status}</span>`;
+  if (entry.pending) return `<div class="episode-summary pending">${content}</div>`;
+  return `<button type="button" class="episode-summary" aria-expanded="false"
+    aria-label="${SHOWS[showId].name}, ${escapeHtml(name)}, ${formatDate(entry.date)}, ${status}"
+    aria-controls="${id}">${content}</button>`;
+}
+
+function renderTracklists(shows, episodes) {
+  const weeks = episodeWeeks(shows, episodes);
+  const showIds = ["asot", "abgt"];
+  const headings = showIds.map((id) => {
+    const show = SHOWS[id];
+    const count = weeks.reduce((total, week) => total + week[id].length, 0);
+    return `<div class="show-column-heading ${id}-column">
+      <img src="${show.logo}" alt="" />
+      <h3>${escapeHtml(show.name)}</h3>
+      <span class="show-count">${count} ${count === 1 ? "episode" : "episodes"}</span>
+    </div>`;
+  }).join("");
+
+  const entries = new Map();
+  const rows = weeks.flatMap((week, weekIndex) => {
+    // A special and the regular show can both land in the same week.
+    return Array.from({ length: Math.max(week.asot.length, week.abgt.length) }, (_, index) => {
+      const panels = [];
+      const buttons = showIds.map((showId) => {
+        const entry = week[showId][index];
+        const id = `tracks-${showId}-${weekIndex}-${index}`;
+        if (entry && !entry.pending) {
+          entries.set(id, entry);
+          panels.push(`<div id="${id}" class="episode-tracklist ${showId}" hidden></div>`);
+        }
+        return episodeButton(entry, showId, id);
+      });
+      return `<div class="episode-week">${buttons.join("")}${panels.join("")}</div>`;
+    });
+  });
+  const grid = $("#tracklist-content");
+  grid.innerHTML = `<div class="show-headings">${headings}</div>` +
+    (rows.join("") || '<p class="empty-show">No stored episodes for this year.</p>');
+  grid.onclick = (event) => {
+    const button = event.target.closest("button[aria-controls]");
+    if (!button) return;
+    const id = button.getAttribute("aria-controls");
+    const panel = document.getElementById(id);
+    if (panel.hidden && window.matchMedia("(max-width: 800px)").matches) {
+      const other = button.parentElement.querySelector('[aria-expanded="true"]');
+      if (other) {
+        other.setAttribute("aria-expanded", "false");
+        document.getElementById(other.getAttribute("aria-controls")).hidden = true;
+      }
+    }
+    if (!panel.hasChildNodes()) panel.innerHTML = renderTracklist(entries.get(id));
+    panel.hidden = !panel.hidden;
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+  };
 }
 
 function renderStats(stats) {
@@ -281,7 +316,7 @@ function renderStats(stats) {
 
 function renderYear(shows, episodes, stats) {
   renderShows(shows);
-  renderTracklists(episodes);
+  renderTracklists(shows, episodes);
   renderStats(stats);
   document.querySelectorAll("[data-year]").forEach((button) => {
     const selected = button.dataset.year === state.year;

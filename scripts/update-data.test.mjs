@@ -144,6 +144,18 @@ test("attachSpotifyUrls matches ASOT titles and artists", () => {
   );
 });
 
+test("Spotify matching requires the credited collaborators and recording version", () => {
+  const source = { artist: "Artist, Guest", title: "Song (Club Mix)", spotifyUrl: "https://open.spotify.com/track/abc" };
+  const results = attachSpotifyUrls([
+    { artist: "Artist & Guest", title: "Song (Club Mix)" },
+    { artist: "Artist & Other", title: "Song (Club Mix)" },
+    { artist: "Artist & Guest", title: "Song (Radio Mix)" },
+  ], [source]);
+  assert.equal(results[0].spotifyUrl, source.spotifyUrl);
+  assert.equal(results[1].spotifyUrl, getSpotifySearchUrl(results[1]));
+  assert.equal(results[2].spotifyUrl, getSpotifySearchUrl(results[2]));
+});
+
 test("getSpotifySearchUrl creates a public fallback", () => {
   assert.equal(
     getSpotifySearchUrl({ artist: "Artist", title: "Track Name" }),

@@ -140,13 +140,6 @@ function normalizeMatchText(value) {
     .trim();
 }
 
-function spotifyArtistKey(value) {
-  const firstArtist = String(value).split(
-    /(?:\s+(?:feat\.?|x|&|pres\.?|vs\.?)\s+|,\s+)/i,
-  )[0];
-  return normalizeMatchText(firstArtist);
-}
-
 function spotifyTitleKey(title) {
   return normalizeMatchText(
     String(title)
@@ -156,21 +149,26 @@ function spotifyTitleKey(title) {
 }
 
 function spotifyTrackKey(track) {
-  return `${spotifyArtistKey(track.artist)}|${spotifyTitleKey(track.title)}`;
+  const title = spotifyTitleKey(track.title);
+  const artists = track.artist.split(/(?:\s+(?:feat\.?|ft\.?|x|&|vs\.?)\s+|,\s+)/i)
+    .map(normalizeMatchText)
+    .filter((artist, index) => !index || !title.includes(artist + " remix"));
+  return artists.join("|") + "|" + title;
 }
 
 export function attachSpotifyUrls(tracklist, spotifyTracks) {
   const spotifyByKey = new Map();
   spotifyTracks.forEach((track) => {
     const key = spotifyTrackKey(track);
-    if (track.spotifyUrl && !spotifyByKey.has(key)) {
+    if (track.spotifyUrl?.includes("/track/") && !spotifyByKey.has(key)) {
       spotifyByKey.set(key, track.spotifyUrl);
     }
   });
 
   return tracklist.map((track) => {
-    const spotifyUrl = spotifyByKey.get(spotifyTrackKey(track));
-    return spotifyUrl ? { ...track, spotifyUrl } : track;
+    const key = spotifyTrackKey(track);
+    const exact = /\bid\b/i.test(key) ? null : spotifyByKey.get(key);
+    return { ...track, spotifyUrl: exact ?? track.spotifyUrl ?? getSpotifySearchUrl(track) };
   });
 }
 
@@ -431,6 +429,10 @@ async function fetchABGTVideo(number, fetchImpl) {
 
   const searchHtml = await searchResponse.text();
   const videoId = findYouTubeVideo(extractYouTubeInitialData(searchHtml), number);
+  return readABGTVideo(videoId, number, fetchImpl);
+}
+
+async function readABGTVideo(videoId, number, fetchImpl) {
   const watchResponse = await fetchImpl(`https://www.youtube.com/watch?v=${videoId}`, {
     headers: { "User-Agent": "Mozilla/5.0" },
   });
@@ -464,6 +466,12 @@ export async function fetchABGTEpisode(number, fetchImpl = fetch) {
   return addABGTSpotifyLinks(episode, fetchImpl);
 }
 
+export async function fetchNewYearSpecial(fetchImpl = fetch) {
+  const episode = await readABGTVideo("tnHqqsZ_OqI", null, fetchImpl);
+  if (episode.date !== "2026-01-02") throw new Error("Unexpected ABGT special date.");
+  return addABGTSpotifyLinks({ ...episode, title: "Best of 2025 · Part 2" }, fetchImpl);
+}
+
 export async function fetchNextABGTEpisode(number, fetchImpl = fetch) {
   // The channel feed includes tracklists for recent uploads only.
   let episode;
@@ -489,7 +497,7 @@ export async function fetchNextABGTEpisode(number, fetchImpl = fetch) {
 
 export function advanceSchedule(show, episode) {
   const { number, date } = episode;
-  if (show.latestEpisode.number >= number) return;
+  if (!Number.isInteger(number) || show.latestEpisode.number >= number) return;
   show.latestEpisode = { number, title: `${show.name} ${number}`, date };
   show.nextEpisode = {
     number: number + 1,

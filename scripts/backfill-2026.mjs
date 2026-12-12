@@ -5,6 +5,7 @@ import {
   advanceSchedule,
   aggregateStats,
   fetchABGTEpisode,
+  fetchNewYearSpecial,
   fetchASOTEpisode,
 } from "./update-data.mjs";
 
@@ -69,10 +70,12 @@ const [asotEpisodes, abgtEpisodes] = await Promise.all([
   ),
 ]);
 
-const allEpisodes = [...asotEpisodes, ...abgtEpisodes].filter(Boolean);
+const special = await fetchNewYearSpecial(curlFetch);
+const allEpisodes = [...asotEpisodes, ...abgtEpisodes, special].filter(Boolean);
 for (const episode of allEpisodes) {
   const index = existingEpisodes.findIndex(
-    (item) => item.show === episode.show && item.number === episode.number,
+    (item) => item.show === episode.show && item.number === episode.number &&
+      (episode.number !== null || item.date === episode.date),
   );
   if (index === -1) existingEpisodes.push(episode);
   else existingEpisodes[index] = episode;

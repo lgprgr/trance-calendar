@@ -30,8 +30,9 @@ optional links only. For Group Therapy, the updater checks the channel ID on
 Above & Beyond's official YouTube feed and on any fallback video.
 
 A missing tracklist stays pending for the next run. The calendar projects the
-next weekly date separately and labels it as expected. Only saved episodes
-contribute to annual statistics.
+next weekly date separately and labels it as expected. Tracklists align by
+Monday–Sunday week. Pending episodes appear alongside completed ones, and
+only episodes with saved tracklists contribute to annual statistics.
 
 ```sh
 npm test
@@ -62,8 +63,9 @@ to the dataset. A check with no changes preserves that timestamp.
 
 ## 2026 test data
 
-The initial backfill covers ASOT 1258–1306 and Group Therapy
-659–706. It is separate from the weekly updater.
+The initial backfill covers ASOT 1258–1306, Group Therapy 659–706 and the
+January 2 special, Best of 2025 Part 2. The special counts toward its broadcast
+year and has no episode number. It does not advance the weekly schedule.
 
 ```sh
 npm run backfill-2026

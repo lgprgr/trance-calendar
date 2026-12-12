@@ -60,14 +60,6 @@
       }
 
       entry.plays += track.plays;
-      if (
-        track.spotifyUrl &&
-        (!entry.spotifyUrl ||
-          entry.spotifyUrl.includes("/search/") &&
-            track.spotifyUrl.includes("/track/"))
-      ) {
-        entry.spotifyUrl = track.spotifyUrl;
-      }
       const trackPerShow = track.perShow ?? {};
       Object.entries(trackPerShow).forEach(([show, plays]) => {
         entry.perShow[show] = (entry.perShow[show] ?? 0) + plays;
@@ -82,9 +74,19 @@
       });
     });
 
-    return merged.sort(
-      (a, b) => b.plays - a.plays || a.title.localeCompare(b.title),
-    );
+    for (const entry of merged) {
+      // A group of remixes should never open an arbitrary recording.
+      const original = entry.variants.find((variant) => variant.title === entry.title);
+      if (entry.variants.length === 1) {
+        entry.spotifyUrl = entry.variants[0].spotifyUrl;
+      } else if (original?.spotifyUrl) {
+        entry.spotifyUrl = original.spotifyUrl;
+      } else if (entry.variants.some((variant) => variant.spotifyUrl)) {
+        entry.spotifyUrl = "https://open.spotify.com/search/" +
+          encodeURIComponent(entry.artist + " " + entry.title);
+      }
+    }
+    return merged;
   }
 
   function projectShows(tracks, selectedShows) {

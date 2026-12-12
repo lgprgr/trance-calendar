@@ -23,6 +23,16 @@ test("normalization retains non-Latin titles and folds accents for search", () =
   assert.equal(stats.normalize("Café"), "cafe");
 });
 
+test("a merged title never opens the first remix by accident", () => {
+  const tracks = ["A", "B"].map((mix) => ({
+    artist: "Artist", title: `Song (${mix} Remix)`, plays: 1,
+    shows: ["asot"], spotifyUrl: "https://open.spotify.com/track/" + mix,
+  }));
+  const [group] = stats.mergeRemixes(tracks);
+  assert.equal(group.spotifyUrl, "https://open.spotify.com/search/Artist%20Song");
+  assert.equal(group.variants[1].spotifyUrl, tracks[1].spotifyUrl);
+});
+
 test("isIdTrack hides full and partial IDs", () => {
   assert.equal(stats.isIdTrack({ artist: "Above & Beyond", title: "ID" }), true);
   assert.equal(
@@ -79,7 +89,7 @@ test("mergeRemixes combines matching artist and base title", () => {
       plays: 6,
       shows: ["asot", "abgt"],
       perShow: { asot: 3, abgt: 3 },
-      spotifyUrl: "https://open.spotify.com/track/abc123",
+      spotifyUrl: "https://open.spotify.com/search/Artist%20Track",
       variants: [
         {
           title: "Track (DJ Remix)",

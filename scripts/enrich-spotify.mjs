@@ -77,7 +77,10 @@ const asotTracklist = enrichedASOT.filter(Boolean).flatMap((episode) => episode.
 for (const episode of episodes) {
   if (episode.show === "asot") {
     const enriched = asotByNumber.get(episode.number);
-    if (enriched) episode.tracklist = attachSpotifyUrls(episode.tracklist, enriched.tracklist);
+    if (enriched) {
+      const tracks = episode.tracklist.map(({ spotifyUrl, ...track }) => track);
+      episode.tracklist = attachSpotifyUrls(tracks, enriched.tracklist);
+    }
   } else {
     episode.tracklist = await Promise.all(
       episode.tracklist.map(async (track) => ({

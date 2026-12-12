@@ -20,7 +20,10 @@
         </a>
         <div class="header-actions">
           <div class="data-controls">
-            <p id="data-status" class="data-status">Loading…</p>
+            <div class="data-status">
+              <span class="control-label">Data updated</span>
+              <time id="data-status">Loading…</time>
+            </div>
             <a
               class="refresh-link"
               href="https://github.com/lgprgr/trance-calendar/actions/workflows/update-data.yml"
@@ -52,7 +55,7 @@
               <p class="eyebrow">Episode tracklists</p>
             </div>
           </div>
-          <div class="show-grid tracklists-grid" id="tracklist-content"></div>
+          <div class="tracklists-grid" id="tracklist-content"></div>
         </section>
 
         <section class="statistics-panel" id="statistics" aria-label="Annual statistics">
