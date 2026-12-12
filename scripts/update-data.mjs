@@ -322,7 +322,14 @@ async function youtubeHtml(path, fetchImpl) {
   return response.text();
 }
 
-async function findAnnouncement(showId, channel, now, fetchImpl) {
+function episodeNumber(showId, title) {
+  const pattern = showId === "asot"
+    ? /^(?:A State of Trance (?:Episode )?|ASOT\s*#?)(\d{4})\b/i
+    : /^(?:Above & Beyond: )?Group Therapy (\d{3,4})\b/i;
+  return Number(title?.match(pattern)?.[1]);
+}
+
+async function findAnnouncement(showId, channel, now, fetchImpl, missing) {
   const html = await youtubeHtml(`channel/${channel}/streams`, fetchImpl);
   const data = extractYouTubeInitialData(html);
   if (data.metadata?.channelMetadataRenderer?.externalId !== channel) {
@@ -334,7 +341,8 @@ async function findAnnouncement(showId, channel, now, fetchImpl) {
   if (!items) throw new Error("Stream listings unavailable");
 
   let checkedLatest = false;
-  for (const item of items.slice(0, 8)) {
+  let announcement = null;
+  for (const item of items) {
     const content = item.richItemRenderer?.content;
     const card = content?.lockupViewModel;
     const video = content?.videoRenderer;
@@ -345,7 +353,8 @@ async function findAnnouncement(showId, channel, now, fetchImpl) {
     // The newest listing may lack a schedule badge. Verify its actual broadcast time.
     const scheduled = video?.upcomingEventData ||
       /UPCOMING|Scheduled for|Premieres|Notify me/i.test(JSON.stringify(content));
-    if (checkedLatest && !scheduled) continue;
+    const episode = missing.get(episodeNumber(showId, title));
+    if (!episode && checkedLatest && !scheduled) continue;
     checkedLatest = true;
 
     const watch = await youtubeHtml("watch?v=" + videoId, fetchImpl);
@@ -361,19 +370,35 @@ async function findAnnouncement(showId, channel, now, fetchImpl) {
     const start = live?.startTimestamp
       ? Date.parse(live.startTimestamp)
       : Number(offline?.scheduledStartTime ?? video?.upcomingEventData?.startTime) * 1000;
+    const published = player.microformat?.playerMicroformatRenderer?.publishDate;
+    const date = (live?.startTimestamp ?? published)?.slice(0, 10);
+    if (episode && episode.number === episodeNumber(showId, details.title) &&
+        episode.date === date && !(start > now.getTime()) && !episode.broadcast) {
+      episode.broadcast = { title: details.title, videoId };
+    }
     if (start > now.getTime() && start < now.getTime() + 8 * 86400000) {
-      return { title: details.title, videoId, startsAt: new Date(start).toISOString() };
+      if (!announcement || start < Date.parse(announcement.startsAt)) {
+        announcement = { title: details.title, videoId, startsAt: new Date(start).toISOString() };
+      }
     }
   }
-  return null;
+  return announcement;
 }
 
-export async function updateAnnouncements(shows, now, fetchImpl) {
+export async function updateAnnouncements(shows, now, fetchImpl, episodes = []) {
   let changed = false;
   for (const show of shows.shows) {
+    const missing = new Map(episodes
+      .filter((entry) => entry.show === show.id && entry.number && !entry.broadcast)
+      .map((entry) => [entry.number, entry]));
+    const pending = show.nextEpisode;
+    if (pending && !pending.broadcast && pending.date <= now.toISOString().slice(0, 10)) {
+      missing.set(pending.number, pending);
+    }
     const results = await Promise.allSettled(streamChannels[show.id].map(
-      (channel) => findAnnouncement(show.id, channel, now, fetchImpl),
+      (channel) => findAnnouncement(show.id, channel, now, fetchImpl, missing),
     ));
+    if ([...missing.values()].some((entry) => entry.broadcast)) changed = true;
     for (const result of results) {
       if (result.status === "rejected") {
         console.warn(`${show.id} schedule unavailable. ${result.reason.message}`);
@@ -475,7 +500,7 @@ function* matchingUploads(xml, episodeTitle) {
 
     const date = entry.match(/<published>(\d{4}-\d{2}-\d{2})T/)?.[1];
     if (date && entry.includes("<yt:channelId>" + ABGT_CHANNEL + "</yt:channelId>")) {
-      yield { entry, date };
+      yield { entry, date, title: decodeHtml(title).trim() };
     }
   }
 }
@@ -485,14 +510,18 @@ export function parseABGTFeed(xml, number) {
     "^Group Therapy " + number + " with Above & Beyond\\b",
     "i",
   );
-  for (const { entry, date } of matchingUploads(xml, episodeTitle)) {
+  for (const { entry, date, title } of matchingUploads(xml, episodeTitle)) {
     const description = entry.match(
       /<media:description>([\s\S]*?)<\/media:description>/,
     )?.[1];
     if (!description) continue;
 
     const tracklist = parseABGTTracklist(decodeHtml(description));
-    if (tracklist.length) return { show: "abgt", number, date, tracklist };
+    if (!tracklist.length) continue;
+    const episode = { show: "abgt", number, date, tracklist };
+    const videoId = entry.match(/<yt:videoId>([\w-]+)<\/yt:videoId>/)?.[1];
+    if (videoId) episode.broadcast = { title, videoId };
+    return episode;
   }
   return null;
 }
@@ -630,6 +659,9 @@ export async function collectEpisodes(shows, episodes, today, fetchImpl) {
         break;
       }
 
+      if (!episode.broadcast && next.broadcast && next.date === episode.date) {
+        episode.broadcast = next.broadcast;
+      }
       if (episode.show === "abgt") {
         const asotTracks = episodes
           .filter((item) => item.show === "asot")
@@ -659,9 +691,9 @@ export async function updateData({ fetchImpl = fetch, now = new Date() } = {}) {
   const request = (url, options) =>
     fetchImpl(url, { signal: AbortSignal.timeout(20000), ...options });
   const result = await collectEpisodes(shows, episodes, updatedAt.slice(0, 10), request);
-  if (await updateAnnouncements(shows, now, request)) {
+  if (await updateAnnouncements(shows, now, request, episodes)) {
     result.changed = true;
-    result.summary.push("Updated upcoming broadcasts.");
+    result.summary.push("Updated official broadcast details.");
   }
   if (!result.changed) return result;
 

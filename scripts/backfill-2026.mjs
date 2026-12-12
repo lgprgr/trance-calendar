@@ -78,7 +78,7 @@ for (const episode of allEpisodes) {
       (episode.number !== null || item.date === episode.date),
   );
   if (index === -1) existingEpisodes.push(episode);
-  else existingEpisodes[index] = episode;
+  else existingEpisodes[index] = { ...existingEpisodes[index], ...episode };
 }
 
 const updatedAt = new Date().toISOString();

@@ -175,7 +175,7 @@ function episodeWeeks(shows, episodes) {
     const next = show.nextEpisode;
     if (next && broadcastStart(show.id, next.date) + 2 * 3600000 <= Date.now() &&
         !episodes.some((entry) => entry.show === show.id && entry.number === next.number)) {
-      rows.push({ show: show.id, number: next.number, date: next.date, pending: true });
+      rows.push({ ...next, show: show.id, pending: true });
     }
   }
 
@@ -190,17 +190,33 @@ function episodeWeeks(shows, episodes) {
   return [...weeks.values()];
 }
 
+function episodeSubtitle(entry) {
+  const title = entry.broadcast?.title;
+  if (!title) return "";
+  if (!entry.number) return title.replace(/^Group Therapy\s+/i, "");
+  return title
+    .replace(/^(?:A State of Trance (?:Episode )?|ASOT\s*#?)\d+\s*[:–—-]?\s*/i, "")
+    .replace(/\s*\(?@astateoftrance\)?$/i, "")
+    .replace(/^(?:Above & Beyond: )?Group Therapy \d+\s*/i, "")
+    .replace(/^with Above & Beyond and /i, "With ")
+    .replace(/^with Above & Beyond - /i, "")
+    .replace(/^live at /i, "Live at ")
+    .replace(/\s*\(Official\) #ABGT\d+$/i, "");
+}
+
 function episodeButton(entry, showId, id) {
   if (!entry) return '<div class="episode-gap" aria-hidden="true">—</div>';
-  const name = entry.number ? `Episode ${entry.number}` : entry.title;
+  const subtitle = episodeSubtitle(entry);
+  const name = entry.number ? `Episode ${entry.number}` : subtitle ? "Special" : entry.title;
   const status = entry.pending ? "Tracklist pending" : `${entry.tracklist.length} tracks`;
   const content = `
     <strong>${escapeHtml(name)}</strong>
+    ${subtitle ? `<small title="${escapeHtml(entry.broadcast.title)}">${escapeHtml(subtitle)}</small>` : ""}
     <time datetime="${entry.date}">${formatDate(entry.date)}</time>
     <span>${status}</span>`;
   if (entry.pending) return `<div class="episode-summary pending">${content}</div>`;
   return `<button type="button" class="episode-summary" aria-expanded="false"
-    aria-label="${SHOWS[showId].name}, ${escapeHtml(name)}, ${formatDate(entry.date)}, ${status}"
+    aria-label="${escapeHtml(entry.broadcast?.title ?? SHOWS[showId].name + ' ' + name)}, ${formatDate(entry.date)}, ${status}"
     aria-controls="${id}">${content}</button>`;
 }
 

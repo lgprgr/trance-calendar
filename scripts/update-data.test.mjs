@@ -38,7 +38,8 @@ test("upcoming titles require an official video and a future broadcast time", as
     ? "var ytInitialData = " + JSON.stringify(listing) + ";</script>"
     : "var ytInitialPlayerResponse = " + JSON.stringify(player) + ";</script>");
 
-  const shows = { shows: [{ id: "abgt" }] };
+  const pending = { number: 708, date: "2026-12-18" };
+  const shows = { shows: [{ id: "abgt", nextEpisode: pending }] };
   const now = new Date("2026-12-16T12:00:00Z");
   assert.equal(await updateAnnouncements(shows, now, fetchImpl), false);
   videoDetails.channelId = channel;
@@ -47,6 +48,7 @@ test("upcoming titles require an official video and a future broadcast time", as
   assert.equal(await updateAnnouncements(shows, now, fetchImpl), false);
   await updateAnnouncements(shows, new Date("2026-12-19"), fetchImpl);
   assert.equal(shows.shows[0].announcement, undefined);
+  assert.deepEqual(pending.broadcast, { title, videoId: "test-video" });
 });
 
 function asotSchedule() {
@@ -110,6 +112,8 @@ test("a missing ASOT source leaves the schedule intact and allows ABGT to advanc
 
 test("catch-up checks each due episode in order and stops before future episodes", async () => {
   const show = asotSchedule();
+  const broadcast = { title: "A State of Trance Episode 1307 - Guest Mix by The Rocketman", videoId: "laCLHCvdTSA" };
+  show.nextEpisode.broadcast = broadcast;
   const episodes = [];
   const requests = [];
   const fetchImpl = (url) => {
@@ -119,6 +123,8 @@ test("catch-up checks each due episode in order and stops before future episodes
   };
   await collectEpisodes({ shows: [show] }, episodes, "2026-12-22", fetchImpl);
   assert.deepEqual(episodes.map((row) => row.number), [1307, 1308]);
+  assert.deepEqual(episodes[0].broadcast, broadcast);
+  assert.equal(episodes[1].broadcast, undefined);
   assert.equal(show.nextEpisode.date, "2026-12-24");
   assert.equal(requests.length, 2);
 });
